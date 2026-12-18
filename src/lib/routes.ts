@@ -17,17 +17,17 @@ export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 export const routes = {
     home: '/',
 
-    aboutUs: '/about-us',
-    services: '/services',
-    pricing: '/pricing',
-    team: '/team',
-    contact: '/contact',
+    aboutUs: '/chi-siamo',
+    services: '/corsi',
+    pricing: '/quote',
+    team: '/insegnanti',
+    contact: '/contatti',
 
-    blogGrid1: '/blog-grid-1',
-    blogSingle: '/blog-single',
+    news: '/news',
+    newsArticle: '/news/articolo',
 
-    projectsGridList: '/projects-grid-list',
-    projectsSingle1: '/projects-single-1',
+    shows: '/spettacoli',
+    show: '/spettacoli/spettacolo',
 
     notFound: '/404',
 } as const;

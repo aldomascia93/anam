@@ -17,13 +17,13 @@ const nextProject = projectsScroll1[2];
 const asset = (file: string) => `${copy.assets.base}${file}`;
 
 export const metadata: Metadata = {
-    title: { absolute: general.name },
+    title: 'Spettacoli',
     description: project.text,
-    alternates: { canonical: siteUrl(`${routes.projectsSingle1}/`) },
+    alternates: { canonical: siteUrl(`${routes.show}/`) },
     openGraph: {
-        title: general.name,
+        title: `Spettacoli — ${general.name}`,
         description: project.text,
-        url: siteUrl(routes.projectsSingle1),
+        url: siteUrl(routes.show),
     },
 };
 

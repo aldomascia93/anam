@@ -12,11 +12,11 @@ import { routes } from '@/lib/routes';
 import { siteUrl } from '@/lib/site';
 
 export const metadata: Metadata = {
-    title: { absolute: general.name },
+    title: 'Contatti',
     description: contactPage.intro,
     alternates: { canonical: siteUrl(`${routes.contact}/`) },
     openGraph: {
-        title: general.name,
+        title: `Contatti — ${general.name}`,
         description: contactPage.intro,
         url: siteUrl(routes.contact),
     },

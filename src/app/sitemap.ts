@@ -17,10 +17,10 @@ const pages = [
     routes.pricing,
     routes.team,
     routes.contact,
-    routes.blogGrid1,
-    routes.blogSingle,
-    routes.projectsGridList,
-    routes.projectsSingle1,
+    routes.news,
+    routes.newsArticle,
+    routes.shows,
+    routes.show,
 ] as const;
 
 const withTrailingSlash = (path: string) => (path === '/' ? '/' : `${path}/`);

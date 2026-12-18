@@ -2,8 +2,9 @@
 export const general = {
     author: 'Michael Masterov',
     version: '1.0.0',
-    name: 'Plinth',
-    nameFancy: 'Plinth®',
+    // Nome dell'accademia: segnaposto da confermare.
+    name: 'Anam',
+    nameFancy: 'Anam',
     fancySign: '®',
     email: 'hello@plinth.com',
     number: '+31 20 555 0192',

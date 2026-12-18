@@ -26,24 +26,24 @@ export type CopySegment = {
 
 export const siteCopy = {
     a11y: {
-        skipToContent: 'Skip to content',
-        mainMenu: 'Main menu',
-        themeToggle: 'Toggle dark theme',
-        playVideo: 'Play video',
+        skipToContent: 'Vai al contenuto',
+        mainMenu: 'Menu principale',
+        themeToggle: 'Attiva/disattiva tema scuro',
+        playVideo: 'Riproduci video',
     },
     header: {
-        work: 'Our work (12)',
-        contact: 'Contact Us',
+        work: 'Spettacoli',
+        contact: 'Contattaci',
         menu: 'Menu',
-        localTime: 'Local Time',
+        localTime: 'Ora locale',
         localTimeInitial: '01:28 PM',
     },
     nav: {
-        back: 'Back',
+        back: 'Indietro',
     },
     menu: {
-        details: 'Studio details',
-        studio: 'Plinth',
+        details: 'Info accademia',
+        studio: 'Anam',
     },
     footer: {
         intro: [

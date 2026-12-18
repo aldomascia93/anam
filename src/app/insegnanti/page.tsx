@@ -10,11 +10,11 @@ import { routes } from '@/lib/routes';
 import { siteUrl } from '@/lib/site';
 
 export const metadata: Metadata = {
-    title: { absolute: general.name },
+    title: 'Insegnanti',
     description: teamPage.hero.text,
     alternates: { canonical: siteUrl(`${routes.team}/`) },
     openGraph: {
-        title: general.name,
+        title: `Insegnanti — ${general.name}`,
         description: teamPage.hero.text,
         url: siteUrl(routes.team),
     },

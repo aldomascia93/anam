@@ -13,7 +13,7 @@ export const navigation: NavItem[] = [
     { title: 'Corsi', href: routes.services },
     { title: 'Insegnanti', href: routes.team },
     { title: 'Quote', href: routes.pricing },
-    { title: 'Spettacoli', href: routes.projectsGridList },
-    { title: 'News', href: routes.blogGrid1 },
+    { title: 'Spettacoli', href: routes.shows },
+    { title: 'News', href: routes.news },
     { title: 'Contatti', href: routes.contact },
 ];

@@ -19,7 +19,7 @@ export type Project = {
 
 export const projectsBase: Project[] = [
     {
-        url: routes.projectsSingle1,
+        url: routes.show,
         img: { wide: 'projects/wide/1.webp', portrait: 'projects/portraits/1.webp' },
         alt: 'Gallige Show — architecture portfolio preview',
         title: 'Gallige Show',
@@ -32,7 +32,7 @@ export const projectsBase: Project[] = [
         tags: ['Architecture', 'Digital Identity', 'Art Direction', 'Web Design'],
     },
     {
-        url: routes.projectsSingle1,
+        url: routes.show,
         img: { wide: 'projects/wide/2.webp', portrait: 'projects/portraits/2.webp' },
         alt: 'Zinut Lekler — fashion identity preview',
         title: 'Zinut Lekler',
@@ -45,7 +45,7 @@ export const projectsBase: Project[] = [
         tags: ['Fashion', 'Brand Identity', 'Campaign', 'Digital Experience'],
     },
     {
-        url: routes.projectsSingle1,
+        url: routes.show,
         img: { wide: 'projects/wide/3.webp', portrait: 'projects/portraits/3.webp' },
         alt: 'Simplific — SaaS interface preview',
         title: 'Simplific',
@@ -58,7 +58,7 @@ export const projectsBase: Project[] = [
         tags: ['SaaS', 'Product Design', 'UI/UX', 'Digital Product'],
     },
     {
-        url: routes.projectsSingle1,
+        url: routes.show,
         img: { wide: 'projects/wide/4.webp', portrait: 'projects/portraits/4.webp' },
         alt: 'Jaddame Plith — creative portfolio preview',
         title: 'Jaddame Plith',
@@ -71,7 +71,7 @@ export const projectsBase: Project[] = [
         tags: ['Creative Studio', 'Portfolio', 'Web Design', 'Interactive'],
     },
     {
-        url: routes.projectsSingle1,
+        url: routes.show,
         img: { wide: 'projects/wide/5.webp', portrait: 'projects/portraits/5.webp' },
         alt: 'Aquatic Sandstorm — experimental digital experience preview',
         title: 'Aquatic Sandstorm',
@@ -84,7 +84,7 @@ export const projectsBase: Project[] = [
         tags: ['Experimental', 'Digital Experience', 'Interactive', 'Technology'],
     },
     {
-        url: routes.projectsSingle1,
+        url: routes.show,
         img: { wide: 'projects/wide/6.webp', portrait: 'projects/portraits/6.webp' },
         alt: 'Zane Gallery — cinematic digital art preview',
         title: 'Zane Gallery',

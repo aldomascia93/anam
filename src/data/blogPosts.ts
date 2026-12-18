@@ -16,7 +16,7 @@ export type BlogPost = {
 
 const posts: BlogPost[] = [
     {
-        url: routes.blogSingle,
+        url: routes.newsArticle,
         date: 'February 20, 2026',
         timeToRead: '8 min read',
         img: 'blogPosts/1.webp',
@@ -26,7 +26,7 @@ const posts: BlogPost[] = [
         text: "Great digital products are rarely defined by a single breakthrough. They're built through hundreds of thoughtful decisions that quietly improve every interaction.",
     },
     {
-        url: routes.blogSingle,
+        url: routes.newsArticle,
         date: 'March 31, 2026',
         timeToRead: '4 min read',
         img: 'blogPosts/2.webp',
@@ -36,7 +36,7 @@ const posts: BlogPost[] = [
         text: 'Creating something simple takes far more intention than adding complexity. The best experiences come from knowing what to leave behind.',
     },
     {
-        url: routes.blogSingle,
+        url: routes.newsArticle,
         date: 'May 04, 2026',
         timeToRead: '7 min read',
         img: 'blogPosts/4.webp',
@@ -46,7 +46,7 @@ const posts: BlogPost[] = [
         text: "Every successful project follows a different path, but the principles stay the same. Here's how we turn ideas into polished digital experiences from day one.",
     },
     {
-        url: routes.blogSingle,
+        url: routes.newsArticle,
         date: 'May 18, 2026',
         timeToRead: '6 min read',
         img: 'blogPosts/3.webp',

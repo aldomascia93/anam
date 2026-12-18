@@ -7,6 +7,7 @@ import { PreloaderProvider } from '@/components/providers/PreloaderProvider';
 import { SmoothScrollProvider } from '@/components/providers/SmoothScrollProvider';
 import { ThemeProvider } from '@/components/providers/ThemeProvider';
 import { TransitionProvider } from '@/components/providers/TransitionProvider';
+import { general } from '@/data/general';
 import { withBasePath } from '@/lib/routes';
 import { siteUrl } from '@/lib/site';
 
@@ -20,30 +21,32 @@ import './globals.css';
 const fontshareCss =
     'https://api.fontshare.com/v2/css?f%5B%5D=general-sans@1&display=swap';
 
+const siteDescription = 'Accademia di danza moderna: corsi per bambini, ragazzi e adulti, insegnanti, spettacoli e iscrizioni.';
+
 export const metadata: Metadata = {
     metadataBase: new URL(siteUrl('/')),
     title: {
-        default: 'Plinth — Next.js Creative Agency & Portfolio Template',
-        template: '%s — Plinth',
+        default: general.name,
+        template: `%s — ${general.name}`,
     },
-    description:
-        'Plinth is a creative agency and portfolio template for Next.js: App Router, SSG, Tailwind v4 and GSAP animation.',
+    description: siteDescription,
+    // PRIMA DEL LANCIO: togliere `robots` quando i contenuti sono veri, così Google indicizza il sito.
+    robots: { index: false, follow: false },
     icons: {
         icon: withBasePath('/favicon.svg'),
     },
     openGraph: {
         type: 'website',
-        siteName: 'Plinth',
-        title: 'Plinth — Next.js Creative Agency & Portfolio Template',
-        description:
-            'A creative agency and portfolio template for Next.js with App Router, SSG, Tailwind v4 and GSAP animation.',
+        locale: 'it_IT',
+        siteName: general.name,
+        title: general.name,
+        description: siteDescription,
         url: '/',
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Plinth — Next.js Creative Agency & Portfolio Template',
-        description:
-            'A creative agency and portfolio template for Next.js with App Router, SSG, Tailwind v4 and GSAP animation.',
+        title: general.name,
+        description: siteDescription,
     },
 };
 
@@ -59,7 +62,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
     return (
-        <html lang="en">
+        <html lang="it">
             <head>
                 <link rel="preconnect" href="https://api.fontshare.com" />
                 <link rel="preconnect" href="https://cdn.fontshare.com" crossOrigin="anonymous" />

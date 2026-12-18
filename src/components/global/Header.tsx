@@ -225,7 +225,7 @@ export function Header({
                             ) : null}
 
                             <Link
-                                href={routes.projectsGridList as Route}
+                                href={routes.shows as Route}
                                 className="hidden lg:block hover-textSlide"
                             >
                                 <span className="hover-textSlide__wrap">
