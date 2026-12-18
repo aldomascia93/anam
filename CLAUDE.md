@@ -1,0 +1,31 @@
+# Sito Anam
+
+Sito costruito sul template Next.js "Plinth" (pacchetto `plinth-next`): Next.js 16 (App Router), React 19, TypeScript strict, Tailwind CSS 4, GSAP (`@gsap/react`), Lenis per lo scroll fluido.
+
+## Struttura
+- Pagine: `src/app/` (le pagine `home-1`…`home-8`, `blog-*`, `projects-*` ecc. sono varianti demo del template). Layout globale e provider in `src/app/layout.tsx`.
+- Componenti: `src/components/` → `global/` (Header, Menu, Footer, Reveal), `sections/`, `blocks/`, `ui/` (Button, Image, Icon…), `providers/` (cursore, preloader, scroll fluido, tema, transizioni), `layouts/PageLayout.tsx`.
+- Contenuti: `src/data/` (un file per sezione o pagina).
+- Utilità: `src/lib/` (`routes.ts` con `BASE_PATH`, `site.ts` con `SITE_URL`, `gsap.ts`, `animations.ts`, `splitText.ts`…). Icone in `src/icons/`.
+- Stile: `src/app/globals.css` importa Tailwind e `src/styles/` (`theme/` token `@theme` colori/tipografia/spaziature/layout, `base.css`, `core/` componenti). Font General Sans da CDN Fontshare.
+- Config: `next.config.mjs` (`trailingSlash`, `typedRoutes`, `basePath` da `NEXT_PUBLIC_BASE_PATH`), URL pubblico da `NEXT_PUBLIC_SITE_URL`.
+
+## Comandi
+`npm run dev`, `npm run build` (genera il sito statico in `out/`), `npm run typecheck`, `npm run lint`. Node ≥ 22.12. Gestore pacchetti: npm (`package-lock.json`).
+
+## Hosting (GitHub Pages)
+- Export statico: `output: 'export'` e `images.unoptimized` in `next.config.mjs` (niente server: niente API route, server action, middleware, `cookies()`/`headers()`, ottimizzazione immagini). `sitemap.ts` e `robots.ts` hanno `dynamic = 'force-static'`. Pagine dinamiche `[param]` richiedono `generateStaticParams`.
+- Deploy: `.github/workflows/pages.yml` a ogni push su `main` (Settings → Pages → Source = "GitHub Actions"). Il workflow ricava dominio e sotto-percorso da `configure-pages` e imposta `NEXT_PUBLIC_SITE_URL` (solo dominio) e `NEXT_PUBLIC_BASE_PATH`. Dominio personalizzato: file `CNAME` nella root (copiato in `out/`).
+- Moduli contatti e commenti blog del template: non servono all'utente (niente backend per i form).
+
+## Verifica
+Dopo le modifiche: `npm run typecheck` e `npm run lint`; dopo modifiche importanti a stile o routing anche `npm run build`.
+
+## Orchestrazione (sessione principale)
+Claude è l'orchestratore; due subagent in `.claude/agents/`: `web-developer` (pagine e componenti TSX, logica, dati, GSAP, SEO, accessibilità, immagini) e `css-expert` (token del tema, `src/styles/`, classi Tailwind, responsive).
+- **Fai da solo** i compiti piccoli (≤ ~3 modifiche puntuali, un file, nessuna esplorazione): costa meno di avviare un agente.
+- **Delega** i compiti più ampi. Nel prompt passa ciò che sai già (file, righe, componenti, decisioni prese dall'utente) così l'agente non riesplora.
+- **Parallelo** solo se i file non si sovrappongono (con Tailwind lo stile sta anche nei TSX: attenzione). Se servono entrambi sullo stesso componente: prima `web-developer` (struttura), poi `css-expert` con i componenti ricevuti.
+- **Follow-up** a un agente già usato: SendMessage, non un nuovo avvio (conserva il contesto).
+- **Ambiguità**: le domande all'utente le fa l'orchestratore; gli agenti si fermano e propongono opzioni.
+- **Chiusura**: esegui la verifica, riassumi all'utente le modifiche. Nessun commit/push senza richiesta.

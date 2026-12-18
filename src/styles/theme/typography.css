@@ -1,0 +1,8 @@
+@theme {
+    --font-sans: "General Sans", system-ui, sans-serif;
+}
+
+@utility text-* { font-size: calc(--value(integer) * 1rem / 16); }
+@utility leading-* { line-height: --value(integer)%; }
+@utility tracking-* { letter-spacing: calc(--value(integer) / 100 * 1em); }
+@utility -tracking-* { letter-spacing: calc(--value(integer) / 100 * -1em); }

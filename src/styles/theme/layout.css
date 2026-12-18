@@ -1,0 +1,139 @@
+:root {
+    --grid-main-width: var(--current-breakpoint);
+    --grid-main-gutter: 1.25rem;
+    --grid-main-column: calc(var(--grid-main-width) / 12);
+    --grid-main-offset: calc((100vw - var(--grid-main-width)) / 2 + 1.25rem);
+
+    @variant sm { --current-breakpoint: theme(--breakpoint-sm); }
+    @variant md { --current-breakpoint: theme(--breakpoint-md); }
+    @variant lg { --current-breakpoint: theme(--breakpoint-lg); }
+    @variant xl { --current-breakpoint: theme(--breakpoint-xl); }
+    @variant 2xl { --current-breakpoint: theme(--breakpoint-2xl); }
+}
+
+@theme {
+    --current-breakpoint: 100%;
+
+    --breakpoint-sm: 40rem;    /* 640px */
+    --breakpoint-md: 48rem;    /* 768px */
+    --breakpoint-lg: 64rem;    /* 1024px */
+    --breakpoint-xl: 80rem;    /* 1280px */
+    --breakpoint-2xl: 102.5rem;
+
+
+    --grid-main-full:
+        [screen-start]
+            minmax(1.25rem, 1fr)
+
+            [container-start]
+                repeat(12, minmax(0, calc(var(--current-breakpoint) / 12)))
+            [container-end] 
+
+            minmax(1.25rem, 1fr)
+        [screen-end]
+    ;
+}
+
+@utility grid-anchor-* {
+    --one-col: calc(((var(--current-breakpoint) - 2.5rem) - var(--grid-main-gutter) * 11) / 12);
+
+    left: calc(
+        var(--grid-main-offset)
+        + var(--one-col) * --value(integer)
+        + var(--grid-main-gutter) * --value(integer)
+    );
+}
+
+@utility container {
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+}
+
+@utility snapSlider {
+    @apply overflow-x-auto flex snap-x snap-mandatory no-scrollbar;
+    @apply px-5 -mx-5 scroll-p-5;
+
+    > * {
+        @apply shrink-0 snap-start;
+    }
+}
+
+@utility no-scrollbar {
+    scrollbar-width: none;
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+@utility absolute-center {
+    @apply absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2;
+}
+
+@utility absolute-none {
+    position: unset;
+    top: unset;
+    left: unset;
+    transform: unset;
+}
+
+@utility rounded-* {
+    --rounded: --value(integer)px;
+    border-radius: --value(integer)px;
+}
+
+
+@layer base {
+    .grid-main {
+        display: grid;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        
+        @variant md {
+            column-gap: 1.25rem;
+        }
+    }
+    
+    .grid-main-full {
+        display: grid;
+        grid-template-columns: var(--grid-main-full);
+    }
+
+    .blog-grid-1 {
+        .blogGrid__item {
+            @apply col-span-6 sm:col-span-6 lg:col-span-4 xl:col-span-3;
+
+            .blogGrid__inner {
+                @apply max-lg:aspect-2/3 xl:aspect-2/3 xl:h-full max-w-full;
+            }
+        }
+
+        .blogGrid__item:nth-child(9n + 1),
+        .blogGrid__item:nth-child(9n + 5),
+        .blogGrid__item:nth-child(9n + 9) {
+            @apply col-span-6 sm:col-span-6 lg:col-span-4 xl:col-span-6;
+
+            .blogGrid__inner {
+                @apply max-lg:aspect-2/3 xl:aspect-4/3 xl:h-full max-w-full;
+            }
+        }
+    }
+
+    .blog-grid-2 {
+        .blogGrid__item {
+            @apply col-span-full sm:col-span-6 lg:col-span-4 xl:col-span-3;
+
+            .blogGrid__inner {
+                @apply max-lg:aspect-2/3 xl:aspect-2/3 xl:h-full max-w-full;
+            }
+        }
+
+        .blogGrid__item:nth-child(9n + 1),
+        .blogGrid__item:nth-child(9n + 5),
+        .blogGrid__item:nth-child(9n + 9) {
+            @apply col-span-full sm:col-span-6 lg:col-span-4 xl:col-span-6;
+
+            .blogGrid__inner {
+                @apply max-lg:aspect-2/3 xl:aspect-4/3 xl:h-full max-w-full;
+            }
+        }
+    }
+}

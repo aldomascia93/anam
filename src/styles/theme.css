@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+@import "./theme/layout.css";
+@import "./theme/colors.css";
+@import "./theme/typography.css";
+@import "./theme/spacing.css";

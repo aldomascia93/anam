@@ -1,0 +1,61 @@
+@theme {
+    --spacing-section-xl: calc(70rem / 16);
+    --spacing-section-lg: calc(60rem / 16);
+    --spacing-section-md: calc(50rem / 16);
+    --spacing-section-sm: calc(50rem / 16);
+    
+    --spacing-section-inner-lg: calc(60rem / 16);
+    --spacing-section-inner-md: calc(50rem / 16);
+    --spacing-section-inner-sm: calc(50rem / 16);
+}
+
+:root {
+    @variant md {
+        --spacing-section-xl: calc(140rem / 16);
+        --spacing-section-lg: calc(100rem / 16);
+        --spacing-section-md: calc(80rem / 16);
+
+        --spacing-section-inner-lg: calc(80rem / 16);
+        --spacing-section-inner-md: calc(60rem / 16);
+        --spacing-section-inner-sm: calc(60rem / 16);
+    }
+
+    @variant lg {
+        --spacing-section-xl: calc(180rem / 16);
+        --spacing-section-lg: calc(140rem / 16);
+        --spacing-section-md: calc(100rem / 16);
+
+        --spacing-section-inner-lg: calc(100rem / 16);
+        --spacing-section-inner-md: calc(80rem / 16);
+        /* --spacing-section-inner-sm: calc(60rem / 16); */
+    }
+    
+    @variant xl {
+        --spacing-section-xl: calc(200rem / 16);
+        --spacing-section-lg: calc(140rem / 16);
+        --spacing-section-md: calc(120rem / 16);
+        --spacing-section-sm: calc(80rem / 16);
+
+        --spacing-section-inner-lg: calc(120rem / 16);
+        --spacing-section-inner-md: calc(100rem / 16);
+        --spacing-section-inner-sm: calc(80rem / 16);
+    }
+}
+
+@utility p-* { padding: calc(--value(integer) * var(--spacing)); }
+@utility pt-* { padding-top: calc(--value(integer) * var(--spacing)); }
+@utility pr-* { padding-right: calc(--value(integer) * var(--spacing)); }
+@utility pb-* { padding-bottom: calc(--value(integer) * var(--spacing)); }
+@utility pl-* { padding-left: calc(--value(integer) * var(--spacing)); }
+@utility px-* { padding-inline: calc(--value(integer) * var(--spacing)); }
+@utility py-* { padding-block: calc(--value(integer) * var(--spacing)); }
+
+@utility m-* { margin: calc(--value(integer) * var(--spacing)); }
+@utility mt-* { margin-top: calc(--value(integer) * var(--spacing)); }
+@utility mr-* { margin-right: calc(--value(integer) * var(--spacing)); }
+@utility mb-* { margin-bottom: calc(--value(integer) * var(--spacing)); }
+@utility ml-* { margin-left: calc(--value(integer) * var(--spacing)); }
+@utility mx-* { margin-inline: calc(--value(integer) * var(--spacing)); }
+@utility my-* { margin-block: calc(--value(integer) * var(--spacing)); }
+
+@utility gap-* { gap: calc(--value(integer) * var(--spacing)); }

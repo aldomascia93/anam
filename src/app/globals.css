@@ -1,0 +1,24 @@
+/*
+ * Global stylesheet — port of plinth-html/src/css/main.css.
+ *
+ * Order matters: tokens first, then base layer, then components.
+ * The rest of the CSS system lives in src/styles/ (1:1 copy of the Astro source).
+ */
+
+@import "tailwindcss";
+@import "../styles/theme.css";
+@import "../styles/base.css";
+
+@import "../styles/core/animations.css";
+
+@import "../styles/core/cursor.css";
+@import "../styles/core/menu.css";
+@import "../styles/core/accordion.css";
+@import "../styles/core/button.css";
+@import "../styles/core/forms.css";
+
+/*
+ * General Sans comes from the Fontshare CDN (see `app/layout.tsx`), same as the
+ * Astro reference. The family is declared in `styles/theme/typography.css`;
+ * the static font files are never shipped because of the Fontshare licence.
+ */

@@ -1,0 +1,76 @@
+.switch {
+    --width: calc(var(--spacing) * 14);
+    --height: calc(var(--spacing) * 9);
+    --outer-gap: calc(var(--spacing) * 1);
+
+    --inner-width: calc(var(--width) - var(--outer-gap) * 2);
+    --thumb-size: calc(var(--height) - var(--outer-gap) * 2);
+    --thumb-travel: calc(var(--inner-width) - var(--thumb-size));
+
+    @apply cursor-pointer inline-flex w-(--width) h-(--height) rounded-full bg-switch-surface-1 p-(--outer-gap);
+
+    .switch__item {
+        @apply absolute left-0 h-full aspect-square rounded-full bg-switch-surface-inner-1;
+        @apply transition-transform ease-(--ease-our-quart) duration-300;
+    }
+
+    input:checked + .switch__item {
+        @apply translate-x-(--thumb-travel);
+    }
+    
+
+    @variant sm {
+        --width: calc(var(--spacing) * 20);
+        --height: calc(var(--spacing) * 12);
+    }
+
+    &.-md {
+        --width: calc(var(--spacing) * 14);
+        --height: calc(var(--spacing) * 9);
+
+        @variant sm {
+            --width: calc(var(--spacing) * 16);
+            --height: calc(var(--spacing) * 10);
+        }
+    }
+}
+
+.radio {
+    @apply inline-flex cursor-pointer;
+
+    .radio__wrap {
+        @apply inline-flex items-center gap-2 rounded-full h-12 px-5 bg-radio-bg-1/4 dark:bg-radio-bg-1/8;
+        @apply transition-colors duration-300 ease-(--ease-power4-out) hover:bg-radio-bg-1/15;
+    }
+
+    .radio__dot {
+        @apply flex shrink-0 size-3 rounded-full border border-radio-dot-1/70;
+        @apply transition-colors duration-300 ease-(--ease-power4-out);
+    }
+
+    input:checked + * .radio__dot {
+        @apply bg-radio-dot-1 border-radio-dot-1
+    }
+}
+
+.toggleGroup {
+    @apply cursor-pointer relative inline-flex min-w-20 h-12 rounded-full p-1 bg-switch-surface-1;
+
+    .toggleGroup__thumb {
+        @apply
+            pointer-events-none absolute h-full rounded-full bg-switch-surface-inner-1
+            origin-left transition-[transform,width] duration-300 ease-(--ease-power4-out) will-change-[transform,width]
+        ;
+    }
+
+    .toggleGroup__item {
+        @apply
+            cursor-pointer relative z-10 flex justify-center items-center gap-2 h-full rounded-full font-medium text-white dark:text-dark-1 px-4
+            transition-colors duration-300 ease-(--ease-power4-out)
+        ;
+
+        &.is-active {
+            @apply text-title-1;
+        }
+    }
+}

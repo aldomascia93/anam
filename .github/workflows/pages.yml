@@ -1,0 +1,63 @@
+# Compila il sito Next.js come file statici (`out/`) e lo pubblica su GitHub Pages a ogni push su main.
+# Requisito una tantum: Settings → Pages → Source = "GitHub Actions".
+# URL e sotto-percorso arrivano da configure-pages: con un dominio personalizzato o un repo
+# `utente.github.io` il sotto-percorso è vuoto, altrimenti è `/nome-repo`.
+name: Pubblica su GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+
+      - id: pages
+        uses: actions/configure-pages@v6
+
+      - run: npm ci
+
+      # base_url include già il sotto-percorso: NEXT_PUBLIC_SITE_URL vuole solo il dominio
+      # (src/lib/site.ts aggiunge BASE_PATH da sé).
+      - name: Build statico
+        run: |
+          export NEXT_PUBLIC_SITE_URL="${BASE_URL%"$BASE_PATH"}"
+          export NEXT_PUBLIC_BASE_PATH="$BASE_PATH"
+          echo "Sito: $NEXT_PUBLIC_SITE_URL  sotto-percorso: '$NEXT_PUBLIC_BASE_PATH'"
+          npm run build
+        env:
+          BASE_URL: ${{ steps.pages.outputs.base_url }}
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          NEXT_TELEMETRY_DISABLED: 1
+
+      - name: Rifinitura
+        run: |
+          touch out/.nojekyll
+          [ -f CNAME ] && cp CNAME out/ || true
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: out
+          include-hidden-files: true
+      - id: deployment
+        uses: actions/deploy-pages@v5

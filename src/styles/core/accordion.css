@@ -1,0 +1,47 @@
+[data-accordion-switch] {
+    [data-accordion-trigger] {
+        display: grid;
+
+        > * {
+            overflow: hidden;
+        }
+    }
+}
+
+[data-accordion-item]:first-child > [data-accordion-trigger] {
+    padding-top: 0 !important;
+}
+
+[data-accordion-content] {
+    display: grid;
+    grid-template-rows: 0fr;
+
+    > * {
+        overflow: hidden;
+    }
+}
+
+
+[data-accordion-trigger] {
+    cursor: pointer;
+}
+
+.hover-list-1 {
+    .hover-list-title {}
+
+    .hover-list-image {
+        @apply transition-[clip-path] duration-600 ease-(--ease-power4-out);
+        clip-path: inset(0px round 16px);
+    }
+
+
+    &:hover {
+        .hover-textSlide__text {
+            transform: translateY(-1.4em);
+        }
+
+        .hover-list-image {
+            clip-path: inset(4px round 16px);
+        }
+    }
+}

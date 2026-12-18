@@ -1,0 +1,108 @@
+:root {
+    --header-height: calc(var(--spacing) * 15);
+    --header-x: calc(var(--spacing) * 5);
+    
+    @variant lg {
+        --header-height: calc(var(--spacing) * 20);
+        --header-x: calc(var(--spacing) * 8);
+    }
+}
+
+.header {
+    .header__container {
+        @apply transition-transform duration-400 ease-(--ease-power3-inOut);
+    }
+
+    .-hide-on-scroll {
+        @apply transition-opacity duration-200 ease-(--ease-power3-out);
+    }
+
+
+    &[data-mode="blend"] {
+        mix-blend-mode: difference;
+    }
+
+    &.is-collapsed {
+        .header__container {
+            @apply -translate-y-full;
+        }
+    }
+
+    &.has-scrolled {
+        .-hide-on-scroll {
+            @apply opacity-0 pointer-events-none;
+        }
+    }
+
+    &.is-menuOpened {
+    }
+}
+
+
+.menu {
+    @apply overflow-clip fixed top-0 left-0 z-20 w-screen h-screen;
+    
+    .menu__bg {
+        @apply absolute inset-0 -z-2 bg-(--color-surface-menu) will-change-transform scale-y-0 origin-bottom;
+    }
+
+    .menu__wrapWrap {
+    }
+
+    .menu__wrap {
+        @variant md {
+            padding-left: calc((100vw - 80px) / 12 * 3);
+        }
+    }
+
+    .menu__content {
+        @apply overflow-clip relative h-full;
+    }
+    
+    .menu__list {
+        @apply h-full;
+        
+        > li {}
+    }
+
+    ul {
+        @apply max-md:overflow-hidden absolute top-0 left-0 right-0 no-scrollbar pt-(--header-height) pb-8;
+        
+        > li {
+            @apply overflow-hidden shrink-0 my-[-0.2em] text-[5.8vw];
+        }
+
+        a, button {
+            @apply relative block w-full;
+            @apply text-[12.0vw] leading-105 -tracking-2 font-medium py-2;
+            @apply translate-y-full opacity-40 transition-opacity duration-300 ease-(--ease-power4-out);
+
+            @variant sm {
+                @apply text-[8.2vw] py-[0.1em] pl-12;
+            }
+
+            @variant lg {
+                @apply text-[6.8vw] py-3;
+            }
+
+            &::before {
+                @apply absolute top-1.5 left-0 hidden text-10 leading-100 tracking-0;
+                content: attr(data-count);
+                
+                @variant sm {
+                    @apply block top-6 text-16;
+                }
+            }
+
+            &:hover {
+                @apply opacity-100;
+            }
+        }
+
+        &.is-active {
+            /* @apply overflow-y-scroll; */
+        }
+    }
+
+    .menu__submenu {}
+}
