@@ -10,7 +10,6 @@ import {
     type ReactNode,
 } from 'react';
 
-import { Video } from '@/components/ui/Video';
 import { general } from '@/data/general';
 import { gsap, registerGsap } from '@/lib/gsap';
 import { splitTextIntoChars } from '@/lib/splitText';
@@ -35,7 +34,33 @@ const PreloaderContext = createContext<PreloaderApi | null>(null);
 const CONFIG = {
     clipPathDuration: 1.0,
     bgEase: 'expo.inOut',
+    /** Max wait for web fonts before the intro starts (the content is hidden meanwhile). */
+    fontTimeout: 500,
+    /** Speed of the full intro: >1 shortens it (1 = template timing, ~3.3s). */
+    introTimeScale: 1.6,
+    /** Shown once per browser session; later full loads get only a quick curtain lift. */
+    sessionKey: 'preloader-intro-seen',
 };
+
+function prefersReducedMotion(): boolean {
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+function introAlreadySeen(): boolean {
+    try {
+        return window.sessionStorage.getItem(CONFIG.sessionKey) === '1';
+    } catch {
+        return false;
+    }
+}
+
+function markIntroSeen(): void {
+    try {
+        window.sessionStorage.setItem(CONFIG.sessionKey, '1');
+    } catch {
+        // Storage unavailable (private mode): the intro simply plays again.
+    }
+}
 
 /**
  * Port of `global/Preloader.js` + `Preloader.astro`.
@@ -85,15 +110,32 @@ export function PreloaderProvider({ children }: { children: ReactNode }) {
         let cancelled = false;
 
         const start = async () => {
+            // Reduced motion, or intro already seen in this session: lift the curtain
+            // right away instead of replaying the ~2s intro (it hides the LCP content).
+            if (prefersReducedMotion() || introAlreadySeen()) {
+                const quick = prefersReducedMotion() ? 0 : 0.5;
+
+                introDeferred.resolve();
+                timeline = gsap.timeline({ onComplete: () => readyDeferred.resolve() });
+                timeline.to(root, {
+                    clipPath: 'inset(0% 0% 100% 0%)',
+                    duration: quick,
+                    ease: CONFIG.bgEase,
+                });
+                return;
+            }
+
             // Split only after fonts are ready, otherwise the measured lines shift.
             await Promise.race([
                 document.fonts?.ready ?? Promise.resolve(),
-                new Promise((resolve) => window.setTimeout(resolve, 1500)),
+                new Promise((resolve) => window.setTimeout(resolve, CONFIG.fontTimeout)),
             ]);
 
             if (cancelled || !rootRef.current) {
                 return;
             }
+
+            markIntroSeen();
 
             if (title) {
                 split = splitTextIntoChars(title);
@@ -101,6 +143,7 @@ export function PreloaderProvider({ children }: { children: ReactNode }) {
             }
 
             timeline = buildIntro();
+            timeline.timeScale(CONFIG.introTimeScale);
             timeline.eventCallback('onComplete', () => readyDeferred.resolve());
         };
 
@@ -329,16 +372,9 @@ export function PreloaderProvider({ children }: { children: ReactNode }) {
                     data-progress
                 />
 
-                <div ref={mediaRef} className="absolute inset-0 -z-1 opacity-0" data-media>
-                    <Video
-                        autoPlay
-                        muted
-                        playsInline
-                        loop
-                        src="videos/bg.mp4"
-                        className="brightness-90 blur-[8px] size-full object-cover"
-                    />
-                </div>
+                {/* The blurred background video was removed for performance (it downloaded
+                    on every first load, under the curtain). `mediaRef` stays so the
+                    timelines keep working if a background is added back. */}
 
                 <div
                     ref={titleRef}

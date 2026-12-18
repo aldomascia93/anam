@@ -38,7 +38,8 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
         const instance = new Lenis({
             duration: 1.0,
             easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-            smoothWheel: true,
+            // Native scrolling for users who ask for less motion.
+            smoothWheel: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
         });
 
         const onScroll = () => ScrollTrigger.update();

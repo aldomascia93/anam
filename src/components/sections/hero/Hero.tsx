@@ -205,6 +205,7 @@ export function Hero() {
 
             <div className="absolute inset-0 -z-1" data-bg-video aria-hidden="true">
                 <Video
+                    eager
                     autoPlay
                     muted
                     playsInline
@@ -302,6 +303,7 @@ export function Hero() {
                                 data-video-section
                             >
                                 <Video
+                                    eager
                                     autoPlay
                                     muted
                                     playsInline

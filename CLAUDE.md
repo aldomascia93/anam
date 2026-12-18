@@ -11,6 +11,12 @@ Sito di un'accademia di danza moderna (nome segnaposto "Anam" in `src/data/gener
 - Stile: `src/app/globals.css` importa Tailwind e `src/styles/` (`theme/` token `@theme` colori/tipografia/spaziature/layout, `base.css`, `core/` componenti). Font General Sans da CDN Fontshare.
 - Config: `next.config.mjs` (`trailingSlash`, `typedRoutes`, `basePath` da `NEXT_PUBLIC_BASE_PATH`), URL pubblico da `NEXT_PUBLIC_SITE_URL`.
 
+## Performance
+- Preloader (`src/components/providers/PreloaderProvider.tsx`): intro completa solo alla prima visita della sessione (`sessionStorage`), accelerata (`introTimeScale`), attesa font max 500 ms; saltata con `prefers-reduced-motion`. Niente video di sfondo nel preloader.
+- Video (`src/components/ui/Video.tsx`): gli `autoPlay` sono lazy (scaricati e avviati solo vicino al viewport, in pausa fuori); per i video visibili all'apertura (hero) usare `eager`. Video veri: mp4 compressi e brevi, oppure YouTube/Vimeo con `VideoModal`.
+- Lenis: scroll fluido della rotella disattivato con `prefers-reduced-motion`.
+- Misure: Lighthouse va lanciato su un server che comprime (es. `npx serve out`), non `python3 -m http.server`; lo Speed Index è poco affidabile con le animazioni d'ingresso: guardare il filmstrip.
+
 ## Comandi
 `npm run dev`, `npm run build` (genera il sito statico in `out/`), `npm run typecheck`, `npm run lint`. Node ≥ 22.12. Gestore pacchetti: npm (`package-lock.json`).
 
