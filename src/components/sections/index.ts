@@ -12,4 +12,3 @@ export * from './portfolio';
 export * from './pricing';
 export * from './scroll';
 export * from './services';
-export * from './stats';

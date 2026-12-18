@@ -1,7 +1,7 @@
 /** Port of `plinth-html/src/data/services.js` (home-1 + accordion variants). */
 
 import type { AccordionItemData } from './accordion';
-import { projectsBase, type Project } from './projects';
+import type { Project } from './projects';
 
 export type ServiceBig = {
     img: string;
@@ -92,37 +92,6 @@ export type ServicePersonal = {
     text: string;
     tags: string[];
 };
-
-/** Port of `servicesPersonal` — the capabilities list on `/home-7/`. */
-export const servicesPersonal: ServicePersonal[] = [
-    {
-        title: 'Web Design',
-        text: 'I design clear, modern websites that balance strong visuals with a thoughtful user experience. From structure and UX to the final visual details, every part is designed with purpose.',
-        tags: [
-            'UX & UI Design',
-            'Web Design',
-            'Art Direction',
-            'Prototyping',
-            'Design Systems',
-        ],
-    },
-    {
-        title: 'Development',
-        text: 'I build fast, responsive websites with clean code and smooth interactions. Every project is built to feel polished, perform well, and stay easy to maintain.',
-        tags: [
-            'Frontend Development',
-            'Creative Development',
-            'CMS Integration',
-            'Animation',
-            'Performance',
-        ],
-    },
-    {
-        title: 'Branding',
-        text: 'I create simple, distinctive identities that give brands a clear visual direction. From typography and color to the details that make everything feel consistent.',
-        tags: ['Visual Identity', 'Art Direction', 'Typography', 'Color Systems', 'Brand Guidelines'],
-    },
-];
 
 export type ServicePage = {
     img: string;
@@ -232,41 +201,5 @@ export const servicesPage: ServicePage[] = [
             },
         ],
         relatedProjects: [0, 4],
-    },
-];
-
-/** Port of `services1` — the accordion list on `/home-2/`. */
-export const services1: ServiceAccordion[] = [
-    {
-        img: 'misc/4.webp',
-        alt: 'Abstract branding composition',
-        title: 'Brand Strategy & Visual Identity',
-        text: 'We translate your core concept into a distinctive visual language with uncompromising aesthetics.',
-        tags: ['Brand Strategy', 'Creative Direction', 'Visual Identity', 'Brand Guidelines', 'Positioning'],
-        relatedProjects: [projectsBase[0], projectsBase[1]],
-    },
-    {
-        img: 'misc/3.webp',
-        alt: 'Immersive digital interface',
-        title: 'Immersive Digital Experience',
-        text: 'We craft high-end web interfaces where bold creative vision meets seamless digital experience.',
-        tags: ['UI Design', 'UX Design', 'Interaction Design', 'Prototyping'],
-        relatedProjects: [projectsBase[2], projectsBase[3]],
-    },
-    {
-        img: 'misc/5.webp',
-        alt: 'Creative development interface',
-        title: 'High-Performance Development',
-        text: 'We turn creative concepts into lightning-fast digital realities optimized for flawless execution.',
-        tags: ['Frontend Development', 'Creative Development', 'Performance', 'Technical Architecture'],
-        relatedProjects: [projectsBase[0], projectsBase[2]],
-    },
-    {
-        img: 'misc/6.webp',
-        alt: 'Motion design interface',
-        title: 'Creative Motion & Interaction',
-        text: 'We bring static interfaces to life through seamless motion and responsive environments.',
-        tags: ['Motion Design', 'Micro-Interactions', 'Transitions', 'Interaction Design'],
-        relatedProjects: [projectsBase[3], projectsBase[1]],
     },
 ];

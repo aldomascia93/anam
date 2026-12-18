@@ -1,6 +1,5 @@
 /** Port of `plinth-html/src/data/testimonialsData.js` (full list used by home-1). */
 
-import { clients } from './clients';
 import { projectsScroll2 } from './projects';
 
 export type Testimonial = {
@@ -57,24 +56,6 @@ export type TestimonialCardData = Testimonial & {
     clientHeight: number;
 };
 
-/** Port of `testimonialsCard2` — slider cards with dark/light client logos. */
-export const testimonialsCard2: TestimonialCardData[] = testimonials.map((testimonial, index) => ({
-    ...testimonial,
-    clientImg: `clients/dark/${index + 1}.svg`,
-    clientImgLight: `clients/light/${index + 1}.svg`,
-    clientAlt: 'client logo',
-    clientWidth: clients[index].width,
-    clientHeight: clients[index].height,
-}));
-
 export type TestimonialCard1Data = TestimonialCardData & {
     isReversed?: boolean;
 };
-
-/** Port of `testimonialsCard1` — alternating cards on `/home-4/`. */
-export const testimonialsCard1: TestimonialCard1Data[] = testimonialsCard2.map(
-    (testimonial, index) => ({
-        ...testimonial,
-        isReversed: index % 2 === 1,
-    }),
-);

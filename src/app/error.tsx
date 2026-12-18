@@ -44,7 +44,7 @@ export default function ErrorPage({
                         {siteCopy.error.retry}
                     </button>
 
-                    <a href={withBasePath(routes.home1)} className="button -md -outline -button-type-1">
+                    <a href={withBasePath(routes.home)} className="button -md -outline -button-type-1">
                         {siteCopy.error.button}
                     </a>
                 </div>

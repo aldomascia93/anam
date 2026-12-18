@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
 
-import { BlogComment, BlogCommentForm, BlogContent } from '@/components/blocks';
+import { BlogContent } from '@/components/blocks';
 import { PageLayout } from '@/components/layouts/PageLayout';
 import { ImageSection } from '@/components/sections';
 import { Image } from '@/components/ui';
 import { blogPosts3 } from '@/data/blogPosts';
-import { blogComments, blogSingle } from '@/data/blogSingle';
+import { blogSingle } from '@/data/blogSingle';
 import { general } from '@/data/general';
 import { team } from '@/data/team';
 import { routes } from '@/lib/routes';
@@ -184,31 +184,6 @@ export default function BlogSinglePage() {
                                     </div>
 
                                     <div className="w-full h-px bg-line-1" />
-                                </div>
-
-                                <div>
-                                    <h2 className="text-32 sm:text-48 leading-120 font-medium mb-8 md:mb-15">
-                                        {blogSingle.comments.title}
-                                    </h2>
-
-                                    <div className="grid gap- y-10 *:first:border-t *:border-b">
-                                        {blogComments.map((comment) => (
-                                            <BlogComment
-                                                key={comment.name}
-                                                className="border-line-1 py-10"
-                                                data={comment}
-                                                reply={blogSingle.comments.reply}
-                                            />
-                                        ))}
-                                    </div>
-                                </div>
-
-                                <div>
-                                    <h2 className="text-32 sm:text-48 leading-120 font-medium mb-8 md:mb-15">
-                                        {blogSingle.form.title}
-                                    </h2>
-
-                                    <BlogCommentForm copy={blogSingle.form} />
                                 </div>
                             </div>
                         </div>

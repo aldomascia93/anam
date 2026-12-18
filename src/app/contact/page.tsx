@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
 import type { Metadata } from 'next';
 
-import { ContactForm1, PageHero } from '@/components/blocks';
+import { PageHero } from '@/components/blocks';
 import { PageLayout } from '@/components/layouts/PageLayout';
 import { FaqInner, VideoSection } from '@/components/sections';
 import { Image } from '@/components/ui';
@@ -87,10 +87,6 @@ export default function ContactPage() {
                                     {general.email}
                                 </div>
                             </div>
-                        </div>
-
-                        <div className="col-span-full lg:col-span-6">
-                            <ContactForm1 />
                         </div>
                     </div>
                 </div>

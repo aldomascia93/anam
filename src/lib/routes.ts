@@ -17,33 +17,17 @@ export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 export const routes = {
     home: '/',
 
-    home1: '/home-1',
-    home2: '/home-2',
-    home3: '/home-3',
-    home4: '/home-4',
-    home5: '/home-5',
-    home6: '/home-6',
-    home7: '/home-7',
-    home8: '/home-8',
-
     aboutUs: '/about-us',
     services: '/services',
     pricing: '/pricing',
     team: '/team',
     contact: '/contact',
 
-    blogList: '/blog-list',
     blogGrid1: '/blog-grid-1',
-    blogGrid2: '/blog-grid-2',
     blogSingle: '/blog-single',
 
-    projectsSequence: '/projects-sequence',
     projectsGridList: '/projects-grid-list',
-    projectsGridListMarquee: '/projects-grid-list-marquee',
-    projectsGridCols2: '/projects-grid-cols-2',
-    projectsGridAsymmetric: '/projects-grid-asymmetric',
     projectsSingle1: '/projects-single-1',
-    projectsSingle2: '/projects-single-2',
 
     notFound: '/404',
 } as const;

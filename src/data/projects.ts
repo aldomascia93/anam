@@ -32,7 +32,7 @@ export const projectsBase: Project[] = [
         tags: ['Architecture', 'Digital Identity', 'Art Direction', 'Web Design'],
     },
     {
-        url: routes.projectsSingle2,
+        url: routes.projectsSingle1,
         img: { wide: 'projects/wide/2.webp', portrait: 'projects/portraits/2.webp' },
         alt: 'Zinut Lekler — fashion identity preview',
         title: 'Zinut Lekler',
@@ -45,7 +45,7 @@ export const projectsBase: Project[] = [
         tags: ['Fashion', 'Brand Identity', 'Campaign', 'Digital Experience'],
     },
     {
-        url: routes.projectsSingle2,
+        url: routes.projectsSingle1,
         img: { wide: 'projects/wide/3.webp', portrait: 'projects/portraits/3.webp' },
         alt: 'Simplific — SaaS interface preview',
         title: 'Simplific',
@@ -84,7 +84,7 @@ export const projectsBase: Project[] = [
         tags: ['Experimental', 'Digital Experience', 'Interactive', 'Technology'],
     },
     {
-        url: routes.projectsSingle2,
+        url: routes.projectsSingle1,
         img: { wide: 'projects/wide/6.webp', portrait: 'projects/portraits/6.webp' },
         alt: 'Zane Gallery — cinematic digital art preview',
         title: 'Zane Gallery',
@@ -111,70 +111,6 @@ export type AsymmetricProject = Project & {
     logoHeight?: number;
     videoPreview?: string;
 };
-
-/** Port of `projectsAsymetricGrid` from the Astro data layer. */
-export const projectsAsymetricGrid: AsymmetricProject[] = [
-    {
-        ...projectsBase[0],
-        grid: 'col-span-full md:col-span-6 lg:col-[4/span_7]',
-        imgClass: 'aspect-2/3 lg:aspect-3/2',
-        logo: 'clients/flat/1.svg',
-        logoAlt: 'Client logo',
-        logoWidth: 182,
-        logoHeight: 40,
-        videoPreview: 'videos/5.mp4',
-    },
-    {
-        ...projectsBase[1],
-        grid: 'col-span-full md:col-span-6 lg:col-[1/span_4] lg:pr-10 self-center',
-        imgClass: 'aspect-2/3 lg:aspect-5/6',
-        logo: 'clients/flat/2.svg',
-        logoAlt: 'Client logo',
-        logoWidth: 149,
-        logoHeight: 40,
-        videoPreview: 'videos/2.mp4',
-    },
-    {
-        ...projectsBase[2],
-        grid: 'col-span-full md:col-span-6 lg:col-[7/-1] lg:mt-50',
-        imgClass: 'aspect-2/3 lg:aspect-8/10',
-        logo: 'clients/flat/3.svg',
-        logoAlt: 'Client logo',
-        logoWidth: 242,
-        logoHeight: 48,
-        videoPreview: 'videos/7.mp4',
-    },
-    {
-        ...projectsBase[3],
-        grid: 'col-span-full md:col-span-6 lg:col-[3/span_7] lg:mt-50',
-        imgClass: 'aspect-2/3 lg:aspect-3/2',
-        logo: 'clients/flat/4.svg',
-        logoAlt: 'Client logo',
-        logoWidth: 213,
-        logoHeight: 40,
-        videoPreview: 'videos/4.mp4',
-    },
-    {
-        ...projectsBase[4],
-        grid: 'col-span-full md:col-span-6 lg:col-[1/span_6] lg:mt-50',
-        imgClass: 'aspect-2/3 lg:aspect-5/6',
-        logo: 'clients/flat/5.svg',
-        logoAlt: 'Client logo',
-        logoWidth: 151,
-        logoHeight: 48,
-        videoPreview: 'videos/1.mp4',
-    },
-    {
-        ...projectsBase[5],
-        grid: 'col-span-full md:col-span-6 lg:col-[9/-1] self-center lg:pl-10',
-        imgClass: 'aspect-2/3 lg:aspect-8/10',
-        logo: 'clients/flat/6.svg',
-        logoAlt: 'Client logo',
-        logoWidth: 210,
-        logoHeight: 48,
-        videoPreview: 'videos/6.mp4',
-    },
-];
 
 export const projectsScroll1 = projectsBase;
 export const projectsScroll2 = projectsBase;
@@ -204,16 +140,3 @@ export const projects1: AsymmetricProject[] = projectsBase.slice(0, 6).map((proj
 export type VideoPreviewProject = Project & {
     videoPreview: string;
 };
-
-/** Port of `projects4` — the two-column video grid on `/home-4/`. */
-export const projects4: VideoPreviewProject[] = projectsBase.slice(0, 6).map((project, index) => ({
-    ...project,
-    videoPreview: [
-        'videos/5.mp4',
-        'videos/2.mp4',
-        'videos/7.mp4',
-        'videos/4.mp4',
-        'videos/1.mp4',
-        'videos/6.mp4',
-    ][index] ?? 'videos/1.mp4',
-}));

@@ -32,28 +32,4 @@ export const projectsSingleCopy = {
             video: 'videos/8.mp4',
         },
     },
-    two: {
-        timeline: '2 weeks',
-        overviewTitle: 'Turning complexity into a product people can understand.',
-        overviewText: [
-            'Simplific came to us with a product built around complex workflows, dense information, and multiple user journeys. While the platform was powerful, its interface made everyday tasks feel harder than they needed to be. Our goal was to create a clearer product experience without stripping away the depth that made the platform valuable.',
-            'We rethought the interface from the ground up, creating a scalable design system that brings structure to complex workflows and gives every part of the product a consistent visual language.',
-        ],
-        solution: 'We redesigned Simplific around a clear hierarchy of information, intuitive navigation, and flexible interface patterns. Instead of treating each workflow as a separate experience, we built a unified system of components and interactions that could scale across the entire platform.',
-        quote: {
-            text: '“They took the time to understand where we were going, then built a visual language that felt unmistakably ours.”',
-            author: 'Daniel Mercer',
-            role: 'Novera Systems, Head of Product',
-        },
-        assets: {
-            base: 'projectsSingle/simplific/',
-            wide: 'wide-1.webp',
-            grid1: ['grid-1-1.webp', 'grid-1-2.webp'],
-            phones: ['phone-1-1.webp', 'phone-1-2.webp'],
-            bg1: 'bg-1.webp',
-            bg2: 'bg-2.webp',
-            video1: 'videos/6.mp4',
-            video2: 'videos/8.mp4',
-        },
-    },
 } as const;

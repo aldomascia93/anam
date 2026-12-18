@@ -28,6 +28,3 @@ export const clients: Client[] = names.map((name, index) => ({
     caption: '2026',
     ...sizes[index],
 }));
-
-/** Port of `clientsPersonal` — the eight-tile personal grid on `/home-5/`. */
-export const clientsPersonal: Client[] = [...clients, clients[0], clients[1]];

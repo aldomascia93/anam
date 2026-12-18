@@ -199,7 +199,7 @@ export function Header({
                 <div className="header__container flex justify-between items-center h-(--header-height) px-(--header-x)">
                     <div className="header__el pointer-events-auto">
                         <Link
-                            href={routes.home1 as Route}
+                            href={routes.home as Route}
                             className="hover-textSlide block text-14 lg:text-16 -tracking-1 font-medium"
                         >
                             <span className="hover-textSlide__wrap">
@@ -225,7 +225,7 @@ export function Header({
                             ) : null}
 
                             <Link
-                                href={routes.projectsGridCols2 as Route}
+                                href={routes.projectsGridList as Route}
                                 className="hidden lg:block hover-textSlide"
                             >
                                 <span className="hover-textSlide__wrap">

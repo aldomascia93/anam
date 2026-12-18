@@ -44,7 +44,7 @@ export default function NotFound() {
                             </p>
 
                             <div data-anim="slide-up delay-3" className="mt-8 md:mt-12">
-                                <Button href={routes.home1} className="-md -solid -button-type-1">
+                                <Button href={routes.home} className="-md -solid -button-type-1">
                                     {copy.button}
                                 </Button>
                             </div>

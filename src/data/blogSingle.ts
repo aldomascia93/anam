@@ -8,30 +8,6 @@ export type BlogCommentData = {
     text: string;
 };
 
-export const blogComments: BlogCommentData[] = [
-    {
-        img: 'testimonials/avatars/1.webp',
-        alt: 'Portrait of Daniel Carter',
-        name: 'Daniel Carter',
-        date: 'February 21, 2026',
-        text: "This is so true. It's usually the small things that make a product feel really polished, even if you can't immediately point out what changed.",
-    },
-    {
-        img: 'testimonials/avatars/3.webp',
-        alt: 'Portrait of Sophie Martin',
-        name: 'Sophie Martin',
-        date: 'May 04, 2026',
-        text: 'I think consistency is a huge part of this too. One good interaction is nice, but having that same level of care across the whole product makes a much bigger difference.',
-    },
-    {
-        img: 'testimonials/avatars/2.webp',
-        alt: 'Portrait of James Wilson',
-        name: 'James Wilson',
-        date: 'August 24, 2026',
-        text: "The point about small decisions really resonated with me. Most of the work that makes a product better isn't necessarily the work users ever notice.",
-    },
-];
-
 export const blogSingle = {
     readTime: '8 min read',
     excerpt:

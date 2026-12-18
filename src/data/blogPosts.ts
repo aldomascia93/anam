@@ -57,8 +57,6 @@ const posts: BlogPost[] = [
     },
 ];
 
-export const blogPosts1 = posts;
-
 export type BlogCardData = BlogPost & {
     gridClass?: string;
     imgClass?: string;

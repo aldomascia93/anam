@@ -12,30 +12,15 @@ export const dynamic = 'force-static';
  */
 const pages = [
     routes.home,
-    routes.home1,
-    routes.home2,
-    routes.home3,
-    routes.home4,
-    routes.home5,
-    routes.home6,
-    routes.home7,
-    routes.home8,
     routes.aboutUs,
     routes.services,
     routes.pricing,
     routes.team,
     routes.contact,
-    routes.blogList,
     routes.blogGrid1,
-    routes.blogGrid2,
     routes.blogSingle,
     routes.projectsGridList,
-    routes.projectsGridListMarquee,
-    routes.projectsGridCols2,
-    routes.projectsGridAsymmetric,
-    routes.projectsSequence,
     routes.projectsSingle1,
-    routes.projectsSingle2,
 ] as const;
 
 const withTrailingSlash = (path: string) => (path === '/' ? '/' : `${path}/`);

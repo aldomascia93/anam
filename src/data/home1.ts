@@ -26,7 +26,7 @@ export const home1 = {
     projects: {
         count: '(12)',
         title: 'View All Projects',
-        href: routes.projectsGridCols2,
+        href: routes.projectsGridList,
         linkLabel: 'View all projects',
     },
     about: {
