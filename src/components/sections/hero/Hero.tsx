@@ -8,8 +8,6 @@ import { useRef } from 'react';
 import { Glare } from '@/components/blocks/Glare';
 import { VideoModal } from '@/components/blocks/VideoModal';
 import { usePreloader } from '@/components/providers/PreloaderProvider';
-import { Image } from '@/components/ui/Image';
-import { Play } from '@/components/ui/Play';
 import { Plus } from '@/components/ui/Plus';
 import { Video } from '@/components/ui/Video';
 import { general } from '@/data/general';
@@ -37,7 +35,6 @@ export function Hero() {
 
             const header = document.querySelector<HTMLElement>('[data-header]');
             const bg = hero.querySelector<HTMLElement>('[data-bg-video]');
-            const media = hero.querySelector<HTMLElement>('[data-media]');
             const info = hero.querySelector<HTMLElement>('[data-info]');
             const line = hero.querySelector<HTMLElement>('[data-line]');
             const el = hero.querySelector<HTMLElement>('[data-el]');
@@ -68,7 +65,6 @@ export function Hero() {
             gsap.set(line, { scaleX: 0, transformOrigin: 'left' });
             gsap.set(button, { opacity: 0, y: '12px' });
             gsap.set(info, { opacity: 0, y: '12px' });
-            gsap.set(media, { clipPath: 'inset(50% 50% 50% 50% round 24px)' });
 
             let timeline: gsap.core.Timeline | null = null;
             let cancelled = false;
@@ -144,19 +140,7 @@ export function Hero() {
                         duration: 0.8,
                         ease: 'expo.inOut',
                     })
-                    .fromTo(
-                        media,
-                        {
-                            clipPath: 'inset(50% 50% 50% 50% round 24px)',
-                        },
-                        {
-                            clipPath: 'inset(0% 0% 0% 0% round 24px)',
-                            duration: 1.4,
-                            ease: 'power3.out',
-                        },
-                        '<+=0.4',
-                    )
-                    .to(header, anim, '<')
+                    .to(header, anim, '<+=0.4')
                     .to(info, anim, '<+=0.1')
                     .fromTo(
                         textItems,
@@ -213,8 +197,10 @@ export function Hero() {
                     playsInline
                     loop
                     src={home1.hero.bgVideo}
-                    className="brightness-90 blur-[8px] size-full object-cover"
+                    className="size-full object-cover"
                 />
+                {/* Velo scuro: tiene leggibili testo e titolo sopra il video. */}
+                <div className="absolute inset-0 bg-linear-to-b from-dark-2/75 via-dark-2/35 to-dark-2/80" />
             </div>
 
             <div className="md:h-screen md:min-h-screen flex flex-col pt-(--header-height) pb-8 md:pb-(--header-x)">
@@ -251,25 +237,29 @@ export function Hero() {
                                         className="lg:absolute bottom-0 right-(--header-x) max-lg:mt-6"
                                         data-button
                                     >
-                                        <div className="hidden lg:block text-14 lg:text-16 leading-100 font-medium text-content-1 mb-3">
-                                            {home1.hero.years}
-                                        </div>
+                                        <div className="flex flex-wrap lg:flex-col lg:items-end gap-2" data-video-section>
+                                            <Link
+                                                href={home1.hero.ctaHref as Route}
+                                                className="button -sm -solid -button-type-1"
+                                            >
+                                                {home1.hero.cta}
+                                                <span className="size-1.5 rounded-full bg-current" />
+                                            </Link>
 
-                                        <Link
-                                            href={home1.hero.ctaHref as Route}
-                                            className="button -xs -solid -button-type-1"
-                                        >
-                                            <Image
-                                                src={home1.hero.avatar.src}
-                                                alt={home1.hero.avatar.alt}
-                                                width={80}
-                                                height={80}
-                                                sizes="24px"
-                                                className="size-6 object-cover rounded-full"
-                                            />
-                                            {home1.hero.cta}
-                                            <span className="size-1.5 rounded-full bg-current" />
-                                        </Link>
+                                            <button
+                                                type="button"
+                                                className="button -sm -outline -button-type-1"
+                                                data-video-open
+                                            >
+                                                <span
+                                                    aria-hidden="true"
+                                                    className="size-2.5 bg-current [clip-path:polygon(15%_0%,15%_100%,100%_50%)]"
+                                                />
+                                                {home1.hero.playLabel}
+                                            </button>
+
+                                            <VideoModal type="youtube" src={home1.hero.videoId} />
+                                        </div>
                                     </div>
 
                                     <div className="origin-bottom-left mt-40 md:mt-auto" data-title-wrap>
@@ -299,31 +289,6 @@ export function Hero() {
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                        </div>
-
-                        <div className="md:absolute top-0 right-(--header-x) mt-8 md:mt-0">
-                            <div
-                                className="overflow-clip relative w-full md:w-[220px] 2xl:w-[240px] aspect-4/3 md:aspect-2/3 rounded-16 lg:rounded-20"
-                                data-media
-                                data-module="video-modal"
-                                data-video-section
-                            >
-                                <Video
-                                    eager
-                                    autoPlay
-                                    muted
-                                    playsInline
-                                    loop
-                                    src={home1.hero.video}
-                                    className="size-full object-cover"
-                                />
-
-                                <div className="absolute top-1/2 left-1/2 z-2 -translate-x-1/2 -translate-y-1/2">
-                                    <Play size="sm" aria-label={home1.hero.playLabel} data-video-open />
-                                </div>
-
-                                <VideoModal type="youtube" src="ANYfx4-jyqY" />
                             </div>
                         </div>
                     </div>

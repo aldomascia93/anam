@@ -5,18 +5,15 @@ import { general } from './general';
 /** Testi della home. Contenuti segnaposto: sostituirli con quelli reali. */
 export const home1 = {
     hero: {
-        bgVideo: 'videos/bg.mp4',
-        video: 'videos/1.mp4',
+        /** Video di sfondo dell'hero (esempio: Mixkit, licenza gratuita). */
+        bgVideo: 'videos/hero.mp4',
         location: 'Città · dal 2012',
-        years: 'Dal 2012',
         text: 'Accademia di danza moderna per bambini, ragazzi e adulti. Hip hop, contemporaneo, modern jazz e tanto altro: si impara con rigore, ci si diverte in sala e si sale insieme sul palco.',
         cta: 'Prenota una lezione di prova',
         ctaHref: routes.contact,
-        playLabel: 'Guarda il video dell’accademia',
-        avatar: {
-            src: 'team/avatars/1.webp',
-            alt: 'Ritratto di un’insegnante dell’accademia',
-        },
+        playLabel: 'Guarda il video',
+        /** ID YouTube del video dell'accademia (segnaposto: video del template). */
+        videoId: 'ANYfx4-jyqY',
         title: {
             sr: `${general.name} — Accademia di danza moderna`,
             first: general.name,

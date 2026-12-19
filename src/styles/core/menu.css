@@ -59,9 +59,9 @@
         @apply overflow-clip relative h-full;
     }
     
+    /* Natural height (no `h-full`): Menu.tsx measures the list to size the
+       Lenis scroller, so a full-height list would never scroll. */
     .menu__list {
-        @apply h-full;
-        
         > li {}
     }
 
@@ -77,12 +77,14 @@
             @apply text-[12.0vw] leading-105 -tracking-2 font-medium py-2;
             @apply translate-y-full opacity-40 transition-opacity duration-300 ease-(--ease-power4-out);
 
+            /* Size also capped by viewport height, so ~8 items fit on a laptop
+               screen; with more items the list scrolls. */
             @variant sm {
-                @apply text-[8.2vw] py-[0.1em] pl-12;
+                @apply text-[min(8.2vw,8vh)] py-[0.1em] pl-12;
             }
 
             @variant lg {
-                @apply text-[6.8vw] py-3;
+                @apply text-[min(6.8vw,7.5vh)] py-3;
             }
 
             &::before {
