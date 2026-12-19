@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 
 import { ImageCardTeam, PageHero, Parallax, StatCounter } from '@/components/blocks';
 import { PageLayout } from '@/components/layouts/PageLayout';
-import { SectionShift } from '@/components/sections';
+import { PartnersSection, SectionShift } from '@/components/sections';
 import { Button, Image, Plus, Subtitle } from '@/components/ui';
 import { about } from '@/data/about';
 import { general } from '@/data/general';
@@ -15,13 +15,13 @@ export const metadata: Metadata = {
     description: about.hero.text,
     alternates: { canonical: siteUrl(`${routes.aboutUs}/`) },
     openGraph: {
-        title: `Chi siamo — ${general.name}`,
+        title: `Chi siamo — ${general.fullName}`,
         description: about.hero.text,
         url: siteUrl(routes.aboutUs),
     },
 };
 
-/** Pagina "Chi siamo": storia, numeri, insegnanti e tappe dell'accademia. */
+/** Pagina "Chi siamo": identità, compagnia, progetti e partner di ANAM. */
 export default function AboutUsPage() {
     return (
         <PageLayout headerProps={{ hasThemeSwitcher: true }} showCta>
@@ -126,8 +126,8 @@ export default function AboutUsPage() {
                     </div>
 
                     <div className="grid-main gap-1 pt-section-inner-md">
-                        {team.map((member) => (
-                            <div key={member.name} className={member.grid}>
+                        {team.map((member, index) => (
+                            <div key={`${member.name}-${index}`} className={member.grid}>
                                 <ImageCardTeam {...member} />
                             </div>
                         ))}
@@ -201,6 +201,8 @@ export default function AboutUsPage() {
                     </div>
                 </div>
             </SectionShift>
+
+            <PartnersSection className="pt-section-lg pb-section-lg" />
         </PageLayout>
     );
 }

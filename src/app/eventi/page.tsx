@@ -8,11 +8,11 @@ import { routes } from '@/lib/routes';
 import { siteUrl } from '@/lib/site';
 
 export const metadata: Metadata = {
-    title: 'News',
+    title: 'Eventi',
     description: newsPage.subtitle,
     alternates: { canonical: siteUrl(`${routes.news}/`) },
     openGraph: {
-        title: `News — ${general.name}`,
+        title: `Eventi — ${general.name}`,
         description: newsPage.subtitle,
         url: siteUrl(routes.news),
     },
@@ -29,7 +29,7 @@ export default function NewsPage() {
                                 <BlogCard
                                     url={post.url}
                                     date={post.date}
-                                    timeToRead={post.timeToRead}
+                                    timeToRead={post.location}
                                     img={post.img}
                                     alt={post.alt}
                                     title={post.title}

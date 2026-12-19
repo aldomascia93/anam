@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { ProjectsNav } from '@/components/blocks';
 import { PageLayout } from '@/components/layouts/PageLayout';
 import { PortfolioHero1, ImageSection } from '@/components/sections';
-import { Image, Subtitle, Video } from '@/components/ui';
+import { Button, Image, Subtitle, Video } from '@/components/ui';
 import { general } from '@/data/general';
 import { getNextShow, getShow, showLabels, shows } from '@/data/shows';
 import { siteUrl } from '@/lib/site';
@@ -45,15 +45,16 @@ export default async function ShowPage({ params }: ShowPageProps) {
     const { gallery } = show;
     const asset = (file: string) => `${gallery.base}${file}`;
 
-    const fields = [
+    const fields: { label: string; value: string | number }[] = [
         { label: showLabels.date, value: show.date },
+        { label: showLabels.time, value: show.time },
         { label: showLabels.location, value: show.location },
-        { label: showLabels.year, value: show.year },
-    ];
+        { label: showLabels.year, value: show.date ? undefined : show.year },
+    ].filter((field) => Boolean(field.value)) as { label: string; value: string | number }[];
 
     return (
         <PageLayout
-            mainClassName="bg-white dark:bg-dark-2"
+            mainClassName="bg-section-1"
             headerProps={{ hasThemeSwitcher: true }}
             footer={null}
         >
@@ -212,6 +213,18 @@ export default async function ShowPage({ params }: ShowPageProps) {
                                         </div>
                                     ))}
                                 </dl>
+                                {show.ticketUrl ? (
+                                    <div className="mt-10">
+                                        <Button
+                                            href={show.ticketUrl}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="-solid -button-type-1"
+                                        >
+                                            {showLabels.tickets}
+                                        </Button>
+                                    </div>
+                                ) : null}
                             </div>
                         </div>
                     </div>

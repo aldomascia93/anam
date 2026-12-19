@@ -1,4 +1,4 @@
-/** News: unica sorgente per elenco, pagine articolo, navigazione e sitemap. Contenuti segnaposto. */
+/** Eventi (ex news): unica sorgente per elenco, pagine di dettaglio, navigazione e sitemap. Dati da confermare dove indicato. */
 
 import { newsPath } from '@/lib/routes';
 
@@ -8,123 +8,98 @@ export type NewsSection = {
 };
 
 type NewsSource = {
-    /** Parte finale dell'URL: `/news/<slug>`. Solo minuscole, numeri e trattini. */
+    /** Parte finale dell'URL: `/eventi/<slug>`. Solo minuscole, numeri e trattini. */
     slug: string;
     title: string;
-    /** Sommario per elenco, apertura articolo e metadata (SEO). */
+    /** Sommario per elenco, apertura pagina e metadata (SEO). */
     text: string;
     date: string;
-    timeToRead: string;
-    author: string;
+    time?: string;
+    location?: string;
     img: string;
     alt: string;
     tags: string[];
-    /** Corpo dell'articolo: sezioni con titolo opzionale e paragrafi. */
+    /** Link opzionale (biglietti o spettacolo collegato). */
+    link?: { label: string; href: string };
+    /** Corpo: sezioni con titolo opzionale e paragrafi. */
     body: NewsSection[];
 };
 
-export type NewsPost = NewsSource & { url: `/news/${string}` };
+export type NewsPost = NewsSource & { url: `/eventi/${string}` };
 
 const sources: NewsSource[] = [
     {
-        slug: 'iscrizioni-aperte',
-        title: 'Iscrizioni aperte al nuovo anno accademico',
-        text: 'Si aprono le iscrizioni ai corsi di danza moderna per bambini, ragazzi e adulti. Ecco come funzionano e cosa serve.',
-        date: '1 settembre 2026',
-        timeToRead: '3 min di lettura',
-        author: 'Redazione Anam',
+        slug: 'a-lezione-di-storia-della-danza',
+        title: 'A lezione di Storia della Danza',
+        text: 'Un incontro dedicato alla storia della danza al Circolo Sannitico, nell’ambito di Welcome Home – Photo & Art Days.',
+        date: '29 dicembre 2026', // da confermare: anno
+        time: 'ore 19:00',
+        location: 'Circolo Sannitico',
         img: 'blogPosts/1.webp',
-        alt: 'Allievi in sala durante una lezione di danza moderna',
-        tags: ['Iscrizioni', 'Corsi'],
+        alt: 'Danzatrice in una posa di danza',
+        tags: ['Incontro', 'Welcome Home'],
         body: [
             {
                 paragraphs: [
-                    'Da oggi è possibile iscriversi ai corsi del nuovo anno accademico. Le proposte vanno dai corsi propedeutici per i più piccoli ai livelli intermedio e avanzato, fino ai corsi per adulti.',
-                    'La prima lezione di prova è gratuita: basta un abbigliamento comodo e la voglia di muoversi.',
-                ],
-            },
-            {
-                heading: 'Come iscriversi',
-                paragraphs: [
-                    'Puoi iscriverti in segreteria negli orari di apertura o contattarci per fissare un appuntamento. Alla consegna del modulo ti spiegheremo quote, orari e modalità di pagamento.',
-                    'I posti per ogni corso sono limitati, per garantire a tutti la giusta attenzione in sala.',
+                    'Un appuntamento serale per avvicinarsi alla storia della danza, ospitato al Circolo Sannitico.',
+                    'L’incontro fa parte di Welcome Home – Photo & Art Days.',
                 ],
             },
         ],
     },
     {
-        slug: 'stage-con-coreografo-ospite',
-        title: 'Stage con un coreografo ospite',
-        text: 'Un weekend di lavoro intensivo in sala con un coreografo ospite, aperto agli allievi dei corsi intermedio e avanzato.',
-        date: '10 ottobre 2026',
-        timeToRead: '4 min di lettura',
-        author: 'Redazione Anam',
+        slug: '1799-la-rivoluzione-napoletana',
+        title: '1799 – La rivoluzione napoletana',
+        text: 'Spettacolo di teatro-danza scritto e diretto da Giandomenico Sale, con Alisia Ialicicco, al festival Adriatika Winter 2026.',
+        date: 'Giovedì 17 dicembre 2026',
+        time: 'ore 18:30',
+        location: 'Frentania Teatri, Termoli',
         img: 'blogPosts/2.webp',
-        alt: 'Danzatori impegnati in uno stage di danza contemporanea',
-        tags: ['Stage', 'Contemporaneo'],
+        alt: 'Interprete in scena durante uno spettacolo di teatro-danza',
+        tags: ['Teatro-danza', 'Adriatika Winter 2026'],
         body: [
             {
                 paragraphs: [
-                    'A novembre l’accademia ospita uno stage di due giorni dedicato alla danza contemporanea, con un coreografo ospite e un programma di lezioni tecniche e sessioni di repertorio.',
-                    'Lo stage è rivolto agli allievi dei corsi intermedio e avanzato e a danzatori esterni, fino a esaurimento posti.',
-                ],
-            },
-            {
-                heading: 'Programma',
-                paragraphs: [
-                    'Sabato: lezione tecnica al mattino e laboratorio coreografico al pomeriggio. Domenica: ripresa del materiale e restituzione finale aperta ai genitori.',
-                    'Il programma dettagliato e le quote saranno comunicati in segreteria.',
+                    '1799 – La rivoluzione napoletana va in scena a Termoli, a Frentania Teatri, all’interno del festival Adriatika Winter 2026.',
+                    'Scritto e diretto da Giandomenico Sale, con Alisia Ialicicco. Spettacolo di teatro-danza.',
                 ],
             },
         ],
     },
     {
-        slug: 'audizioni-compagnia-giovani',
-        title: 'Audizioni per la compagnia giovani',
-        text: 'Aperte le audizioni per entrare nella compagnia giovani dell’accademia: requisiti, date e come prepararsi.',
-        date: '5 novembre 2026',
-        timeToRead: '3 min di lettura',
-        author: 'Redazione Anam',
-        img: 'blogPosts/4.webp',
-        alt: 'Giovane danzatrice durante un’audizione in sala',
-        tags: ['Audizioni', 'Compagnia'],
-        body: [
-            {
-                paragraphs: [
-                    'La compagnia giovani è il gruppo dell’accademia pensato per chi vuole fare un passo in più: prove aggiuntive, repertorio originale e partecipazione a rassegne e concorsi.',
-                    'Le audizioni sono aperte agli allievi dai 13 anni in su con almeno tre anni di studio.',
-                ],
-            },
-            {
-                heading: 'Come prepararsi',
-                paragraphs: [
-                    'L’audizione prevede una lezione guidata e una breve improvvisazione. Non serve portare una coreografia preparata.',
-                    'Per iscriverti all’audizione contatta la segreteria entro la data indicata.',
-                ],
-            },
-        ],
-    },
-    {
-        slug: 'risultati-concorso-danza',
-        title: 'Ottimi risultati al concorso di danza',
-        text: 'I nostri gruppi tornano dal concorso con premi e riconoscimenti: il racconto di una giornata intensa.',
-        date: '22 novembre 2026',
-        timeToRead: '2 min di lettura',
-        author: 'Redazione Anam',
+        slug: 'origini-al-samnium-innovation-hub',
+        title: 'Origini al Samnium Innovation Hub',
+        text: 'Il 26 febbraio 2026 la compagnia presenta Origini, una serata di performance di danza contemporanea al Samnium Innovation Hub.',
+        date: '26 febbraio 2026',
+        time: 'ore 19:00',
+        location: 'Samnium Innovation Hub',
         img: 'blogPosts/3.webp',
-        alt: 'Gruppo di danzatori sul palco durante la premiazione di un concorso',
-        tags: ['Concorsi', 'Risultati'],
+        alt: 'Danzatori durante una performance di danza contemporanea',
+        tags: ['Spettacolo', 'Origini'],
+        link: { label: 'Scopri lo spettacolo', href: '/spettacoli/origini' },
         body: [
             {
                 paragraphs: [
-                    'Grande soddisfazione per i gruppi dell’accademia che hanno partecipato al concorso regionale di danza, tornando a casa con premi e menzioni speciali.',
-                    'Un ringraziamento va agli allievi per l’impegno, agli insegnanti per la guida e alle famiglie per il sostegno.',
+                    'ANAM Dance Company presenta Origini, performances di danza contemporanea, al Samnium Innovation Hub.',
+                    'I biglietti sono disponibili sulla pagina dello spettacolo.',
                 ],
             },
+        ],
+    },
+    {
+        slug: 'sponsor-ufficiali',
+        title: 'Sponsor ufficiali',
+        text: 'dimensione e Samnium Innovation Hub sono gli sponsor ufficiali di ANAM Dance Company.',
+        date: '2026', // da confermare: data dell’annuncio
+        img: 'blogPosts/4.webp',
+        alt: 'Danzatori della compagnia in scena',
+        tags: ['Sponsor', 'Compagnia'],
+        body: [
             {
-                heading: 'E ora?',
+                heading: 'Quando impresa e creatività si incontrano',
                 paragraphs: [
-                    'Il lavoro riparte subito in sala per i prossimi appuntamenti. Seguiteci per scoprire date e novità.',
+                    'dimensione e Samnium Innovation Hub sono gli sponsor ufficiali di ANAM Dance Company.',
+                    'Il loro sostegno accompagna le produzioni e gli eventi della compagnia.',
                 ],
             },
         ],
@@ -134,22 +109,24 @@ const sources: NewsSource[] = [
 export const news: NewsPost[] = sources.map((post) => ({ ...post, url: newsPath(post.slug) }));
 
 export const newsPage = {
-    title: 'News',
-    subtitle: 'Novità dall’accademia',
+    title: 'Eventi',
+    subtitle: 'Appuntamenti, serate e collaborazioni di ANAM Dance Company',
 };
 
 export const newsLabels = {
     prev: 'Precedente',
     next: 'Successivo',
-    by: 'A cura di',
-    allNews: 'Tutte le news',
+    date: 'Data',
+    time: 'Orario',
+    location: 'Luogo',
+    allNews: 'Tutti gli eventi',
 };
 
 export function getNews(slug: string): NewsPost | undefined {
     return news.find((post) => post.slug === slug);
 }
 
-/** Articolo precedente e successivo (circolare). */
+/** Evento precedente e successivo (circolare). */
 export function getNewsNeighbours(slug: string): { prev: NewsPost; next: NewsPost } {
     const index = news.findIndex((post) => post.slug === slug);
 
@@ -159,11 +136,13 @@ export function getNewsNeighbours(slug: string): { prev: NewsPost; next: NewsPos
     };
 }
 
-export type NewsCardData = NewsPost & { gridClass?: string; imgClass?: string };
+export type NewsCardData = NewsPost & { timeToRead?: string; gridClass?: string; imgClass?: string };
 
-/** Layout delle card nella home (3 articoli). */
+/** Layout delle card nella home (3 eventi). */
 export const blogPosts2: NewsCardData[] = news.slice(0, 3).map((post, index) => ({
     ...post,
+    /** Compat con la home: BlogCard mostra data + secondo campo (qui il luogo). */
+    timeToRead: post.location,
     ...[
         { gridClass: 'col-span-6 lg:col-span-3', imgClass: 'aspect-2/3 lg:aspect-square' },
         { gridClass: 'col-span-6 lg:col-span-3', imgClass: 'aspect-2/3 lg:aspect-3/5' },
@@ -171,5 +150,5 @@ export const blogPosts2: NewsCardData[] = news.slice(0, 3).map((post, index) => 
     ][index],
 }));
 
-/** Classi immagine per la griglia dell'elenco news. */
+/** Classi immagine per la griglia dell'elenco eventi. */
 export const newsImgClasses = ['aspect-3/4 lg:aspect-3/5', 'aspect-3/4 lg:aspect-1/1', 'aspect-3/4', 'aspect-3/4 lg:aspect-3/5'];

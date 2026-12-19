@@ -8,6 +8,7 @@
 export * from './common';
 export * from './cta';
 export * from './hero';
+export * from './partners';
 export * from './portfolio';
 export * from './pricing';
 export * from './scroll';

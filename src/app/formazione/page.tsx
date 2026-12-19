@@ -11,17 +11,17 @@ import { routes } from '@/lib/routes';
 import { siteUrl } from '@/lib/site';
 
 export const metadata: Metadata = {
-    title: 'Corsi',
+    title: 'Formazione',
     description: servicesPageCopy.hero.text,
     alternates: { canonical: siteUrl(`${routes.services}/`) },
     openGraph: {
-        title: `Corsi — ${general.name}`,
+        title: `Formazione — ${general.fullName}`,
         description: servicesPageCopy.hero.text,
         url: siteUrl(routes.services),
     },
 };
 
-/** Pagina "Corsi": discipline, orario settimanale e percorso dell'allievo. */
+/** Pagina "Formazione": percorsi, calendario e cammino verso la compagnia. */
 export default function ServicesPage() {
     return (
         <PageLayout>
@@ -36,7 +36,7 @@ export default function ServicesPage() {
                 <Parallax factor={0.4} className="overflow-clip relative aspect-2/3 md:aspect-16/9">
                     <Image
                         src="misc/1.webp"
-                        alt="Allievi che ballano in sala (immagine segnaposto)"
+                        alt="Danzatori in sala (immagine segnaposto)"
                         sizes="100vw"
                         className="size-full object-cover"
                     />

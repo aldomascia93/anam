@@ -2,11 +2,15 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-    --color-black: #000000;
-    --color-white: #ffffff;
-    --color-dark-1: #111111;
-    --color-dark-2: #030B14;
-    --color-yellow-1: #F98B31;
+    /* Palette ANAM: neri caldi, off-white, crema e accento ambra/seppia */
+    --color-black: #0A0908;
+    --color-white: #F3EFE7;
+    --color-dark-1: #0E0D0C;
+    --color-dark-2: #141210;
+    --color-cream-1: #EEF0D5;
+    --color-cream-2: #F6F6E6;
+    --color-amber-1: #C8925A;
+    --color-yellow-1: #E0A050;
     
     --color-content-base: var(--color-dark-1);
     --color-title-1: color-mix(in oklab, var(--color-content-base) 100%, transparent);
@@ -14,11 +18,11 @@
     --color-content-1: color-mix(in oklab, var(--color-content-base) 62%, transparent);
     --color-content-2: color-mix(in oklab, var(--color-content-base) 50%, transparent);
     
-    --color-section-1: var(--color-white);
-    --color-card-1: var(--color-white);
+    --color-section-1: var(--color-cream-1);
+    --color-card-1: var(--color-cream-2);
     --color-card-2: color-mix(in oklab, var(--color-dark-2) 3%, transparent);
     --color-surface-1: var(--color-dark-2);
-    --color-surface-2: var(--color-white);
+    --color-surface-2: var(--color-cream-2);
     --color-surface-3: var(--color-black);
 
     --drop-shadow-card-1: 0 12px 16px rgb(0 0 0 / 8%);
@@ -29,13 +33,13 @@
     --color-line-3: color-mix(in oklab, var(--color-black) 10%, transparent);
 
     --color-button-bg-1: var(--color-dark-2);
-    --color-button-text-1: var(--color-white);
+    --color-button-text-1: var(--color-cream-1);
 
     --color-radio-bg-1: var(--color-black);
     --color-radio-dot-1: var(--color-black);
 
     --color-switch-surface-1: var(--color-dark-2);
-    --color-switch-surface-inner-1: var(--color-white);
+    --color-switch-surface-inner-1: var(--color-cream-1);
 }
 
 @utility -button-type-* {
@@ -44,7 +48,7 @@
 }
 
 :root {
-    --color-surface-menu: #02080e;
+    --color-surface-menu: var(--color-black);
     --color-surface-preloader: var(--color-dark-2);
 }
 
@@ -55,8 +59,8 @@
     --color-content-1: color-mix(in oklab, var(--color-content-base) 62%, transparent);
     --color-content-2: color-mix(in oklab, var(--color-content-base) 50%, transparent);
     
-    --color-section-1: var(--color-white);
-    --color-card-1: var(--color-white);
+    --color-section-1: var(--color-cream-1);
+    --color-card-1: var(--color-cream-2);
     --color-card-2: color-mix(in oklab, var(--color-dark-2) 3%, transparent);
     --color-surface-1: var(--color-dark-2);
 

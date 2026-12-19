@@ -22,12 +22,12 @@ const ThemeContext = createContext<ThemeApi | null>(null);
 /**
  * Port of `global/ThemeManager.js`.
  *
- * The theme lives on `<html class="dark">`; the default is light, matching the
- * reference (`:root` holds the light tokens, `.dark` overrides them). There is
- * no persistence in the reference either, so the initial state is always light.
+ * The theme lives on `<html class="dark">`; the default is DARK (brand ANAM): `<html>` is
+ * rendered with `class="dark"` in `app/layout.tsx` and the initial state matches.
+ * No persistence: the toggle only lasts for the current page load.
  */
 export function ThemeProvider({ children }: { children: ReactNode }) {
-    const [theme, setThemeState] = useState<Theme>('light');
+    const [theme, setThemeState] = useState<Theme>('dark');
 
     const applyTheme = useCallback((next: Theme) => {
         const root = document.documentElement;

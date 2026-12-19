@@ -14,13 +14,13 @@ export const metadata: Metadata = {
     description: pricingPageCopy.hero.text,
     alternates: { canonical: siteUrl(`${routes.pricing}/`) },
     openGraph: {
-        title: `Quote — ${general.name}`,
+        title: `Quote — ${general.fullName}`,
         description: pricingPageCopy.hero.text,
         url: siteUrl(routes.pricing),
     },
 };
 
-/** Pagina "Quote": pacchetti mensili/annuali, quote accessorie e certificato medico. */
+/** Pagina "Quote": quote dei laboratori (segnaposto), voci accessorie e certificato medico. */
 export default function PricingPage() {
     const { fees } = pricingPageCopy;
 

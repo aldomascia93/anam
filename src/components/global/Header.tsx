@@ -8,6 +8,7 @@ import { useRef, type ReactNode } from 'react';
 
 import { useTheme } from '@/components/providers/ThemeProvider';
 import { Switch } from '@/components/ui/forms/controls/Switch';
+import { Logo } from '@/components/ui/Logo';
 import { general } from '@/data/general';
 import { siteCopy } from '@/data/site';
 import { cn } from '@/lib/cn';
@@ -200,13 +201,10 @@ export function Header({
                     <div className="header__el pointer-events-auto">
                         <Link
                             href={routes.home as Route}
-                            className="hover-textSlide block text-14 lg:text-16 -tracking-1 font-medium"
+                            className="block py-2 transition-opacity duration-300 hover:opacity-70"
+                            aria-label={`${general.fullName} — Home`}
                         >
-                            <span className="hover-textSlide__wrap">
-                                <span className="hover-textSlide__text">
-                                    {logo ?? general.name}
-                                </span>
-                            </span>
+                            {logo ?? <Logo title={null} className="h-7 lg:h-9" />}
                         </Link>
                     </div>
 

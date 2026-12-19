@@ -14,7 +14,7 @@ export type CTA2Props = DataAttributes & {
     className?: string;
 };
 
-/** CTA di chiusura: invito alla lezione di prova, con eventuale video di sfondo. */
+/** CTA di chiusura: invito a contattarci, con eventuale video di sfondo. */
 export function CTA2({ isVideoBg = false, className, ...props }: CTA2Props) {
     return (
         <section className={cn('relative z-0', className)} {...props}>

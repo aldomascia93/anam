@@ -27,7 +27,7 @@ type ContentItem = {
     tween: gsap.core.Timeline | null;
 };
 
-/** Elenco delle discipline in home, con anteprima al passaggio del mouse. */
+/** Elenco dei percorsi di formazione in home, con anteprima al passaggio del mouse. */
 export function ServicesLinks({ className, ...props }: ServicesLinksProps) {
     const rootRef = useRef<HTMLElement>(null);
     const { contextSafe } = useGSAP({ scope: rootRef });

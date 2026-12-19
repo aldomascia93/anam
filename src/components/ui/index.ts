@@ -9,3 +9,4 @@ export { Video, type VideoProps } from './Video';
 
 export { Switch, type SwitchProps } from './forms/controls/Switch';
 export { ToggleGroup, type ToggleGroupProps } from './forms/controls/ToggleGroup';
+export { Logo, type LogoProps } from './Logo';

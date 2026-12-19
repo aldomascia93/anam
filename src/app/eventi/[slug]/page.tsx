@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import { BlogContent } from '@/components/blocks';
 import { PageLayout } from '@/components/layouts/PageLayout';
 import { ImageSection } from '@/components/sections';
+import { Button } from '@/components/ui';
 import { general } from '@/data/general';
 import { getNews, getNewsNeighbours, news, newsLabels } from '@/data/news';
 import { siteUrl } from '@/lib/site';
@@ -45,7 +46,7 @@ export default async function NewsArticlePage({ params }: NewsPageProps) {
 
     return (
         <PageLayout
-            mainClassName="bg-white dark:bg-dark-2"
+            mainClassName="bg-section-1"
             headerProps={{ hasThemeSwitcher: true }}
         >
             <section data-anim-container className="pt-25 lg:pt-60 pb-8 lg:pb-25">
@@ -86,7 +87,7 @@ export default async function NewsArticlePage({ params }: NewsPageProps) {
 
                         <div className="col-span-full lg:col-[span_2/-1] max-lg:row-2 lg:justify-items-end">
                             <div data-anim="slide-up" className="text-12 uppercase tracking-2">
-                                {post.timeToRead}
+                                {[post.time, post.location].filter(Boolean).join(' · ')}
                             </div>
                         </div>
                     </div>
@@ -125,9 +126,13 @@ export default async function NewsArticlePage({ params }: NewsPageProps) {
                                     ))}
                                 </BlogContent>
 
-                                <p className="text-14 md:text-16 leading-100 font-medium text-content-1">
-                                    {newsLabels.by} {post.author}
-                                </p>
+                                {post.link ? (
+                                    <div>
+                                        <Button href={post.link.href} className="-solid -button-type-1">
+                                            {post.link.label}
+                                        </Button>
+                                    </div>
+                                ) : null}
 
                                 <div>
                                     <div className="w-full h-px bg-line-1" />

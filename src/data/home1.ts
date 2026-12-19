@@ -2,22 +2,21 @@ import { routes } from '@/lib/routes';
 
 import { general } from './general';
 
-/** Testi della home. Contenuti segnaposto: sostituirli con quelli reali. */
+/** Testi della home. Testi derivati dal profilo Instagram: da confermare con l'utente. */
 export const home1 = {
     hero: {
-        /** Video di sfondo dell'hero (esempio: Mixkit, licenza gratuita). */
+        /** Video di sfondo dell'hero (esempio: Mixkit, licenza gratuita: da sostituire). */
         bgVideo: 'videos/hero.mp4',
-        location: 'Città · dal 2012',
-        text: 'Accademia di danza moderna per bambini, ragazzi e adulti. Hip hop, contemporaneo, modern jazz e tanto altro: si impara con rigore, ci si diverte in sala e si sale insieme sul palco.',
-        cta: 'Prenota una lezione di prova',
-        ctaHref: routes.contact,
-        playLabel: 'Guarda il video',
-        /** ID YouTube del video dell'accademia (segnaposto: video del template). */
-        videoId: 'ANYfx4-jyqY',
+        location: 'Molise · Italia',
+        text: 'Compagnia di danza contemporanea based in Molise: produzioni, eventi, comunità e formazione.',
+        cta: 'Scopri gli spettacoli',
+        ctaHref: routes.shows,
+        secondaryCta: 'La formazione',
+        secondaryHref: routes.services,
         title: {
-            sr: `${general.name} — Accademia di danza moderna`,
+            sr: `${general.fullName}: compagnia di danza contemporanea in Molise`,
             first: general.name,
-            second: 'Danza',
+            second: 'Dance Company',
             mark: '',
         },
     },
@@ -30,9 +29,9 @@ export const home1 = {
         },
     },
     about: {
-        years: 'Dal 2012',
-        title: `${general.nameFancy} è un’accademia di danza moderna dove si impara a ballare, a stare in scena e a stare bene insieme.`,
-        text: 'Offriamo corsi per ogni età e livello, con insegnanti qualificati e sale attrezzate. Dalla prima lezione di prova al saggio di fine anno, ti accompagniamo passo dopo passo.',
+        years: 'Create · Education · Dance Community',
+        title: `${general.fullName} crea, forma e costruisce comunità attraverso la danza contemporanea.`,
+        text: 'Produzioni e performance, laboratori, incontri e percorsi di formazione: la danza come linguaggio artistico e come spazio condiviso, in Molise. Direzione artistica di Alisia Ialicicco.',
         button: {
             label: 'Scopri chi siamo',
             href: routes.aboutUs,
@@ -40,31 +39,18 @@ export const home1 = {
     },
     image: {
         src: 'misc/5.webp',
-        alt: 'Allievi in sala durante una lezione di danza (immagine segnaposto)',
-    },
-    video: {
-        img: 'misc/6.webp',
-        alt: 'Anteprima del video dell’accademia (immagine segnaposto)',
-        title: ['Uno sguardo alla sala', 'prima di entrare'],
+        alt: 'Danzatori della compagnia in sala (immagine segnaposto)',
     },
     values: {
-        subtitle: 'La nostra filosofia',
-        title: 'Due parole dai nostri insegnanti',
+        subtitle: 'La nostra visione',
+        title: 'Create · Education · Dance Community',
     },
     insights: {
-        subtitle: 'Ultime notizie',
-        title: 'News',
+        subtitle: 'Appuntamenti',
+        title: 'Eventi',
         button: {
-            label: 'Tutte le news',
+            label: 'Tutti gli eventi',
             href: routes.news,
-        },
-    },
-    simpleScroll: {
-        video: 'videos/4.mp4',
-        title: ['Vieni a ballare', 'con noi.'],
-        button: {
-            label: 'Prenota una prova',
-            href: routes.contact,
         },
     },
 } as const;

@@ -6,7 +6,6 @@ import type { Route } from 'next';
 import { useRef } from 'react';
 
 import { Glare } from '@/components/blocks/Glare';
-import { VideoModal } from '@/components/blocks/VideoModal';
 import { usePreloader } from '@/components/providers/PreloaderProvider';
 import { Plus } from '@/components/ui/Plus';
 import { Video } from '@/components/ui/Video';
@@ -20,7 +19,7 @@ const CONFIG = {
     delay: 0.5,
 };
 
-/** Hero della home: titolo animato, video e CTA "Prenota una lezione di prova". */
+/** Hero della home: titolo animato, video di sfondo e CTA. */
 export function Hero() {
     const rootRef = useRef<HTMLElement>(null);
     const { intro } = usePreloader();
@@ -216,7 +215,9 @@ export function Hero() {
                     <div className="lg:container flex flex-col h-full max-lg:px-(--header-x)">
                         <div className="lg:absolute top-0 left-(--header-x)" data-info>
                             <div className="flex flex-col gap-y-2 text-14 leading-100 font-medium">
-                                <a href={`mailto:${general.email}`}>{general.email}</a>
+                                <a href={general.instagram.url} target="_blank" rel="noopener noreferrer">
+                                    {general.instagram.handle}
+                                </a>
 
                                 <div>{home1.hero.location}</div>
                             </div>
@@ -237,7 +238,7 @@ export function Hero() {
                                         className="lg:absolute bottom-0 right-(--header-x) max-lg:mt-6"
                                         data-button
                                     >
-                                        <div className="flex flex-wrap lg:flex-col lg:items-end gap-2" data-video-section>
+                                        <div className="flex flex-wrap lg:flex-col lg:items-end gap-2" data-hero-actions>
                                             <Link
                                                 href={home1.hero.ctaHref as Route}
                                                 className="button -sm -solid -button-type-1"
@@ -246,19 +247,12 @@ export function Hero() {
                                                 <span className="size-1.5 rounded-full bg-current" />
                                             </Link>
 
-                                            <button
-                                                type="button"
+                                            <Link
+                                                href={home1.hero.secondaryHref as Route}
                                                 className="button -sm -outline -button-type-1"
-                                                data-video-open
                                             >
-                                                <span
-                                                    aria-hidden="true"
-                                                    className="size-2.5 bg-current [clip-path:polygon(15%_0%,15%_100%,100%_50%)]"
-                                                />
-                                                {home1.hero.playLabel}
-                                            </button>
-
-                                            <VideoModal type="youtube" src={home1.hero.videoId} />
+                                                {home1.hero.secondaryCta}
+                                            </Link>
                                         </div>
                                     </div>
 
@@ -274,8 +268,9 @@ export function Hero() {
                                             </div>
 
                                             <div className="relative inline-flex">
+                                                {/* "Dance Company" è lungo: scalato per stare nel layout a ogni breakpoint. */}
                                                 <div
-                                                    className="mt-[0.1em] lg:mt-[0.05em] lg:ml-[-0.07em]"
+                                                    className="mt-[0.2em] lg:mt-[0.12em] lg:ml-[-0.07em] text-[0.5em] leading-100"
                                                     data-title-2
                                                 >
                                                     {home1.hero.title.second}

@@ -5,7 +5,7 @@ import { general } from '@/data/general';
 import { siteCopy } from '@/data/site';
 import { routes } from '@/lib/routes';
 
-/** CTA con invito alla lezione di prova e piccoli numeri. */
+/** CTA con invito a scriverci. */
 export function CTA() {
     return (
         <div className="grid-main" data-anim-container>
@@ -42,23 +42,6 @@ export function CTA() {
                 <p className="max-w-98 mt-8 lg:mt-12" data-anim="split-text delay-5">
                     {siteCopy.cta.text}
                 </p>
-
-                <div className="flex gap-6 md:gap-10 lg:gap-15 mt-7 lg:mt-12">
-                    {siteCopy.cta.stats.map((item) => (
-                        <div key={item.title}>
-                            <div
-                                data-anim="split-text delay-8"
-                                className="text-32 sm:text-40 -tracking-2 leading-120 font-medium"
-                            >
-                                {item.stat}
-                            </div>
-
-                            <p data-anim="split-text delay-10" className="text-14 sm:text-16 leading-120 mt-2">
-                                {item.title}
-                            </p>
-                        </div>
-                    ))}
-                </div>
             </div>
         </div>
     );

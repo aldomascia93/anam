@@ -14,13 +14,8 @@ export type SocialLink = {
     href: string;
 };
 
-/** Profili social (URL segnaposto da sostituire con quelli veri). */
-export const socialLinks: SocialLink[] = [
-    { label: 'Instagram', href: 'https://www.instagram.com/' },
-    { label: 'TikTok', href: 'https://www.tiktok.com/' },
-    { label: 'YouTube', href: 'https://www.youtube.com/' },
-    { label: 'Facebook', href: 'https://www.facebook.com/' },
-];
+/** Profili social: per ora solo Instagram. */
+export const socialLinks: SocialLink[] = [{ label: 'Instagram', href: general.instagram.url }];
 
 export type CopySegment = {
     text: string;
@@ -37,58 +32,57 @@ export const siteCopy = {
     },
     header: {
         work: 'Spettacoli',
-        contact: 'Prova gratuita',
+        contact: 'Contattaci',
         menu: 'Menu',
     },
     menu: {
         details: 'Seguici',
-        studio: `${general.name} · Accademia di danza moderna`,
+        studio: `${general.fullName} · Danza contemporanea`,
     },
     footer: {
         intro: [
-            { text: 'Accademia di danza moderna per bambini, ragazzi e adulti. Corsi di ' },
-            { text: 'hip hop', medium: true },
-            { text: ', ' },
-            { text: 'contemporaneo', medium: true },
-            { text: ', modern jazz e molto altro, per tutti i livelli.' },
+            { text: 'Compagnia di danza contemporanea based in Molise. ' },
+            { text: 'Create', medium: true },
+            { text: ' · ' },
+            { text: 'Education', medium: true },
+            { text: ' · ' },
+            { text: 'Dance Community', medium: true },
+            { text: '.' },
         ] as CopySegment[],
-        copyright: 'Dal 2012',
-        rights: `© 2026 ${general.name}. Tutti i diritti riservati.`,
+        copyright: 'Molise · Italia',
+        rights: `© 2026 ${general.fullName}. Tutti i diritti riservati.`,
         wordmark: general.name,
-        ctaTitle: 'La prima lezione è in regalo.',
-        ctaText: 'Scegli un corso e vieni a provarlo senza impegno.',
-        ctaButton: 'Prenota una lezione di prova',
-        whatsappButton: 'Scrivici su WhatsApp',
+        ctaTitle: 'Facciamo danza insieme.',
+        ctaText: 'Per spettacoli, collaborazioni, laboratori o semplici curiosità: scrivici.',
+        ctaButton: 'Contattaci',
+        instagramButton: 'Seguici su Instagram',
         contactsTitle: 'Contatti',
-        hoursTitle: 'Segreteria',
+        /** Al posto degli orari di segreteria: una compagnia non ha uno sportello fisso. */
+        venuesTitle: 'Luoghi ricorrenti',
         pagesTitle: 'Pagine',
         socialTitle: 'Seguici',
         pagesLabel: 'Pagine del sito',
     },
     cta: {
-        subtitle: 'La prima lezione è in regalo',
-        title: 'Pronto a ballare con noi?',
-        button: 'Prenota una lezione di prova',
-        text: 'Vieni in sala, scegli il corso che ti somiglia e provalo senza impegno. Ti aspettiamo con scarpe comode e tanta voglia di muoverti.',
-        stats: [
-            { stat: '0 €', title: 'Lezione di prova' },
-            { stat: '4+', title: 'Anni, per iniziare' },
-        ],
+        subtitle: 'Scrivici',
+        title: 'Entra nel nostro movimento.',
+        button: 'Contattaci',
+        text: 'Che tu voglia ospitare uno spettacolo, collaborare a un progetto o iniziare un percorso di formazione, raccontaci cosa hai in mente.',
     },
     cta2: {
-        subtitle: 'Hai voglia di metterti in gioco?',
-        title: 'Vieni a ballare con noi.',
-        button: 'Prenota una lezione di prova',
-        text: 'Dalla propedeutica ai corsi per adulti, c’è un posto in sala anche per te. La prima lezione è gratuita.',
+        subtitle: 'Parliamone',
+        title: 'Danza con ANAM.',
+        button: 'Contattaci',
+        text: 'Spettacoli, collaborazioni, laboratori e percorsi di formazione: scrivici e troviamo il modo giusto per incontrarci.',
     },
     process: {
-        subtitle: 'Come funziona',
-        title: 'Dalla lezione di prova al saggio di fine anno, in quattro passi.',
+        subtitle: 'Il percorso',
+        title: 'Un possibile cammino, dalla prima lezione ai progetti della compagnia.',
     },
     pricing: {
-        subtitle: 'Quote e abbonamenti',
+        subtitle: 'Quote dei laboratori',
         title: 'Quote.',
-        brand: `${general.name.toUpperCase()}®`,
+        brand: general.name.toUpperCase(),
         toggleName: 'pricingOption',
         options: ['Mensile', 'Annuale'],
         optionsLabel: 'Periodicità della quota',
@@ -96,14 +90,14 @@ export const siteCopy = {
         addLabel: 'Aggiungi',
     },
     services: {
-        subtitle: 'Le nostre discipline',
-        cta: 'Tutti i corsi',
+        subtitle: 'La formazione',
+        cta: 'Tutta la formazione',
     },
-    /** Blocco riutilizzabile `sections/common/FaqInner` (quote, insegnanti, contatti). */
+    /** Blocco riutilizzabile `sections/common/FaqInner` (quote, compagnia, contatti). */
     faqInner: {
         label: 'Hai ancora dubbi?',
-        title: 'Scrivici o passa a trovarci in segreteria.',
-        text: 'Rispondiamo entro un giorno lavorativo.',
+        title: 'Scrivici o seguici su Instagram.',
+        text: 'Ti rispondiamo appena possibile.',
         button: 'Contattaci',
         heading: 'Domande frequenti',
     },
@@ -113,20 +107,20 @@ export const siteCopy = {
         next: 'Testimonianza successiva',
     },
     statCounter: {
-        previous: 'Numero precedente',
-        next: 'Numero successivo',
+        previous: 'Elemento precedente',
+        next: 'Elemento successivo',
     },
     video: {
         brand: general.name,
-        duration: '2 min',
+        duration: '',
         playerLabel: 'Lettore video',
         close: 'Chiudi',
     },
-    marquee: ['Danza moderna', 'Hip hop', 'Contemporaneo', general.name],
+    marquee: ['Danza contemporanea', 'Create', 'Education', 'Dance Community', general.name],
     simpleScroll: {
-        lines: ['Vieni a ballare', 'con noi.'],
+        lines: ['Danza', 'con ANAM.'],
         button: {
-            label: 'Prenota una prova',
+            label: 'Contattaci',
             href: routes.contact,
         },
     },

@@ -9,10 +9,10 @@ export type NavItem = {
 export const navigation: NavItem[] = [
     { title: 'Home', href: routes.home },
     { title: 'Chi siamo', href: routes.aboutUs },
-    { title: 'Corsi', href: routes.services },
-    { title: 'Insegnanti', href: routes.team },
-    { title: 'Quote', href: routes.pricing },
+    { title: 'Compagnia', href: routes.team },
     { title: 'Spettacoli', href: routes.shows },
-    { title: 'News', href: routes.news },
+    { title: 'Eventi', href: routes.news },
+    { title: 'Formazione', href: routes.services },
+    { title: 'Quote', href: routes.pricing },
     { title: 'Contatti', href: routes.contact },
 ];

@@ -14,13 +14,13 @@ export const metadata: Metadata = {
     description: contactPage.intro,
     alternates: { canonical: siteUrl(`${routes.contact}/`) },
     openGraph: {
-        title: `Contatti — ${general.name}`,
+        title: `Contatti — ${general.fullName}`,
         description: contactPage.intro,
         url: siteUrl(routes.contact),
     },
 };
 
-/** Pagina "Contatti" (nessun modulo): recapiti, orari di segreteria e mappa. */
+/** Pagina "Contatti" (nessun modulo): recapiti, Instagram, luoghi e mappa. */
 export default function ContactPage() {
     const { info, map, trial } = contactPage;
     const telHref = `tel:${general.number.replace(/\s+/g, '')}`;
@@ -88,18 +88,28 @@ export default function ContactPage() {
 
                                 <div data-contact-item className="border-t border-line-1 pt-5">
                                     <dt className="text-12 leading-100 tracking-2 uppercase font-medium text-content-1">
-                                        {info.hoursLabel}
+                                        {info.instagramLabel}
+                                    </dt>
+                                    <dd className="mt-2">
+                                        <a
+                                            href={general.instagram.url}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="inline-block py-2 -my-2"
+                                        >
+                                            {general.instagram.handle}
+                                        </a>
+                                    </dd>
+                                </div>
+
+                                <div data-contact-item className="border-t border-line-1 pt-5">
+                                    <dt className="text-12 leading-100 tracking-2 uppercase font-medium text-content-1">
+                                        {info.venuesLabel}
                                     </dt>
                                     <dd className="mt-2">
                                         <ul className="flex flex-col gap-1">
-                                            {general.secretariatHours.map((row) => (
-                                                <li
-                                                    key={row.days}
-                                                    className="flex justify-between gap-6 max-w-[360px]"
-                                                >
-                                                    <span>{row.days}</span>
-                                                    <span className="text-body-1">{row.hours}</span>
-                                                </li>
+                                            {general.venues.map((venue) => (
+                                                <li key={venue}>{venue}</li>
                                             ))}
                                         </ul>
                                     </dd>
@@ -108,12 +118,12 @@ export default function ContactPage() {
 
                             <div className="mt-10 lg:mt-12">
                                 <Button
-                                    href={general.whatsappUrl}
+                                    href={general.instagram.url}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="-md -solid -button-type-1"
                                 >
-                                    {info.whatsappCta}
+                                    {info.instagramCta}
                                 </Button>
                             </div>
                         </div>
@@ -156,8 +166,8 @@ export default function ContactPage() {
                 className="pt-section-lg pb-section-lg"
                 title={trial.title}
                 text={trial.text}
-                buttonHref={general.whatsappUrl}
-                buttonLabel={info.whatsappCta}
+                buttonHref={general.instagram.url}
+                buttonLabel={info.instagramCta}
             />
         </PageLayout>
     );

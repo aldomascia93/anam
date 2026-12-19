@@ -21,13 +21,14 @@ import './globals.css';
 const fontshareCss =
     'https://api.fontshare.com/v2/css?f%5B%5D=general-sans@1&display=swap';
 
-const siteDescription = 'Accademia di danza moderna: corsi per bambini, ragazzi e adulti, insegnanti, spettacoli e iscrizioni.';
+const siteDescription =
+    'ANAM Dance Company: compagnia di danza contemporanea based in Molise. Create, Education, Dance Community: spettacoli, eventi, formazione.';
 
 export const metadata: Metadata = {
     metadataBase: new URL(siteUrl('/')),
     title: {
-        default: general.name,
-        template: `%s — ${general.name}`,
+        default: general.fullName,
+        template: `%s — ${general.fullName}`,
     },
     description: siteDescription,
     // PRIMA DEL LANCIO: togliere `robots` quando i contenuti sono veri, così Google indicizza il sito.
@@ -38,14 +39,14 @@ export const metadata: Metadata = {
     openGraph: {
         type: 'website',
         locale: 'it_IT',
-        siteName: general.name,
-        title: general.name,
+        siteName: general.fullName,
+        title: general.fullName,
         description: siteDescription,
         url: '/',
     },
     twitter: {
         card: 'summary_large_image',
-        title: general.name,
+        title: general.fullName,
         description: siteDescription,
     },
 };
@@ -53,16 +54,14 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
     width: 'device-width',
     initialScale: 1,
-    colorScheme: 'light dark',
-    themeColor: [
-        { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-        { media: '(prefers-color-scheme: dark)', color: '#030B14' },
-    ],
+    colorScheme: 'dark light',
+    // Tema scuro predefinito (dark-2): vale a prescindere dalle preferenze del sistema.
+    themeColor: '#141210',
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
     return (
-        <html lang="it">
+        <html lang="it" className="dark">
             <head>
                 <link rel="preconnect" href="https://api.fontshare.com" />
                 <link rel="preconnect" href="https://cdn.fontshare.com" crossOrigin="anonymous" />

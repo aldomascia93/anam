@@ -1,6 +1,9 @@
-/** Citazione di un insegnante mostrata in home e in `/corsi` (segnaposto). */
+/**
+ * Manifesto della compagnia mostrato in home e in `/formazione`.
+ * Testo derivato dalla bio Instagram (Create | Education | Dance Community): da confermare.
+ */
 export const singleQuote = {
-    text: '“Si impara a ballare ballando: tecnica e divertimento camminano insieme. In sala cerchiamo di far sentire ognuno al proprio posto, dal primo giorno.”',
-    /** Indice dell'insegnante in `team`. */
-    memberIndex: 0,
+    text: '“Creare, formare, fare comunità: la danza contemporanea come linguaggio artistico e come spazio condiviso.”',
+    author: 'ANAM Dance Company',
+    role: 'Create · Education · Dance Community',
 } as const;

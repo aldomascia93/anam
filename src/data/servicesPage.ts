@@ -1,18 +1,18 @@
-/** Testi della pagina "Corsi". */
+/** Testi della pagina "Formazione". */
 
 export const servicesPageCopy = {
     hero: {
-        title: 'Corsi',
-        text: 'Hip hop, contemporaneo, modern jazz, breaking, heels e propedeutica: scegli la disciplina che ti somiglia, a qualsiasi età e livello.',
+        title: 'Formazione',
+        text: 'Laboratori, percorsi per giovani, incontri di storia della danza e workshop: la seconda anima di ANAM, accanto alla produzione artistica.',
     },
-    marquee: 'Discipline',
+    marquee: 'Formazione',
     schedule: {
-        title: 'Orario settimanale',
+        title: 'Calendario',
         subtitle: 'Quando ci vediamo',
-        text: 'Tutte le lezioni da lunedì a sabato. Gli orari possono variare a ogni nuovo anno accademico.',
+        text: 'Giorni, orari e luoghi sono segnaposto in attesa del calendario reale.',
     },
     values: {
-        subtitle: 'La nostra filosofia',
-        intro: 'Due parole dai nostri insegnanti',
+        subtitle: 'La nostra visione',
+        intro: 'Create · Education · Dance Community',
     },
 } as const;

@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-import { Button } from '@/components/ui';
+import { Button, Logo } from '@/components/ui';
 import { general } from '@/data/general';
 import { navigation } from '@/data/navigation';
 import { siteCopy, socialLinks } from '@/data/site';
@@ -8,7 +8,6 @@ import { cn } from '@/lib/cn';
 import { routes } from '@/lib/routes';
 import type { DataAttributes } from '@/lib/types';
 
-import { FooterTitleReveal } from './FooterTitleReveal';
 
 export type FooterProps = DataAttributes & {
     className?: string;
@@ -28,19 +27,17 @@ function ColumnTitle({ children }: { children: string }) {
 }
 
 /**
- * Footer informativo: invito alla lezione di prova, contatti, orari di
- * segreteria, pagine, social, dati legali e wordmark animato (figlio client).
+ * Footer informativo: invito a scriverci, contatti, luoghi ricorrenti, pagine, social, dati legali e logo.
  */
 export function Footer({ className, bg = 'bg-section-1', ...props }: FooterProps) {
     return (
         <footer
             className={cn('overflow-clip relative z-0', bg, className)}
-            data-module="footer-title-reveal"
             data-footer
             {...props}
         >
             <div className="container pt-15 lg:pt-25">
-                {/* Invito alla lezione di prova */}
+                {/* Invito a scriverci */}
                 <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-12 lg:pb-16 border-b border-line-1">
                     <div>
                         <p className="text-32 md:text-48 lg:text-64 leading-100 -tracking-3 font-medium text-title-1 max-w-[16ch]">
@@ -54,12 +51,12 @@ export function Footer({ className, bg = 'bg-section-1', ...props }: FooterProps
                             {copy.ctaButton}
                         </Button>
                         <Button
-                            href={general.whatsappUrl}
+                            href={general.instagram.url}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="-md -outline -button-type-1"
                         >
-                            {copy.whatsappButton}
+                            {copy.instagramButton}
                         </Button>
                     </div>
                 </div>
@@ -96,12 +93,12 @@ export function Footer({ className, bg = 'bg-section-1', ...props }: FooterProps
                                 {general.number}
                             </a>
                             <a
-                                href={general.whatsappUrl}
+                                href={general.instagram.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="block py-1.5 hover:underline"
                             >
-                                WhatsApp
+                                {general.instagram.handle}
                             </a>
                             <a href={`mailto:${general.email}`} className="block py-1.5 hover:underline">
                                 {general.email}
@@ -110,15 +107,14 @@ export function Footer({ className, bg = 'bg-section-1', ...props }: FooterProps
                     </div>
 
                     <div className="col-span-full sm:col-span-6 md:col-span-4 lg:col-span-2">
-                        <ColumnTitle>{copy.hoursTitle}</ColumnTitle>
-                        <dl className="flex flex-col gap-3">
-                            {general.secretariatHours.map((slot) => (
-                                <div key={slot.days}>
-                                    <dt className="text-body-1">{slot.days}</dt>
-                                    <dd className="font-medium tabular-nums">{slot.hours}</dd>
-                                </div>
+                        <ColumnTitle>{copy.venuesTitle}</ColumnTitle>
+                        <ul className="flex flex-col gap-3">
+                            {general.venues.map((venue) => (
+                                <li key={venue} className="font-medium">
+                                    {venue}
+                                </li>
                             ))}
-                        </dl>
+                        </ul>
                     </div>
 
                     <div className="col-span-6 md:col-span-4 lg:col-span-2">
@@ -170,18 +166,11 @@ export function Footer({ className, bg = 'bg-section-1', ...props }: FooterProps
                     <div>{copy.rights}</div>
                 </div>
 
-                {/* Wordmark: intero, proporzionato alla larghezza */}
-                <div className="mt-10 md:mt-16" aria-hidden="true">
-                    <div
-                        className="text-[24vw] lg:text-[280px] xl:text-[340px] leading-80 -tracking-4 font-medium whitespace-nowrap text-black dark:text-white mb-[-0.08em] ml-[-0.05em]"
-                        data-title
-                    >
-                        {copy.wordmark}
-                    </div>
+                {/* Logo grande in chiusura */}
+                <div className="pt-12 md:pt-20 pb-10 md:pb-16" data-anim="slide-up delay-1">
+                    <Logo title={null} className="h-[22vw] max-h-[260px] text-title-1" />
                 </div>
             </div>
-
-            <FooterTitleReveal />
         </footer>
     );
 }

@@ -1,4 +1,4 @@
-/** Domande frequenti (segnaposto: adattare alle regole reali dell'accademia). */
+/** Domande frequenti. // da confermare: tutte le risposte che rimandano a dettagli ancora ignoti */
 
 export type FaqQuestion = {
     title: string;
@@ -7,27 +7,27 @@ export type FaqQuestion = {
 
 export const faqQuestions: FaqQuestion[] = [
     {
-        title: 'Da che età si può iniziare?',
-        text: 'Si può iniziare dai 4 anni con la propedeutica. Per gli altri corsi ci sono gruppi divisi per fascia d’età, fino agli adulti: non c’è un’età massima per iniziare a ballare.',
+        title: 'Chi è ANAM Dance Company?',
+        text: 'ANAM è una compagnia di danza contemporanea based in Molise. Si muove su tre direzioni: creare (spettacoli e performance), formare (laboratori e percorsi) e costruire comunità attorno alla danza.',
     },
     {
-        title: 'Posso provare una lezione prima di iscrivermi?',
-        text: 'Sì, la prima lezione di prova è gratuita e senza impegno. Contattaci per scegliere il corso e l’orario più adatti: ti consigliamo anche il livello giusto.',
+        title: 'Dove si svolgono le attività?',
+        text: 'In Molise, in luoghi come il Circolo Sannitico, il Samnium Innovation Hub e La Pinetina – Campitello Matese; gli spettacoli anche in teatri come Frentania Teatri a Termoli. La sede varia in base al progetto e verrà precisata di volta in volta.',
     },
     {
-        title: 'Cosa devo indossare e portare in sala?',
-        text: 'Abbigliamento comodo che permetta di muoversi liberamente, scarpe pulite da usare solo in sala (o calzini antiscivolo, a seconda della disciplina) e una bottiglia d’acqua. Capelli raccolti per le lezioni di jazz e contemporaneo.',
+        title: 'Posso partecipare anche senza esperienza?',
+        text: 'Alcuni progetti, come Mov.xTutti, sono pensati per un movimento aperto a tutti. Per i laboratori e per ANAM II requisiti e livelli sono in fase di definizione: scrivici per saperne di più.',
     },
     {
-        title: 'Serve il certificato medico?',
-        text: 'Sì, per frequentare i corsi è richiesto un certificato di idoneità alla pratica sportiva non agonistica, da consegnare in segreteria entro il primo mese. Per la lezione di prova non è necessario.',
+        title: 'Come mi iscrivo a un laboratorio?',
+        text: 'Le modalità di iscrizione verranno comunicate con il calendario. Per ora il modo più rapido è scriverci via email o su Instagram.',
     },
     {
-        title: 'Come funziona il saggio di fine anno?',
-        text: 'A fine anno accademico tutti i corsi portano in scena le loro coreografie in un teatro. La partecipazione è compresa nella quota; è facoltativa e non richiede prove aggiuntive fuori dall’orario, tranne qualche prova generale.',
+        title: 'Come posso proporre una collaborazione o ospitare uno spettacolo?',
+        text: 'Scrivici dalla pagina Contatti raccontandoci luogo, periodo e idea: valuteremo insieme formato e possibilità.',
     },
     {
-        title: 'Posso cambiare corso o recuperare una lezione?',
-        text: 'Nel primo mese puoi cambiare corso se ti accorgi che il livello non è quello giusto. Le lezioni perse possono essere recuperate in un altro gruppo dello stesso livello, previo accordo con la segreteria.',
+        title: 'Dove trovo gli aggiornamenti?',
+        text: 'Sul profilo Instagram @anamdancecompany, dove pubblichiamo date, eventi e novità dei progetti.',
     },
 ];

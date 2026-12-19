@@ -18,12 +18,12 @@ export const routes = {
     home: '/',
 
     aboutUs: '/chi-siamo',
-    services: '/corsi',
+    services: '/formazione',
     pricing: '/quote',
-    team: '/insegnanti',
+    team: '/compagnia',
     contact: '/contatti',
 
-    news: '/news',
+    news: '/eventi',
 
     shows: '/spettacoli',
 
@@ -38,9 +38,9 @@ export function showPath(slug: string): `/spettacoli/${string}` {
     return `/spettacoli/${slug}`;
 }
 
-/** Detail page of a news article: `/news/<slug>`. */
-export function newsPath(slug: string): `/news/${string}` {
-    return `/news/${slug}`;
+/** Detail page of an event: `/eventi/<slug>`. */
+export function newsPath(slug: string): `/eventi/${string}` {
+    return `/eventi/${slug}`;
 }
 
 /** Adds the deployment sub-path to a URL that Next does not rewrite (e.g. `/assets/...`). */

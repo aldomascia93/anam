@@ -1,4 +1,4 @@
-/** Testi della pagina "Chi siamo". Contenuti segnaposto: sostituirli con quelli reali. */
+/** Testi della pagina "Chi siamo". Testi derivati dal profilo Instagram: da confermare. */
 
 import { routes } from '@/lib/routes';
 
@@ -16,92 +16,63 @@ export type AboutMilestone = {
 
 export const about = {
     hero: {
-        title: 'Una scuola dove la danza è casa.',
-        text: 'Siamo un’accademia di danza moderna: un luogo serio e accogliente dove si cresce ballando, a ogni età e a ogni livello.',
+        title: 'Una compagnia, una comunità.',
+        text: 'ANAM Dance Company è una compagnia di danza contemporanea based in Molise. Creiamo, formiamo e costruiamo comunità attraverso la danza.',
         images: {
             first: {
                 src: 'misc/6.webp',
-                alt: 'Allievi che provano una coreografia in sala (immagine segnaposto)',
+                alt: 'Danzatori della compagnia in sala (immagine segnaposto)',
             },
             second: {
                 src: 'misc/3.webp',
-                alt: 'Saggio di fine anno sul palco (immagine segnaposto)',
+                alt: 'Performance della compagnia (immagine segnaposto)',
             },
         },
     },
     stats: [
         {
-            title: '12',
-            text: 'Anni di attività, dalla prima piccola sala all’accademia di oggi',
+            title: 'Create',
+            text: 'Produzioni, spettacoli e performance: la ricerca coreografica è il cuore della compagnia.',
         },
         {
-            title: '350+',
-            text: 'Allievi tra bambini, ragazzi e adulti, divisi per età e livello',
+            title: 'Education',
+            text: 'Laboratori, percorsi per giovani, workshop e incontri di storia della danza.',
         },
         {
-            title: '18',
-            text: 'Corsi a settimana: hip hop, contemporaneo, modern jazz, breaking e altro',
+            title: 'Dance Community',
+            text: 'Eventi e progetti aperti, per far incontrare artisti, pubblico e territorio.',
         },
         {
-            title: '30+',
-            text: 'Spettacoli e saggi portati in scena in teatri e rassegne del territorio',
+            title: 'Molise',
+            text: 'Il territorio in cui lavoriamo, tra sale, teatri e luoghi della cultura.',
         },
     ] satisfies AboutStat[],
     studio: {
-        title: 'Tutto è nato da una sala, uno specchio e tanta voglia di ballare insieme. Oggi siamo una scuola dove ognuno trova il proprio ritmo.',
-        text: 'Crediamo in una didattica rigorosa ma leggera: tecnica, musicalità e creatività crescono insieme. Le classi sono piccole, gli insegnanti sono professionisti e il palco, a fine anno, è per tutti.',
+        title: 'La danza come linguaggio artistico e come spazio condiviso.',
+        text: 'ANAM opera su due piani che si alimentano a vicenda: la produzione artistica, con spettacoli, performance ed eventi, e la formazione, con laboratori, percorsi per giovani e incontri. La direzione artistica è di Alisia Ialicicco.',
     },
     team: {
-        subtitle: 'Le persone dietro i corsi',
-        title: 'I nostri insegnanti',
-        text: 'Professionisti della scena che amano insegnare.',
+        subtitle: 'Le persone della compagnia',
+        title: 'La compagnia',
+        text: 'Direzione artistica e danzatori.',
         button: {
-            label: 'Scopri tutti gli insegnanti',
+            label: 'Scopri la compagnia',
             href: routes.team,
         },
     },
+    // da confermare: descrizioni, anni e ruoli di ogni progetto (nomi dagli highlight Instagram).
     milestones: {
-        subtitle: 'La nostra storia',
-        title: 'Tappe.',
-        years: '2012 – 2026',
+        subtitle: 'I nostri progetti',
+        title: 'Progetti.',
+        years: 'Dagli highlight di ANAM',
         count: '(6)',
         items: [
-            {
-                year: '2012',
-                title: 'L’apertura',
-                text: 'Nasce l’accademia con due sale e i primi corsi di hip hop e modern jazz',
-                detail: 'Prima sede',
-            },
-            {
-                year: '2015',
-                title: 'Il primo saggio in teatro',
-                text: 'Oltre 120 allievi sul palco per il saggio di fine anno',
-                detail: 'Teatro cittadino',
-            },
-            {
-                year: '2018',
-                title: 'Nasce la propedeutica',
-                text: 'Un percorso dedicato ai bambini dai 4 ai 6 anni',
-                detail: 'Nuovo corso',
-            },
-            {
-                year: '2020',
-                title: 'Lezioni online',
-                text: 'Durante la pandemia le lezioni continuano in streaming, senza fermare nessuno',
-                detail: 'Streaming',
-            },
-            {
-                year: '2023',
-                title: 'La nuova sede',
-                text: 'Tre sale con pavimento danza, spogliatoi e area d’attesa per i genitori',
-                detail: 'Sede attuale',
-            },
-            {
-                year: '2026',
-                title: 'Compagnia giovanile',
-                text: 'Nasce il gruppo performativo per gli allievi dei livelli avanzati',
-                detail: 'Nuovo progetto',
-            },
+            { year: '01', title: 'ORIGINI', text: 'Progetto della compagnia', detail: 'Descrizione da confermare' },
+            { year: '02', title: 'MOV.XTUTTI', text: 'Movimento per tutti', detail: 'Descrizione da confermare' },
+            { year: '03', title: 'NENIA', text: 'Progetto della compagnia', detail: 'Descrizione da confermare' },
+            { year: '04', title: 'PERFORMANCE', text: 'Performance e interventi dal vivo', detail: 'Descrizione da confermare' },
+            { year: '05', title: 'LAB', text: 'Laboratori di danza contemporanea', detail: 'Descrizione da confermare' },
+            { year: '06', title: 'PERLAPELLE', text: 'Progetto della compagnia', detail: 'Descrizione da confermare' },
         ] satisfies AboutMilestone[],
     },
 } as const;

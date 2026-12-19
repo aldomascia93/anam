@@ -1,6 +1,4 @@
-import { Image } from '@/components/ui/Image';
 import { singleQuote } from '@/data/singleQuote';
-import { team } from '@/data/team';
 import type { DataAttributes } from '@/lib/types';
 
 export type SingleQuoteProps = {
@@ -11,10 +9,8 @@ export type SingleQuoteProps = {
     };
 };
 
-/** Citazione di un insegnante con profilo (home e corsi). */
+/** Manifesto della compagnia (home e formazione), firmato con il nome di ANAM. */
 export function SingleQuote({ className, attrs = {} }: SingleQuoteProps) {
-    const member = team[singleQuote.memberIndex];
-
     return (
         <div className={className}>
             <div
@@ -25,22 +21,11 @@ export function SingleQuote({ className, attrs = {} }: SingleQuoteProps) {
                 {singleQuote.text}
             </div>
 
-            <div className="flex items-center gap-3 sm:gap-5 mt-6 lg:mt-10" {...attrs.profile}>
-                <Image
-                    src={member.img.avatar}
-                    alt={member.alt}
-                    width={80}
-                    height={80}
-                    sizes="56px"
-                    className="size-14 rounded-full object-cover"
-                />
+            <div className="mt-6 lg:mt-10" {...attrs.profile}>
+                <div className="text-16 sm:text-18 leading-100 font-medium">{singleQuote.author}</div>
 
-                <div>
-                    <div className="text-16 sm:text-18 leading-100 font-medium">{member.name}</div>
-
-                    <div className="text-12 sm:text-14 leading-100 font-medium uppercase text-content-1 mt-1 md:mt-2">
-                        {member.position}
-                    </div>
+                <div className="text-12 sm:text-14 leading-100 font-medium uppercase text-content-1 mt-1 md:mt-2">
+                    {singleQuote.role}
                 </div>
             </div>
         </div>

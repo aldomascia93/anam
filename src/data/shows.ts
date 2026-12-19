@@ -1,4 +1,4 @@
-/** Spettacoli: unica sorgente per elenco, pagine di dettaglio, navigazione e sitemap. Contenuti segnaposto. */
+/** Spettacoli: unica sorgente per elenco, pagine di dettaglio, navigazione e sitemap. Produzioni di ANAM Dance Company (dati da confermare dove indicato). */
 
 import { showPath } from '@/lib/routes';
 
@@ -12,10 +12,13 @@ type ShowSource = {
     shortText: string;
     /** Descrizione per l'elenco e per i metadata (SEO). */
     text: string;
-    /** Data in formato leggibile. */
-    date: string;
-    year: number;
-    location: string;
+    /** Data in formato leggibile (assente per le produzioni di repertorio). */
+    date?: string;
+    time?: string;
+    year?: number;
+    location?: string;
+    /** Link biglietti (opzionale). */
+    ticketUrl?: string;
     tags: string[];
     img: { wide: string; portrait: string };
     alt: string;
@@ -42,103 +45,129 @@ const gallery = {
     video: 'videos/8.mp4',
 };
 
+const TBC = 'Da confermare';
+
 const sources: ShowSource[] = [
     {
-        slug: 'saggio-di-fine-anno',
-        title: 'Saggio di fine anno',
-        shortText: 'Tutti i corsi sul palco, dai più piccoli agli adulti.',
-        text: 'Il grande appuntamento di giugno: ogni corso presenta una coreografia del percorso dell’anno davanti a famiglie e amici.',
-        date: '20 giugno 2026',
-        year: 2026,
-        location: 'Teatro comunale',
-        tags: ['Moderno', 'Contemporaneo', 'Tutti i corsi'],
+        slug: 'movimento-notturno',
+        title: 'Movimento notturno',
+        shortText: 'Spettacolo di danza contemporanea nella natura.',
+        text: 'Uno spettacolo di danza contemporanea all’aperto, tra gli alberi della Pinetina di Campitello Matese, nelle ore serali.',
+        date: '3 agosto 2026', // da confermare: anno
+        time: 'ore 20:00',
+        year: 2026, // da confermare
+        location: 'La Pinetina, Campitello Matese',
+        tags: ['Danza contemporanea', 'Natura', 'ANAM Dance Company'],
         img: { wide: 'projects/wide/1.webp', portrait: 'projects/portraits/1.webp' },
-        alt: 'Allievi dell’accademia in scena durante il saggio di fine anno',
-        overviewTitle: 'Un anno di lavoro in una serata.',
+        alt: 'Danzatori in scena in una coreografia di danza contemporanea',
+        overviewTitle: 'La danza incontra il paesaggio.',
         overviewText: [
-            'Il saggio di fine anno raccoglie il lavoro svolto in sala: ogni gruppo porta in scena una coreografia pensata sulle sue capacità e sul suo percorso.',
-            'Dai corsi propedeutici ai gruppi avanzati, è l’occasione per condividere con le famiglie la crescita di ciascun allievo.',
+            'Movimento notturno porta la danza contemporanea fuori dal teatro, in un bosco, al calare della sera.',
+            'Il pubblico è invitato a seguire il lavoro dei danzatori in dialogo con lo spazio naturale che li accoglie.', // da confermare
         ],
-        highlight:
-            'Una serata in cui ogni allievo, a qualsiasi livello, vive l’emozione del palco e si sente parte di una comunità.',
+        highlight: 'Il corpo, la luce della sera e la natura come scena.',
+        ticketUrl: 'https://www.eventbrite.it/', // da confermare: link reale (ticket acquistabile online)
         credits: [
-            { label: 'Coreografie', value: 'Insegnanti dell’accademia' },
-            { label: 'In scena', value: 'Allievi di tutti i corsi' },
-            { label: 'Durata', value: '2 ore con intervallo' },
+            { label: 'Direzione artistica', value: 'Alisia Ialicicco' },
+            { label: 'Interpreti', value: 'ANAM Dance Company' },
+            { label: 'Partner', value: 'La Pinetina' },
+            { label: 'Musiche', value: TBC },
         ],
         gallery,
     },
     {
-        slug: 'spettacolo-di-natale',
-        title: 'Spettacolo di Natale',
-        shortText: 'Una serata di danza per aprire le feste insieme.',
-        text: 'Un racconto a più voci tra danza moderna e contemporanea, con i gruppi giovani e la compagnia dell’accademia.',
-        date: '20 dicembre 2026',
-        year: 2026,
-        location: 'Auditorium cittadino',
-        tags: ['Contemporaneo', 'Gruppi giovani', 'Compagnia'],
+        slug: 'maritaci',
+        title: 'Maritaci',
+        shortText: 'Performance di danza contemporanea di ANAM II.',
+        text: 'Una performance di danza contemporanea di ANAM II, presentata al Circolo Sannitico nell’ambito di Welcome Home – Photo & Art Days.',
+        date: '3 giugno 2026', // da confermare: anno
+        year: 2026, // da confermare
+        location: 'Circolo Sannitico, Piazza Pepe',
+        tags: ['Danza contemporanea', 'ANAM II', 'Welcome Home'],
         img: { wide: 'projects/wide/2.webp', portrait: 'projects/portraits/2.webp' },
-        alt: 'Danzatori in scena in una coreografia di gruppo sotto luci calde',
-        overviewTitle: 'La danza racconta il Natale.',
+        alt: 'Danzatrici in scena in una performance di gruppo',
+        overviewTitle: 'Una performance dentro Welcome Home.',
         overviewText: [
-            'Quadri coreografici originali, ispirati alle atmosfere delle feste, firmati dagli insegnanti e interpretati dagli allievi.',
-            'Lo spettacolo è aperto a tutti e si conclude con un momento di auguri con l’intera scuola.',
+            'Maritaci è una performance di danza contemporanea di ANAM II, la formazione giovane della compagnia.', // da confermare: ruolo di ANAM II
+            'Va in scena al Circolo Sannitico nell’ambito di Welcome Home – Photo & Art Days.',
         ],
-        highlight:
-            'Musica, luci e movimento per condividere con la città un momento di festa fatto di danza.',
+        highlight: 'La danza in dialogo con la fotografia e le arti visive.',
         credits: [
-            { label: 'Coreografie', value: 'Insegnanti dell’accademia' },
-            { label: 'In scena', value: 'Gruppi giovani e compagnia' },
-            { label: 'Ingresso', value: 'Libero fino a esaurimento posti' },
+            { label: 'Direzione artistica', value: 'Alisia Ialicicco' },
+            { label: 'Interpreti', value: 'ANAM II' },
+            { label: 'Rassegna', value: 'Welcome Home – Photo & Art Days' },
+            { label: 'Musiche', value: TBC },
         ],
         gallery,
     },
     {
-        slug: 'rassegna-giovani-coreografi',
-        title: 'Rassegna giovani coreografi',
-        shortText: 'Gli allievi più grandi presentano le proprie creazioni.',
-        text: 'Una rassegna dedicata alla creatività: allievi avanzati e giovani danzatori mostrano brevi coreografie da loro ideate.',
-        date: '14 marzo 2027',
-        year: 2027,
-        location: 'Sala teatro dell’accademia',
-        tags: ['Coreografia', 'Giovani', 'Rassegna'],
-        img: { wide: 'projects/wide/3.webp', portrait: 'projects/portraits/3.webp' },
-        alt: 'Giovane danzatrice in una posa di danza moderna sul palco',
-        overviewTitle: 'Dalla sala al palco, con la propria voce.',
-        overviewText: [
-            'Per un pomeriggio il palco è degli allievi: ognuno presenta un breve lavoro coreografico, seguito da un insegnante tutor.',
-            'Al termine della rassegna è previsto un confronto aperto con il pubblico.',
-        ],
-        highlight:
-            'Un’occasione per imparare a ideare, costruire e presentare una coreografia propria.',
-        credits: [
-            { label: 'Coreografie', value: 'Allievi dei corsi avanzati' },
-            { label: 'Tutor', value: 'Insegnanti dell’accademia' },
-            { label: 'Ingresso', value: 'Libero' },
-        ],
-        gallery,
-    },
-    {
-        slug: 'open-day-performance',
-        title: 'Open day e performance',
-        shortText: 'Lezioni di prova e una breve esibizione aperta a tutti.',
-        text: 'Una giornata per conoscere l’accademia: lezioni di prova, visita degli spazi e una performance finale degli allievi.',
-        date: '12 settembre 2026',
+        slug: 'origini',
+        title: 'Origini',
+        shortText: 'Performances di danza contemporanea.',
+        text: 'Una serata di performance di danza contemporanea di ANAM Dance Company al Samnium Innovation Hub.',
+        date: '26 febbraio 2026',
+        time: 'ore 19:00',
         year: 2026,
-        location: 'Sede dell’accademia',
-        tags: ['Open day', 'Lezioni di prova', 'Famiglie'],
-        img: { wide: 'projects/wide/4.webp', portrait: 'projects/portraits/4.webp' },
-        alt: 'Gruppo di allievi che si esibisce in sala durante l’open day',
-        overviewTitle: 'Vieni a provare, ti aspettiamo.',
+        location: 'Samnium Innovation Hub',
+        tags: ['Danza contemporanea', 'Performance', 'ANAM Dance Company'],
+        img: { wide: 'projects/wide/3.webp', portrait: 'projects/portraits/3.webp' },
+        alt: 'Danzatore in una posa di danza contemporanea sul palco',
+        overviewTitle: 'Performance per tornare alle radici.',
         overviewText: [
-            'Durante la giornata si alternano lezioni di prova per fascia d’età, incontri con gli insegnanti e visite alle sale.',
-            'Alle 18 una breve performance degli allievi chiude l’open day.',
+            'Origini è una serata di performance di danza contemporanea della compagnia, ospitata al Samnium Innovation Hub.',
+            'La serata è realizzata con il sostegno di dimensione e Samnium Innovation Hub, sponsor ufficiali di ANAM Dance Company.',
         ],
-        highlight: 'Un primo passo semplice per scoprire il corso più adatto a te o ai tuoi figli.',
+        highlight: 'Quando impresa e creatività si incontrano.',
+        ticketUrl: 'https://www.eventbrite.it/', // da confermare: link Eventbrite reale
         credits: [
-            { label: 'Coreografie', value: 'Insegnanti dell’accademia' },
-            { label: 'In scena', value: 'Allievi e compagnia' },
-            { label: 'Partecipazione', value: 'Gratuita, con prenotazione' },
+            { label: 'Direzione artistica', value: 'Alisia Ialicicco' },
+            { label: 'Interpreti', value: 'ANAM Dance Company' },
+            { label: 'Con il sostegno di', value: 'dimensione, Samnium Innovation Hub' },
+            { label: 'Musiche', value: TBC },
+        ],
+        gallery,
+    },
+    {
+        slug: 'nenia',
+        title: 'Nenia',
+        shortText: 'Produzione del repertorio della compagnia.',
+        text: 'Nenia è una produzione di ANAM Dance Company. Le informazioni sul lavoro saranno presto disponibili.', // da confermare
+        tags: ['Repertorio', 'ANAM Dance Company'],
+        img: { wide: 'projects/wide/4.webp', portrait: 'projects/portraits/4.webp' },
+        alt: 'Danzatori in scena durante una produzione della compagnia',
+        overviewTitle: 'Dal repertorio della compagnia.',
+        overviewText: [
+            'Nenia fa parte del repertorio di ANAM Dance Company.', // da confermare
+            'Date, luoghi e approfondimenti saranno pubblicati appena disponibili.',
+        ],
+        highlight: 'Un lavoro del repertorio ANAM.', // da confermare
+        credits: [
+            { label: 'Direzione artistica', value: 'Alisia Ialicicco' },
+            { label: 'Interpreti', value: 'ANAM Dance Company' },
+            { label: 'Coreografia', value: TBC },
+            { label: 'Musiche', value: TBC },
+        ],
+        gallery,
+    },
+    {
+        slug: 'perlapelle',
+        title: 'Perlapelle',
+        shortText: 'Produzione del repertorio della compagnia.',
+        text: 'Perlapelle è una produzione di ANAM Dance Company. Le informazioni sul lavoro saranno presto disponibili.', // da confermare
+        tags: ['Repertorio', 'ANAM Dance Company'],
+        img: { wide: 'projects/wide/1.webp', portrait: 'projects/portraits/1.webp' },
+        alt: 'Danzatori in scena durante una produzione della compagnia',
+        overviewTitle: 'Dal repertorio della compagnia.',
+        overviewText: [
+            'Perlapelle fa parte del repertorio di ANAM Dance Company.', // da confermare
+            'Date, luoghi e approfondimenti saranno pubblicati appena disponibili.',
+        ],
+        highlight: 'Un lavoro del repertorio ANAM.', // da confermare
+        credits: [
+            { label: 'Direzione artistica', value: 'Alisia Ialicicco' },
+            { label: 'Interpreti', value: 'ANAM Dance Company' },
+            { label: 'Coreografia', value: TBC },
+            { label: 'Musiche', value: TBC },
         ],
         gallery,
     },
@@ -148,7 +177,7 @@ export const shows: Show[] = sources.map((show) => ({ ...show, url: showPath(sho
 
 export const showsPage = {
     title: 'Spettacoli',
-    text: 'Saggi, rassegne e serate in scena con i nostri allievi',
+    text: 'Le produzioni e le serate di ANAM Dance Company',
 };
 
 export const showLabels = {
@@ -158,6 +187,8 @@ export const showLabels = {
     overview: ['Lo', 'spettacolo'],
     highlight: 'In scena',
     credits: 'Crediti',
+    time: 'Orario',
+    tickets: 'Biglietti',
     nextShow: 'Prossimo spettacolo',
     viewShow: 'Vai allo spettacolo',
 };

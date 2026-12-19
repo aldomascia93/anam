@@ -1,17 +1,15 @@
 import type { Metadata } from 'next';
 
-import { BlogCard, Glare, SingleQuote, TestimonialFull } from '@/components/blocks';
+import { BlogCard, Glare, SingleQuote } from '@/components/blocks';
 import { PageLayout } from '@/components/layouts/PageLayout';
 import {
     CTA,
     Hero,
     ImageSection,
-    PricingSection,
+    PartnersSection,
     SectionShift,
     ServicesLinks,
-    SimpleScroll,
     StepsSection,
-    VideoSection,
 } from '@/components/sections';
 import { Button, SectionTitle, Subtitle } from '@/components/ui';
 import { blogPosts2 } from '@/data/news';
@@ -22,57 +20,24 @@ import { routes } from '@/lib/routes';
 import { siteUrl } from '@/lib/site';
 
 export const metadata: Metadata = {
-    title: { absolute: general.name },
+    title: { absolute: `${general.fullName}: compagnia di danza contemporanea in Molise` },
     description: home1.hero.text,
     alternates: { canonical: siteUrl(`${routes.home}`) },
     openGraph: {
-        title: general.name,
+        title: general.fullName,
         description: home1.hero.text,
         url: siteUrl(routes.home),
     },
 };
 
-/** Home dell'accademia. */
+/** Home: compagnia, spettacoli, eventi, formazione, partner e contatti. */
 export default function HomePage() {
     return (
         <PageLayout
-            mainClassName="bg-white dark:bg-dark-2"
+            mainClassName="bg-section-1"
             headerProps={{ hasThemeSwitcher: true }}
         >
             <Hero />
-
-            <section className="pt-section-lg pb-section-md bg-section-1">
-                <div className="container">
-                    <SectionTitle
-                        data-anim="slide-up delay-1"
-                        subtitle={home1.shows.subtitle}
-                        title={home1.shows.title}
-                    >
-                        <Button
-                            href={home1.shows.button.href}
-                            className="-sm -solid -button-type-1 lg:self-end"
-                        >
-                            {home1.shows.button.label}
-                        </Button>
-                    </SectionTitle>
-
-                    <div className="grid-main max-md:gap-x-4 gap-y-10 pt-section-inner-md">
-                        {shows.slice(0, 3).map((show) => (
-                            <div key={show.slug} className="col-span-full md:col-span-6 lg:col-span-4">
-                                <BlogCard
-                                    url={show.url}
-                                    date={show.date}
-                                    timeToRead={show.location}
-                                    img={show.img.portrait}
-                                    alt={show.alt}
-                                    title={show.title}
-                                    imgClass="aspect-4/5"
-                                />
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            </section>
 
             <SectionShift className="relative pt-section-lg pb-section-md bg-section-1">
                 <div data-anim-container className="container">
@@ -107,21 +72,75 @@ export default function HomePage() {
                 <div className="lg:pt-[3vh]" />
             </SectionShift>
 
+            <section className="pt-section-lg pb-section-md bg-section-1">
+                <div className="container">
+                    <SectionTitle
+                        data-anim="slide-up delay-1"
+                        subtitle={home1.shows.subtitle}
+                        title={home1.shows.title}
+                    >
+                        <Button
+                            href={home1.shows.button.href}
+                            className="-sm -solid -button-type-1 lg:self-end"
+                        >
+                            {home1.shows.button.label}
+                        </Button>
+                    </SectionTitle>
+
+                    <div className="grid-main max-md:gap-x-4 gap-y-10 pt-section-inner-md">
+                        {shows.slice(0, 3).map((show) => (
+                            <div key={show.slug} className="col-span-full md:col-span-6 lg:col-span-4">
+                                <BlogCard
+                                    url={show.url}
+                                    date={show.date}
+                                    timeToRead={show.location}
+                                    img={show.img.portrait}
+                                    alt={show.alt}
+                                    title={show.title}
+                                    imgClass="aspect-4/5"
+                                />
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
             <ImageSection data={home1.image} />
 
-            <ServicesLinks className="pt-section-lg pb-section-md" />
+            <section className="pt-section-md pb-section-lg">
+                <div className="container">
+                    <SectionTitle
+                        data-anim="slide-up delay-1"
+                        subtitle={home1.insights.subtitle}
+                        title={home1.insights.title}
+                    >
+                        <Button
+                            href={home1.insights.button.href}
+                            className="-sm -solid -button-type-1 lg:self-end"
+                        >
+                            {home1.insights.button.label}
+                        </Button>
+                    </SectionTitle>
 
-            <VideoSection
-                className="dark"
-                img={home1.video.img}
-                alt={home1.video.alt}
-                title={
-                    <>
-                        {home1.video.title[0]}
-                        <br className="hidden md:block" /> {home1.video.title[1]}
-                    </>
-                }
-            />
+                    <div className="grid-main max-md:gap-x-4 gap-y-10 pt-section-inner-md">
+                        {blogPosts2.slice(0, 3).map((post) => (
+                            <div key={post.title} className={post.gridClass}>
+                                <BlogCard
+                                    url={post.url}
+                                    date={post.date}
+                                    timeToRead={post.timeToRead}
+                                    img={post.img}
+                                    alt={post.alt}
+                                    title={post.title}
+                                    imgClass={post.imgClass}
+                                />
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            <ServicesLinks className="pt-section-lg pb-section-md" />
 
             <section className="overflow-hidden pt-section-md">
                 <div className="container">
@@ -157,6 +176,8 @@ export default function HomePage() {
                 </div>
             </section>
 
+            <PartnersSection className="pt-section-md pb-section-lg" />
+
             <div className="dark relative z-0">
                 <div className="pointer-events-none overflow-x-clip absolute inset-0 -z-1 lg:px-2">
                     <div className="size-full lg:rounded-32 bg-section-1" />
@@ -165,59 +186,13 @@ export default function HomePage() {
                     <Glare className="bottom-0 left-0 z-2 -translate-x-1/2 translate-y-1/2" />
                 </div>
 
-                <PricingSection className="pt-section-lg pb-section-md" />
-
-                <div className="container">
-                    <div className="w-full h-px bg-white/15" />
-                </div>
-
-                <section className="pt-section-md max-sm:pt-8 pb-section-lg">
+                <section className="pt-section-lg pb-section-lg">
                     <div className="container">
                         <CTA />
                     </div>
                 </section>
             </div>
 
-            <section className="relative z-1 pt-section-lg pb-section-md">
-                <div className="container">
-                    <TestimonialFull />
-                </div>
-            </section>
-
-            <section className="pt-section-md pb-section-lg">
-                <div className="container">
-                    <SectionTitle
-                        data-anim="slide-up delay-1"
-                        subtitle={home1.insights.subtitle}
-                        title={home1.insights.title}
-                    >
-                        <Button
-                            href={home1.insights.button.href}
-                            className="-sm -solid -button-type-1 lg:self-end"
-                        >
-                            {home1.insights.button.label}
-                        </Button>
-                    </SectionTitle>
-
-                    <div className="grid-main max-md:gap-x-4 gap-y-10 pt-section-inner-md">
-                        {blogPosts2.slice(0, 3).map((post) => (
-                            <div key={post.title} className={post.gridClass}>
-                                <BlogCard
-                                    url={post.url}
-                                    date={post.date}
-                                    timeToRead={post.timeToRead}
-                                    img={post.img}
-                                    alt={post.alt}
-                                    title={post.title}
-                                    imgClass={post.imgClass}
-                                />
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            </section>
-
-            <SimpleScroll data={home1.simpleScroll} />
         </PageLayout>
     );
 }

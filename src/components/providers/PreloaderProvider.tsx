@@ -10,7 +10,7 @@ import {
     type ReactNode,
 } from 'react';
 
-import { general } from '@/data/general';
+import { Logo } from '@/components/ui/Logo';
 import { gsap, registerGsap } from '@/lib/gsap';
 import { splitTextIntoChars } from '@/lib/splitText';
 
@@ -381,7 +381,7 @@ export function PreloaderProvider({ children }: { children: ReactNode }) {
                     className="absolute-center text-white text-20 leading-100 font-semibold opacity-0"
                     data-title
                 >
-                    {general.nameFancy}
+                    <Logo title={null} className="h-16 md:h-20" />
                 </div>
             </div>
 

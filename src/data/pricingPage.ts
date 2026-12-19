@@ -1,34 +1,34 @@
-/** Testi della pagina "Quote". Importi e condizioni sono segnaposto. */
+/** Testi della pagina "Quote". Importi e condizioni sono SEGNAPOSTO (da confermare). */
 
 export const pricingPageCopy = {
     hero: {
         title: 'Quote',
-        text: 'Scegli quanti corsi frequentare e se pagare ogni mese o in un’unica soluzione per tutto l’anno. La prima lezione di prova è gratuita.',
+        text: 'Le quote dei laboratori e dei percorsi di formazione sono in fase di definizione. Scrivici per ricevere informazioni aggiornate.',
     },
     fees: {
         subtitle: 'Da sapere',
-        title: 'Iscrizione e assicurazione',
+        title: 'Altre voci',
         items: [
             {
-                title: 'Quota di iscrizione annuale',
-                price: '30 €',
-                text: 'Una sola volta all’anno, valida per tutti i corsi. Comprende la tessera associativa.',
+                title: 'Quota associativa',
+                price: '00 €',
+                text: 'Eventuale tessera associativa annuale. Da confermare.',
             },
             {
                 title: 'Assicurazione',
-                price: '10 €',
-                text: 'Copertura infortuni per tutta la stagione, da versare all’iscrizione.',
+                price: '00 €',
+                text: 'Eventuale copertura infortuni. Da confermare.',
             },
             {
-                title: 'Saggio di fine anno',
-                price: 'Incluso',
-                text: 'La partecipazione al saggio è compresa nella quota. Il costume può avere un contributo separato.',
+                title: 'Workshop e residenze',
+                price: 'Da definire',
+                text: 'Le quote variano in base all’appuntamento e vengono comunicate con l’annuncio.',
             },
         ],
         note: {
             title: 'Certificato medico',
-            text: 'Per frequentare i corsi è richiesto un certificato medico di idoneità alla pratica sportiva non agonistica, da consegnare in segreteria entro il primo mese di lezione.',
+            text: 'Per la pratica della danza potrebbe essere richiesto un certificato medico: indicazioni da confermare.',
         },
-        disclaimer: 'Importi indicativi: da confermare con i prezzi reali dell’accademia.',
+        disclaimer: 'Importi segnaposto: da confermare con le quote reali di ANAM.',
     },
 } as const;
