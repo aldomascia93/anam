@@ -8,6 +8,7 @@ import { useCursor } from '@/components/providers/CursorProvider';
 import { usePreloader } from '@/components/providers/PreloaderProvider';
 import { useSmoothScroll } from '@/components/providers/SmoothScrollProvider';
 import { ScrollTrigger } from '@/lib/gsap';
+import { BASE_PATH } from '@/lib/routes';
 
 /**
  * Replaces Barba/PJAX with a curtain over Next's client-side navigation.
@@ -32,7 +33,7 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
                 return;
             }
 
-            const current = `${window.location.pathname}${window.location.search}`;
+            const current = `${window.location.pathname.slice(BASE_PATH.length) || '/'}${window.location.search}`;
 
             if (href === current) {
                 return;
@@ -123,7 +124,14 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
             }
 
             event.preventDefault();
-            void navigate(`${url.pathname}${url.search}${url.hash}`);
+            // `anchor.href` includes the basePath (e.g. /anam on GitHub Pages);
+            // router.push adds it again, so strip it first.
+            let path = url.pathname;
+            if (BASE_PATH && (path === BASE_PATH || path.startsWith(`${BASE_PATH}/`))) {
+                path = path.slice(BASE_PATH.length) || '/';
+            }
+
+            void navigate(`${path}${url.search}${url.hash}`);
         };
 
         document.addEventListener('click', onClick, true);
