@@ -1,3 +1,4 @@
+import { siteCopy } from '@/data/site';
 import { cn } from '@/lib/cn';
 import { routes } from '@/lib/routes';
 import type { DataAttributes } from '@/lib/types';
@@ -13,7 +14,7 @@ export type CTA2Props = DataAttributes & {
     className?: string;
 };
 
-/** Port of `sections/CTA2.astro`. */
+/** CTA di chiusura: invito alla lezione di prova, con eventuale video di sfondo. */
 export function CTA2({ isVideoBg = false, className, ...props }: CTA2Props) {
     return (
         <section className={cn('relative z-0', className)} {...props}>
@@ -43,14 +44,14 @@ export function CTA2({ isVideoBg = false, className, ...props }: CTA2Props) {
 
                 <div className="flex flex-col items-center text-center">
                     <Subtitle data-anim="slide-up delay-1" className="mb-8 md:mb-10 lg:mb-15">
-                        Is your big idea ready to go wild?
+                        {siteCopy.cta2.subtitle}
                     </Subtitle>
 
                     <h2
                         data-anim="split-text delay-2"
                         className="max-w-[10ch] text-60 sm:text-72 md:text-80 lg:text-100 xl:text-120 leading-95 -tracking-3"
                     >
-                        Let&apos;s make it happen.
+                        {siteCopy.cta2.title}
                     </h2>
 
                     <div data-anim="slide-up delay-4">
@@ -58,7 +59,7 @@ export function CTA2({ isVideoBg = false, className, ...props }: CTA2Props) {
                             href={routes.contact}
                             className="-md -outline -button-type-1 mt-10 md:mt-15 lg:mt-18"
                         >
-                            Get a Quote
+                            {siteCopy.cta2.button}
                         </Button>
                     </div>
 
@@ -71,8 +72,7 @@ export function CTA2({ isVideoBg = false, className, ...props }: CTA2Props) {
                         data-anim="split-text delay-6"
                         className="max-w-[32ch] text-content-1 mt-6 lg:mt-8"
                     >
-                        From concept to launch, we craft digital solutions that not only look
-                        exceptional but connections that last.
+                        {siteCopy.cta2.text}
                     </p>
                 </div>
             </div>

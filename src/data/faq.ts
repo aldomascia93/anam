@@ -1,4 +1,4 @@
-/** Port of `plinth-html/src/data/faqQuestions.json`. */
+/** Domande frequenti (segnaposto: adattare alle regole reali dell'accademia). */
 
 export type FaqQuestion = {
     title: string;
@@ -7,27 +7,27 @@ export type FaqQuestion = {
 
 export const faqQuestions: FaqQuestion[] = [
     {
-        title: 'How do we get started?',
-        text: "We begin with a discovery call to understand your goals, timeline, and requirements. After that, we'll outline the project scope and next steps.",
+        title: 'Da che età si può iniziare?',
+        text: 'Si può iniziare dai 4 anni con la propedeutica. Per gli altri corsi ci sono gruppi divisi per fascia d’età, fino agli adulti: non c’è un’età massima per iniziare a ballare.',
     },
     {
-        title: 'How long does a typical project take?',
-        text: "Timelines depend on the project's complexity, but most projects are completed within a few weeks. You'll receive a clear schedule before work begins.",
+        title: 'Posso provare una lezione prima di iscrivermi?',
+        text: 'Sì, la prima lezione di prova è gratuita e senza impegno. Contattaci per scegliere il corso e l’orario più adatti: ti consigliamo anche il livello giusto.',
     },
     {
-        title: 'Can the project scope change later?',
-        text: "Yes. If your needs evolve during the project, we'll discuss the changes, update the scope, and adjust the timeline if necessary.",
+        title: 'Cosa devo indossare e portare in sala?',
+        text: 'Abbigliamento comodo che permetta di muoversi liberamente, scarpe pulite da usare solo in sala (o calzini antiscivolo, a seconda della disciplina) e una bottiglia d’acqua. Capelli raccolti per le lezioni di jazz e contemporaneo.',
     },
     {
-        title: 'Do you work with international clients?',
-        text: 'Absolutely. We collaborate with clients worldwide using online meetings, email, and project management tools.',
+        title: 'Serve il certificato medico?',
+        text: 'Sì, per frequentare i corsi è richiesto un certificato di idoneità alla pratica sportiva non agonistica, da consegnare in segreteria entro il primo mese. Per la lezione di prova non è necessario.',
     },
     {
-        title: 'How do you handle revisions?',
-        text: 'Revisions are included according to the agreed project scope. Our goal is to refine the work until it aligns with your expectations.',
+        title: 'Come funziona il saggio di fine anno?',
+        text: 'A fine anno accademico tutti i corsi portano in scena le loro coreografie in un teatro. La partecipazione è compresa nella quota; è facoltativa e non richiede prove aggiuntive fuori dall’orario, tranne qualche prova generale.',
     },
     {
-        title: 'What happens after the project is finished?',
-        text: "You'll receive all agreed deliverables, and we're available for future updates, maintenance, or additional work if needed.",
+        title: 'Posso cambiare corso o recuperare una lezione?',
+        text: 'Nel primo mese puoi cambiare corso se ti accorgi che il livello non è quello giusto. Le lezioni perse possono essere recuperate in un altro gruppo dello stesso livello, previo accordo con la segreteria.',
     },
 ];

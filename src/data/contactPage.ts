@@ -1,10 +1,29 @@
-/** Port of the inline copy in `plinth-html/src/pages/contact.astro`. */
+/** Testi della pagina "Contatti". */
 
 export const contactPage = {
     hero: {
-        title: "Let's Talk",
-        subtitle: 'What’s on your mind?',
+        title: 'Contatti',
+        subtitle: 'Passa a trovarci',
     },
-    quote: '“Look, you don’t need to have everything figured out. Send us what you’ve got, and we’ll take it from there.”',
-    intro: "Have a question, an idea, or just want to start a conversation? I'm always open to interesting projects and new opportunities.",
+    quote: '“Non serve avere esperienza. Vieni a provare una lezione, guarda la sala e scegli con calma il corso giusto per te.”',
+    intro: 'Hai domande sui corsi, sugli orari o vuoi prenotare la lezione di prova gratuita? Scrivici su WhatsApp, chiamaci o passa direttamente in segreteria.',
+    info: {
+        title: 'Come raggiungerci',
+        addressLabel: 'Indirizzo',
+        phoneLabel: 'Telefono',
+        emailLabel: 'Email',
+        whatsappLabel: 'WhatsApp',
+        whatsappCta: 'Scrivici su WhatsApp',
+        hoursLabel: 'Orari di segreteria',
+    },
+    map: {
+        title: 'Dove siamo',
+        iframeTitle: 'Mappa con la posizione dell’accademia',
+        link: 'Apri in Google Maps',
+        note: 'Mappa indicativa: la posizione esatta sarà aggiornata con l’indirizzo definitivo.',
+    },
+    trial: {
+        title: 'Prenota una lezione di prova',
+        text: 'La prima lezione è gratuita. Indicaci il corso o l’età dell’allievo e ti proponiamo il gruppo e l’orario più adatti.',
+    },
 } as const;

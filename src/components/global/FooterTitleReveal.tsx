@@ -27,11 +27,13 @@ export function FooterTitleReveal() {
 
             const wrappers = new SplitText(title, {
                 type: 'chars',
+                aria: 'none',
                 charsClass: 'char-wrapper',
             });
 
             const inner = new SplitText(wrappers.chars, {
                 type: 'chars',
+                aria: 'none',
                 charsClass: 'char-inner',
             });
 

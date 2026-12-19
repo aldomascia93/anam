@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import type { Route } from 'next';
 
-import { BlogCard, ClientCard, Glare, LocalTime, SingleQuote, TestimonialFull } from '@/components/blocks';
+import { BlogCard, Glare, SingleQuote, TestimonialFull } from '@/components/blocks';
 import { PageLayout } from '@/components/layouts/PageLayout';
 import {
     CTA,
@@ -17,11 +17,9 @@ import {
     VideoSection,
 } from '@/components/sections';
 import { Button, Plus, SectionTitle, Subtitle } from '@/components/ui';
-import { blogPosts2 } from '@/data/blogPosts';
-import { clients } from '@/data/clients';
+import { blogPosts2 } from '@/data/news';
 import { general } from '@/data/general';
 import { home1 } from '@/data/home1';
-import { siteCopy } from '@/data/site';
 import { routes } from '@/lib/routes';
 import { siteUrl } from '@/lib/site';
 
@@ -36,27 +34,12 @@ export const metadata: Metadata = {
     },
 };
 
-/** Port of `plinth-html/src/pages/home-1.astro`. */
+/** Home dell'accademia. */
 export default function HomePage() {
     return (
         <PageLayout
             mainClassName="bg-white dark:bg-dark-2"
             headerProps={{ hasThemeSwitcher: true }}
-            headerContent={
-                <div
-                    className="absolute grid-anchor-3 pointer-events-auto transition-opacity duration-300 delay-200 in-[.is-menuOpened]:opacity-0 in-[.is-menuOpened]:pointer-events-none"
-                    data-header-scroll-toggle
-                >
-                    <div
-                        className="-hide-on-scroll hidden lg:flex gap-3 text-12 leading-100 font-medium"
-                        data-info
-                    >
-                        <LocalTime initial={siteCopy.header.localTimeInitial} />
-
-                        <div className="text-content-1">{siteCopy.header.localTime}</div>
-                    </div>
-                </div>
-            }
         >
             <Hero />
 
@@ -120,49 +103,6 @@ export default function HomePage() {
             <ImageSection data={home1.image} />
 
             <ServicesLinks className="pt-section-lg pb-section-md" />
-
-            <section className="pt-section-md pb-section-lg">
-                <div className="container">
-                    <div data-anim="slide-up delay-1" className="grid-main">
-                        <div className="col-span-full lg:col-span-3">
-                            <Subtitle>{home1.clients.subtitle}</Subtitle>
-                        </div>
-
-                        <div className="col-span-full md:col-span-5">
-                            <div>
-                                <h2 className="text-14 lg:text-16 uppercase mt-6 lg:mt-0">
-                                    {home1.clients.name}
-                                </h2>
-
-                                <p className="max-w-[280px] lg:mt-6 mt-4">
-                                    {home1.clients.text}
-                                </p>
-                            </div>
-                        </div>
-
-                        <div className="col-span-full lg:col-span-4">
-                            <div className="flex lg:justify-end text-12 md:text-14 lg:text-18 -tracking-3 font-medium mt-8 lg:mt-0">
-                                {home1.clients.years}
-                            </div>
-                        </div>
-                    </div>
-
-                    <div className="grid-main pt-section-sm">
-                        <div className="col-span-full lg:col-[4/span_9]">
-                            <div
-                                data-anim-container
-                                className="grid grid-cols-2 lg:grid-cols-3 gap-1 drop-shadow-card-1"
-                            >
-                                {clients.map((client, index) => (
-                                    <div key={client.img} data-anim="slide-up delay-1">
-                                        <ClientCard index={index + 1} {...client} />
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
 
             <VideoSection
                 className="dark"

@@ -1,5 +1,7 @@
 import type { MetadataRoute } from 'next';
 
+import { news } from '@/data/news';
+import { shows } from '@/data/shows';
 import { routes } from '@/lib/routes';
 import { siteUrl } from '@/lib/site';
 
@@ -18,15 +20,15 @@ const pages = [
     routes.team,
     routes.contact,
     routes.news,
-    routes.newsArticle,
     routes.shows,
-    routes.show,
-] as const;
+] as string[];
+
+const detailPages = [...shows.map((show) => show.url), ...news.map((post) => post.url)];
 
 const withTrailingSlash = (path: string) => (path === '/' ? '/' : `${path}/`);
 
 export default function sitemap(): MetadataRoute.Sitemap {
-    return pages.map((path) => ({
+    return [...pages, ...detailPages].map((path) => ({
         url: siteUrl(withTrailingSlash(path)),
         changeFrequency: 'monthly',
         priority: path === routes.home ? 1 : 0.8,

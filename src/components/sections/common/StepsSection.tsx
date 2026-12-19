@@ -3,7 +3,7 @@ import { Subtitle } from '@/components/ui/Subtitle';
 import { siteCopy } from '@/data/site';
 import { steps } from '@/data/steps';
 
-/** Port of `sections/StepsSection.astro`. */
+/** Percorso dell'allievo in quattro passi. */
 export function StepsSection() {
     return (
         <>

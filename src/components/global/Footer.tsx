@@ -1,3 +1,4 @@
+import { general } from '@/data/general';
 import { siteCopy, socialLinks } from '@/data/site';
 import { cn } from '@/lib/cn';
 import type { DataAttributes } from '@/lib/types';
@@ -9,7 +10,7 @@ export type FooterProps = DataAttributes & {
     bg?: string;
 };
 
-/** Port of `Footer.astro`. The big wordmark reveal is a client child. */
+/** Footer con presentazione, social, dati legali e wordmark animato (figlio client). */
 export function Footer({ className, bg = 'bg-section-1', ...props }: FooterProps) {
     return (
         <footer
@@ -37,13 +38,22 @@ export function Footer({ className, bg = 'bg-section-1', ...props }: FooterProps
                     </div>
 
                     <div className="col-span-full sm:col-span-6 md:col-span-3 lg:col-span-4">
-                        <div className="flex flex-col gap-y-2 md:gap-y-4 text-14 leading-100 font-medium">
+                        <nav
+                            aria-label={siteCopy.a11y.socialLinks}
+                            className="flex flex-col text-14 leading-100 font-medium"
+                        >
                             {socialLinks.map((link) => (
-                                <a key={link.href} href={link.href}>
+                                <a
+                                    key={link.href}
+                                    href={link.href}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="block w-fit min-h-11 py-3.5"
+                                >
                                     {link.label}
                                 </a>
                             ))}
-                        </div>
+                        </nav>
                     </div>
 
                     <div className="col-span-full md:col-[-2/-1]">
@@ -56,7 +66,9 @@ export function Footer({ className, bg = 'bg-section-1', ...props }: FooterProps
                 </div>
 
                 <div className="flex justify-between flex-wrap gap-1.5 md:gap-4 text-10 md:text-12 leading-100 uppercase font-medium text-content-1 mt-15 md:mt-30 lg:mt-60 pb-8">
-                    <div>{siteCopy.footer.handcrafted}</div>
+                    <div>
+                        {general.legal.denomination} · {general.legal.taxCode} · {general.legal.vatNumber}
+                    </div>
                     <div>{siteCopy.footer.rights}</div>
                 </div>
 

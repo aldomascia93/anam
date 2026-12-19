@@ -8,13 +8,15 @@ import { routes } from '@/lib/routes';
 
 export type FaqInnerProps = {
     className?: string;
+    /** Sovrascrive titolo, testo ed etichetta/link del pulsante della card (default: `siteCopy.faqInner`). */
+    title?: string;
+    text?: string;
+    buttonLabel?: string;
+    buttonHref?: string;
 };
 
-/**
- * FAQ section with the “start a project” video card.
- * Port of `plinth-html/src/sections/FaqInner.astro`.
- */
-export function FaqInner({ className }: FaqInnerProps) {
+/** Sezione FAQ con card di contatto su sfondo video. */
+export function FaqInner({ className, title, text, buttonLabel, buttonHref }: FaqInnerProps) {
     const copy = siteCopy.faqInner;
 
     return (
@@ -49,24 +51,27 @@ export function FaqInner({ className }: FaqInnerProps) {
                                             data-anim="split-text delay-5"
                                             className="max-w-[16ch] text-24 md:text-20 leading-120 md:leading-130 font-medium mt-10 md:mt-15"
                                         >
-                                            {copy.title}
+                                            {title ?? copy.title}
                                         </div>
 
                                         <div
                                             data-anim="split-text delay-6"
                                             className="max-w-[24ch] text-14 leading-120 font-medium text-body-1 mt-6"
                                         >
-                                            {copy.text}
+                                            {text ?? copy.text}
                                         </div>
                                     </div>
 
                                     <div className="flex flex-col gap-y-4">
                                         <div data-anim="fade delay-7" className="inline-flex">
                                             <Button
-                                                href={routes.contact}
+                                                href={buttonHref ?? routes.contact}
+                                                {...(buttonHref?.startsWith('http')
+                                                    ? { target: '_blank', rel: 'noopener noreferrer' }
+                                                    : {})}
                                                 className="-sm -solid -button-type-1"
                                             >
-                                                {copy.button}
+                                                {buttonLabel ?? copy.button}
                                             </Button>
                                         </div>
                                     </div>

@@ -52,6 +52,7 @@ export function Reveal() {
         splitTargets.forEach((element) => {
             const split = new SplitText(element, {
                 type: 'lines',
+                aria: 'none',
                 linesClass: 'line-inner',
             });
 

@@ -10,10 +10,10 @@ export type PageLayoutProps = {
     children: ReactNode;
     /** Page background/root classes; becomes the `<main>` class. */
     mainClassName?: string;
-    /** Rendered between the logo and the header actions (home-1, home-2, contact). */
+    /** Contenuto opzionale tra il logo e le azioni dell'header. */
     headerContent?: ReactNode;
     headerProps?: Omit<HeaderProps, 'children'>;
-    /** Renders the shared CTA2 section before the footer (former `LayoutInner` pages). */
+    /** Renders the shared CTA2 section before the footer . */
     showCta?: boolean;
     ctaProps?: CTA2Props;
     /** Defaults to `<Footer />`; pass a custom footer, or `null` to omit it (404). */
@@ -21,12 +21,7 @@ export type PageLayoutProps = {
     footerProps?: Omit<FooterProps, 'children'>;
 };
 
-/**
- * Server chrome for every page: Header + `<main>` (+ optional CTA2) + Footer.
- *
- * Mirrors `layouts/pages/Layout.astro` and `LayoutInner.astro`: the header, menu,
- * footer and CTA live in this component so pages only render their sections.
- */
+/** Struttura comune a ogni pagina: Header + `<main>` (+ CTA2 opzionale) + Footer. */
 export function PageLayout({
     children,
     mainClassName = 'bg-section-1',

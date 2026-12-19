@@ -1,10 +1,17 @@
-/** Port of the inline copy in `plinth-html/src/pages/team.astro`. */
+/** Testi della pagina "Insegnanti". */
 
 export const teamPage = {
     hero: {
-        title: 'Our Team',
-        subtitle: 'Built by people',
-        text: 'With our signature style of ness we create advertising that is as entertaining as it’s effective. Team up with us to grow your business value through contagious creativity.',
+        title: 'Insegnanti',
+        subtitle: 'Persone, prima che professionisti',
+        text: 'Ballerini e coreografi con esperienza di palcoscenico, scelti anche per la passione con cui insegnano. Classi piccole, attenzione a ogni allievo.',
     },
-    image: { src: 'misc/5.webp', alt: 'alt' },
+    bios: {
+        subtitle: 'Chi sono',
+        title: 'Un po’ di storia di ognuno.',
+    },
+    image: {
+        src: 'misc/5.webp',
+        alt: 'Gli insegnanti dell’accademia in sala (immagine segnaposto)',
+    },
 } as const;

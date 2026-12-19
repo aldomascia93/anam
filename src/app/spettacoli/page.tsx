@@ -1,40 +1,37 @@
-import type { Metadata } from 'next';
-import type { Route } from 'next';
+import type { Metadata, Route } from 'next';
 import Link from 'next/link';
 
 import { HoverCharsMask, ImagePreviewArea, PageHero } from '@/components/blocks';
 import { PageLayout } from '@/components/layouts/PageLayout';
 import { Image } from '@/components/ui';
 import { general } from '@/data/general';
-import { projects1 } from '@/data/projects';
-import { projectsPages } from '@/data/projectsPages';
+import { shows, showsPage } from '@/data/shows';
 import { routes } from '@/lib/routes';
 import { siteUrl } from '@/lib/site';
 
 export const metadata: Metadata = {
     title: 'Spettacoli',
-    description: projectsPages.list.text,
+    description: showsPage.text,
     alternates: { canonical: siteUrl(`${routes.shows}/`) },
     openGraph: {
         title: `Spettacoli — ${general.name}`,
-        description: projectsPages.list.text,
+        description: showsPage.text,
         url: siteUrl(routes.shows),
     },
 };
 
-/** Port of `plinth-html/src/pages/projects-grid-list.astro`. */
-export default function ProjectsGridListPage() {
+export default function ShowsPage() {
     return (
         <PageLayout headerProps={{ hasThemeSwitcher: true }} showCta>
             <PageHero
                 variant="center"
                 className="pb-section-xl"
                 textClass="max-w-[14ch]"
-                data={projectsPages.list}
+                data={showsPage}
             >
                 <div className="container">
                     <ImagePreviewArea className="grid-main gap-y-15 lg:gap-y-0 lg:*:first:pt-0 lg:*:last:pb-0 pt-15 md:pt-30 lg:pt-60">
-                        {projects1.map((project) => (
+                        {shows.map((project) => (
                             <div
                                 key={project.title}
                                 className="col-span-full sm:col-span-6 lg:col-span-full relative z-0 lg:py-20"
@@ -44,7 +41,7 @@ export default function ProjectsGridListPage() {
                                 <Link
                                     href={project.url as Route}
                                     className="absolute inset-0 z-1"
-                                    aria-label={`View project: ${project.title}`}
+                                    aria-label={`Vai allo spettacolo: ${project.title}`}
                                 />
 
                                 <div className="flex justify-between items-center">

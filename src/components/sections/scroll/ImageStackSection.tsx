@@ -32,7 +32,7 @@ const imgs = [
     },
 ];
 
-/** Port of the home-1 image stack block + `modules/ImageStackReveal.js`. */
+/** Blocco della home con immagini impilate e marquee che si rivela allo scroll. */
 export function ImageStackSection(props: DataAttributes) {
     const rootRef = useRef<HTMLDivElement>(null);
 

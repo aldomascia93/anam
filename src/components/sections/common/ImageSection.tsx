@@ -12,7 +12,7 @@ export type ImageSectionProps = DataAttributes & {
     data: { src: string; alt?: string };
 };
 
-/** Full-width parallax image. Port of `ImageSection.astro`. */
+/** Immagine a tutta larghezza con parallasse. */
 export function ImageSection({ className, data, ...props }: ImageSectionProps) {
     const rootRef = useRef<HTMLDivElement>(null);
 

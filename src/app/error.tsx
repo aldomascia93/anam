@@ -6,10 +6,10 @@ import { siteCopy } from '@/data/site';
 import { routes, withBasePath } from '@/lib/routes';
 
 /**
- * Route-level error boundary.
+ * Error boundary di rotta.
  *
- * Kept self-contained (no `PageLayout`) because this file is a client component:
- * importing the server chrome would pull Header/Footer into the client graph.
+ * Autonomo (senza `PageLayout`): è un client component e importare Header/Footer
+ * li porterebbe nel bundle client.
  */
 export default function ErrorPage({
     error,

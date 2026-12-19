@@ -1,7 +1,10 @@
-/** Port of `plinth-html/src/data/services.js` (home-1 + accordion variants). */
+/**
+ * Discipline dell'accademia. Testi, età, livelli e insegnanti sono segnaposto:
+ * sostituirli con i dati reali. `servicesBig` alimenta l'elenco in home,
+ * `servicesPage` le sezioni numerate di `/corsi`.
+ */
 
 import type { AccordionItemData } from './accordion';
-import type { Project } from './projects';
 
 export type ServiceBig = {
     img: string;
@@ -14,192 +17,200 @@ export type ServiceBig = {
 export const servicesBig: ServiceBig[] = [
     {
         img: 'misc/4.webp',
-        alt: 'Brand Strategy',
-        title: 'Brand Strategy',
-        text: 'We define positioning, messaging, and strategic direction to build brands with clarity, purpose, and long-term impact.',
-        tags: [
-            'Brand Strategy',
-            'Brand Positioning',
-            'Market Research',
-            'Brand Messaging',
-            'Naming',
-            'Creative Direction',
-            'Visual Strategy',
-            'Brand Guidelines',
-        ],
+        alt: 'Lezione di hip hop in sala (immagine segnaposto)',
+        title: 'Hip Hop',
+        text: 'Groove, musicalità e libertà di stile: dalle basi della street dance alle coreografie più energiche.',
+        tags: ['Dagli 8 anni', 'Tutti i livelli', 'Insegnante: Marco Valenti'],
     },
     {
         img: 'misc/5.webp',
-        alt: 'Visual Identity',
-        title: 'Visual Identity',
-        text: 'We create distinctive visual identities that express your brand through thoughtful typography, color, and design systems.',
-        tags: [
-            'Logo Design',
-            'Visual Identity',
-            'Typography',
-            'Color Systems',
-            'Art Direction',
-            'Brand Assets',
-            'Editorial Design',
-            'Design Systems',
-        ],
+        alt: 'Lezione di danza contemporanea (immagine segnaposto)',
+        title: 'Contemporaneo',
+        text: 'Peso, respiro e fluidità: una tecnica che unisce rigore e ricerca espressiva.',
+        tags: ['Dai 12 anni', 'Intermedio e avanzato', 'Insegnante: Giulia Ferrante'],
     },
     {
         img: 'misc/7.webp',
-        alt: 'Website Design',
-        title: 'Website Design',
-        text: 'We design intuitive digital experiences that balance bold aesthetics with usability across every screen and interaction.',
-        tags: [
-            'UI Design',
-            'UX Design',
-            'Wireframing',
-            'Prototyping',
-            'Responsive Design',
-            'Interaction Design',
-            'Information Architecture',
-            'Design Systems',
-        ],
+        alt: 'Lezione di modern jazz (immagine segnaposto)',
+        title: 'Modern Jazz',
+        text: 'Tecnica solida, linee eleganti e interpretazione, con coreografie da palcoscenico.',
+        tags: ['Dai 10 anni', 'Tutti i livelli', 'Insegnante: Elisa Moretti'],
     },
     {
         img: 'misc/3.webp',
-        alt: 'Web Development',
-        title: 'Web Development',
-        text: 'We build fast, scalable websites with modern technologies, refined motion, and uncompromising attention to performance.',
-        tags: [
-            'Frontend Development',
-            'Creative Development',
-            'CMS Integration',
-            'Animation & Interaction',
-            'Performance Optimization',
-            'Technical Architecture',
-            'Accessibility',
-            'Maintenance',
-        ],
+        alt: 'Bambini in una lezione di propedeutica (immagine segnaposto)',
+        title: 'Propedeutica',
+        text: 'Il primo incontro con la danza per i più piccoli, tra musica, gioco e movimento.',
+        tags: ['Da 4 a 6 anni', 'Primo approccio', 'Insegnante: Sara Bellini'],
     },
 ];
-
-export type ServiceAccordion = {
-    img: string;
-    alt: string;
-    title: string;
-    text: string;
-    tags: string[];
-    relatedProjects: Project[];
-};
-
-export type ServicePersonal = {
-    title: string;
-    text: string;
-    tags: string[];
-};
 
 export type ServicePage = {
     img: string;
     alt: string;
     title: string;
     text: string;
+    /** Scheda rapida: età, livelli, insegnante, durata. */
     list: string[];
     accordion: AccordionItemData[];
-    /** Indices into `projectsBase`, exactly like the Astro data. */
-    relatedProjects: number[];
 };
 
-/** Port of `servicesPage` — the numbered service blocks on `/home-8/`. */
+/** Sezioni numerate di `/corsi`, una per disciplina. */
 export const servicesPage: ServicePage[] = [
     {
         img: 'misc/1.webp',
-        alt: 'Design team working on a digital product',
-        title: 'Positional Design & Strategy',
-        text: 'We turn complex ideas into clear digital experiences. From research and UX to visual systems and interaction design, we create products that are purposeful, intuitive, and built to perform.',
+        alt: 'Allievi di hip hop in sala (immagine segnaposto)',
+        title: 'Hip Hop',
+        text: 'Un corso pieno di energia per imparare i fondamentali della street dance: ritmo, groove, isolamenti e freestyle. Si lavora sulla musicalità e sulla personalità di ciascun ballerino.',
         list: [
-            'UX & UI Design',
-            'Design Systems',
-            'Art Direction',
-            'Interaction Design',
-            'Prototyping',
+            'Età: dagli 8 anni (junior) e dai 14 anni (teen e adulti)',
+            'Livelli: principianti, intermedio',
+            'Insegnante: Marco Valenti',
+            'Durata della lezione: 60 minuti',
         ],
         accordion: [
             {
-                title: 'Discover the opportunity',
-                text: 'We start by understanding your business, audience, goals, and competitive landscape. This gives us the context needed to define the right direction before moving into design.',
+                title: 'Cosa si impara',
+                text: 'Basi dell’hip hop (bounce, rock, groove), isolamenti, coreografie su musica attuale e primi momenti di freestyle in cerchio.',
             },
             {
-                title: 'Shape the experience',
-                text: 'We translate research and strategy into user flows, wireframes, and prototypes. Every decision is focused on making the experience clearer, more intuitive, and more engaging.',
+                title: 'A chi è adatto',
+                text: 'A chi ama la musica urbana e vuole divertirsi muovendosi. Non serve alcuna esperienza: i gruppi sono divisi per età e livello.',
             },
             {
-                title: 'Build the visual system',
-                text: 'Once the foundation is right, we develop the visual language, interaction patterns, and design system that bring the experience to life across every touchpoint.',
-            },
-            {
-                title: 'Refine every detail',
-                text: 'We test, iterate, and polish the experience until every interaction feels intentional. The final result is a system that is both visually distinctive and easy to scale.',
+                title: 'Cosa portare',
+                text: 'Abbigliamento comodo che permetta di muoversi liberamente, scarpe da ginnastica pulite da usare solo in sala e una bottiglia d’acqua.',
             },
         ],
-        relatedProjects: [0, 2],
     },
     {
         img: 'misc/2.webp',
-        alt: 'Developer working on a website',
-        title: 'High-performance Development',
-        text: 'We build fast, flexible digital experiences with clean code and thoughtful interactions. From marketing websites to complex platforms, every build is engineered for performance and long-term growth.',
+        alt: 'Allievi di danza contemporanea (immagine segnaposto)',
+        title: 'Contemporaneo',
+        text: 'Una tecnica che lavora su peso, respiro e fluidità del movimento. Si alternano lavoro a terra, centro e traversate, fino a costruire sequenze e piccole composizioni.',
         list: [
-            'Frontend Development',
-            'Creative Development',
-            'CMS Integration',
-            'Animation & Interaction',
-            'Performance Optimization',
+            'Età: dai 12 anni, adulti compresi',
+            'Livelli: intermedio, avanzato',
+            'Insegnante: Giulia Ferrante',
+            'Durata della lezione: 75 minuti',
         ],
         accordion: [
             {
-                title: 'Define the foundation',
-                text: 'We translate the approved designs into a technical architecture that balances performance, flexibility, and maintainability. The goal is to create a solid foundation that can evolve with your business.',
+                title: 'Cosa si impara',
+                text: 'Tecnica contemporanea, uso del peso e del pavimento, improvvisazione guidata e interpretazione del movimento.',
             },
             {
-                title: 'Bring the design to life',
-                text: 'Our developers turn static designs into responsive, interactive experiences. We pay close attention to typography, motion, transitions, and the small details that make a digital product feel polished.',
+                title: 'A chi è adatto',
+                text: 'A chi ha già un’esperienza di danza o di movimento e desidera approfondire la ricerca espressiva. Per i principianti consigliamo una lezione di prova per valutare il gruppo giusto.',
             },
             {
-                title: 'Optimize the experience',
-                text: 'We test across devices, browsers, and connection speeds to remove unnecessary friction. Performance, accessibility, responsive behavior, and code quality are refined throughout the process.',
-            },
-            {
-                title: 'Launch with confidence',
-                text: 'Before launch, we run a final round of testing and quality checks. Once everything is ready, we deploy the experience and make sure the team has everything needed to manage it going forward.',
+                title: 'Cosa portare',
+                text: 'Abbigliamento aderente e comodo (body o t-shirt, leggings o pantaloni elastici), calzini antiscivolo o piedi nudi.',
             },
         ],
-        relatedProjects: [1, 3],
     },
     {
         img: 'misc/3.webp',
-        alt: 'Brand identity presentation',
-        title: 'Brand Identity',
-        text: 'We create distinctive identities that give ambitious brands a clear point of view. From positioning and art direction to typography and visual systems, we build brands designed to be remembered.',
+        alt: 'Allieve di modern jazz in posa (immagine segnaposto)',
+        title: 'Modern Jazz',
+        text: 'Una tecnica solida fatta di linee, equilibrio e interpretazione. Le lezioni uniscono lavoro alla sbarra e al centro con coreografie dal gusto teatrale.',
         list: [
-            'Brand Strategy',
-            'Visual Identity',
-            'Art Direction',
-            'Typography & Color',
-            'Brand Guidelines',
+            'Età: dai 10 anni, adulti compresi',
+            'Livelli: principianti, intermedio, avanzato',
+            'Insegnante: Elisa Moretti',
+            'Durata della lezione: 60 minuti',
         ],
         accordion: [
             {
-                title: 'Find the point of view',
-                text: 'We immerse ourselves in your business, audience, and category to understand what makes the brand meaningful. Together, we define the positioning and ideas that will guide the identity.',
+                title: 'Cosa si impara',
+                text: 'Postura, allungamento, coordinazione, piroette e salti, oltre a coreografie su musiche diverse, dal jazz al pop.',
             },
             {
-                title: 'Create the visual language',
-                text: 'We explore concepts through typography, color, imagery, composition, and art direction. The strongest idea becomes the foundation for a distinctive and recognizable identity.',
+                title: 'A chi è adatto',
+                text: 'A chi vuole costruire una base tecnica completa e si diverte a interpretare un personaggio o una storia in scena.',
             },
             {
-                title: 'Build the identity system',
-                text: 'We turn the core idea into a flexible visual system that works across digital and physical touchpoints. Every element is designed to feel connected while remaining adaptable.',
-            },
-            {
-                title: 'Prepare for what comes next',
-                text: 'We document the identity in clear guidelines and practical assets so your team can confidently use and evolve the brand long after the project is complete.',
+                title: 'Cosa portare',
+                text: 'Body o t-shirt aderente, leggings o pantaloncini, mezze punte o calzini antiscivolo. I capelli raccolti.',
             },
         ],
-        relatedProjects: [0, 4],
+    },
+    {
+        img: 'misc/4.webp',
+        alt: 'Allievo di breaking durante un movimento a terra (immagine segnaposto)',
+        title: 'Breaking',
+        text: 'Il breaking è la danza dei movimenti a terra, dei power move e dei freeze. Un corso graduale che costruisce forza, equilibrio e coordinazione nel rispetto della cultura hip hop.',
+        list: [
+            'Età: dai 10 anni',
+            'Livelli: principianti, intermedio',
+            'Insegnante: Davide Conti',
+            'Durata della lezione: 60 minuti',
+        ],
+        accordion: [
+            {
+                title: 'Cosa si impara',
+                text: 'Toprock, footwork, primi freeze e transizioni, con un percorso di preparazione fisica per affrontare i movimenti in sicurezza.',
+            },
+            {
+                title: 'A chi è adatto',
+                text: 'A ragazzi e adulti con voglia di mettersi alla prova, in un ambiente collaborativo dove si impara dagli errori.',
+            },
+            {
+                title: 'Cosa portare',
+                text: 'Abbigliamento resistente e comodo, maniche e pantaloni lunghi consigliati, scarpe da ginnastica con suola piatta.',
+            },
+        ],
+    },
+    {
+        img: 'misc/5.webp',
+        alt: 'Allieve di heels e commercial durante una coreografia (immagine segnaposto)',
+        title: 'Heels e Commercial',
+        text: 'Coreografie ispirate ai videoclip e al mondo dello spettacolo, per sviluppare attitudine, sicurezza e presenza. Le lezioni di heels si svolgono con il tacco; il commercial anche con sneakers.',
+        list: [
+            'Età: dai 14 anni, adulti compresi',
+            'Livelli: principianti, intermedio',
+            'Insegnante: Chiara Rinaldi',
+            'Durata della lezione: 60 minuti',
+        ],
+        accordion: [
+            {
+                title: 'Cosa si impara',
+                text: 'Camminate, posture, isolamenti e coreografie in stile commercial, sempre con attenzione alla sicurezza e al lavoro su equilibrio e caviglie.',
+            },
+            {
+                title: 'A chi è adatto',
+                text: 'A chi desidera divertirsi, ritrovare fiducia nel proprio corpo e imparare coreografie accattivanti. Si può iniziare senza esperienza.',
+            },
+            {
+                title: 'Cosa portare',
+                text: 'Abbigliamento comodo e aderente. Per l’heels, scarpe con tacco stabile (anche alla prima lezione puoi iniziare con scarpe basse).',
+            },
+        ],
+    },
+    {
+        img: 'misc/6.webp',
+        alt: 'Bambini che giocano con la musica in sala (immagine segnaposto)',
+        title: 'Propedeutica',
+        text: 'Il primo passo nel mondo della danza per i più piccoli: ritmo, coordinazione e creatività attraverso il gioco, in un ambiente accogliente e pensato per loro.',
+        list: [
+            'Età: da 4 a 6 anni',
+            'Livello: primo approccio',
+            'Insegnante: Sara Bellini',
+            'Durata della lezione: 45 minuti',
+        ],
+        accordion: [
+            {
+                title: 'Cosa si impara',
+                text: 'Orientamento nello spazio, ritmo, equilibrio e coordinazione, attraverso giochi musicali, storie e piccole coreografie.',
+            },
+            {
+                title: 'A chi è adatto',
+                text: 'Ai bambini dai 4 ai 6 anni che si avvicinano per la prima volta alla danza. I genitori possono assistere alla prima lezione di prova.',
+            },
+            {
+                title: 'Cosa portare',
+                text: 'Tuta o body comodo, calzini antiscivolo o scarpette morbide. Una bottiglietta d’acqua con il nome del bambino.',
+            },
+        ],
     },
 ];

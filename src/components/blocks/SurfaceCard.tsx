@@ -17,7 +17,7 @@ const variants = {
     md: 'rounded-20 sm:rounded-24 p-7 sm:p-7 md:p-8',
 } as const;
 
-/** Card shell with a media layer behind the content. Port of `SurfaceCard.astro`. */
+/** Card con un livello media dietro al contenuto. */
 export function SurfaceCard({ variant = 'sm', surface, className, children, ...props }: SurfaceCardProps) {
     return (
         <div className={cn('overflow-clip relative z-0', variants[variant], className)} {...props}>

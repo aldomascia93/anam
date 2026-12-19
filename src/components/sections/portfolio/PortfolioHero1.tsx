@@ -19,16 +19,11 @@ const CONFIG = {
 
 export type PortfolioHero1Props = {
     project: Project;
-    timeline: string;
-    labels: {
-        timeline: string;
-        client: string;
-        year: string;
-    };
+    fields: { label: string; value: string | number }[];
 };
 
 /** Port of `sections/hero/PortfolioHero1` markup + `modules/hero/PortfolioHero1.js`. */
-export function PortfolioHero1({ project, timeline, labels }: PortfolioHero1Props) {
+export function PortfolioHero1({ project, fields }: PortfolioHero1Props) {
     const rootRef = useRef<HTMLElement>(null);
     const { intro } = usePreloader();
 
@@ -107,12 +102,6 @@ export function PortfolioHero1({ project, timeline, labels }: PortfolioHero1Prop
         },
         { scope: rootRef, dependencies: [intro], revertOnUpdate: true },
     );
-
-    const fields = [
-        { label: labels.timeline, value: timeline },
-        { label: labels.client, value: project.client },
-        { label: labels.year, value: project.year },
-    ];
 
     return (
         <section

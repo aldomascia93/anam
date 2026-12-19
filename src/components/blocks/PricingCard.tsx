@@ -1,6 +1,7 @@
 import type { PricingPlan } from '@/data/pricing';
 import { Button } from '@/components/ui/Button';
 import { Switch } from '@/components/ui/forms/controls/Switch';
+import { siteCopy } from '@/data/site';
 import { cn } from '@/lib/cn';
 import { routes } from '@/lib/routes';
 import type { DataAttributes } from '@/lib/types';
@@ -10,7 +11,7 @@ export type PricingCardProps = DataAttributes & {
     data: PricingPlan;
 };
 
-/** Port of `blocks/pricing/PricingCard.astro`. */
+/** Scheda prezzo con opzione aggiuntiva (switch che aggiorna il totale). */
 export function PricingCard({ className, data, ...props }: PricingCardProps) {
     return (
         <div className={cn('grid-main gap-1 drop-shadow-card-1', className)} {...props}>
@@ -32,7 +33,7 @@ export function PricingCard({ className, data, ...props }: PricingCardProps) {
                         <Switch
                             data-module="toggle-content"
                             data-toggle-name={data.toggleName}
-                            label={`Add ${data.addonTitle}`}
+                            label={`${siteCopy.pricing.addLabel} ${data.addonTitle}`}
                         />
                     </div>
                 </div>

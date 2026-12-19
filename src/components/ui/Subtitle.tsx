@@ -15,7 +15,7 @@ export function Subtitle({ className, children, subtitle, ...props }: SubtitlePr
         <div className={cn('flex items-center gap-1 sm:gap-2', className)} {...props}>
             <div className="size-1 sm:size-1.5 rounded-full bg-current opacity-40" />
 
-            <div className="text-12 md:text-14 leading-120 tracking-2 font-medium uppercase text-current opacity-50">
+            <div className="text-12 md:text-14 leading-120 tracking-2 font-medium uppercase text-current opacity-70">
                 {children ?? subtitle}
             </div>
         </div>

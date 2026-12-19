@@ -27,7 +27,7 @@ type ContentItem = {
     tween: gsap.core.Timeline | null;
 };
 
-/** Port of `sections/ServicesLinks.astro` + `modules/ServicesLinks.js`. */
+/** Elenco delle discipline in home, con anteprima al passaggio del mouse. */
 export function ServicesLinks({ className, ...props }: ServicesLinksProps) {
     const rootRef = useRef<HTMLElement>(null);
     const { contextSafe } = useGSAP({ scope: rootRef });
@@ -75,7 +75,7 @@ export function ServicesLinks({ className, ...props }: ServicesLinksProps) {
             let activeIndex = 0;
 
             const setElements = () => {
-                gsap.set(titles, { opacity: 0.2 });
+                gsap.set(titles, { opacity: 0.5 });
                 gsap.set(titles[0], { opacity: 1 });
 
                 contents.forEach((item, index) => {
@@ -196,7 +196,7 @@ export function ServicesLinks({ className, ...props }: ServicesLinksProps) {
                     animateWrapper(nextItem);
 
                     gsap.to(titles[activeIndex], {
-                        opacity: 0.2,
+                        opacity: 0.5,
                         duration: 0.2,
                         overwrite: true,
                     });

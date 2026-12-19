@@ -47,7 +47,7 @@ const CONFIG = {
     scrub: 0.6,
 };
 
-/** Port of `sections/scroll/SimpleScroll.astro` + `modules/scroll/ImageScrollScale.js`. */
+/** Sezione con media che si ingrandisce allo scroll e titolo + CTA sopra. */
 export function SimpleScroll({ className, data = {}, ...props }: SimpleScrollProps) {
     const sectionRef = useRef<HTMLElement>(null);
     const rootRef = useRef<HTMLDivElement>(null);

@@ -1,4 +1,4 @@
-/** Port of `plinth-html/src/data/steps.js` (home-1 list). */
+/** Percorso dell'allievo: dalla prova al saggio. */
 
 export type Step = {
     number: string;
@@ -9,42 +9,22 @@ export type Step = {
 export const steps: Step[] = [
     {
         number: '01.',
-        title: 'Raw Discovery',
-        text: 'We start by understanding your brand, goals, audience, and challenges to uncover opportunities for meaningful growth.',
+        title: 'Lezione di prova gratuita',
+        text: 'Vieni in sala e prova una lezione senza impegno. Nessuna esperienza richiesta, solo abiti comodi e voglia di muoverti.',
     },
     {
         number: '02.',
-        title: 'Concept & Vector',
-        text: 'Together, we shape a clear strategy and creative direction that guides every decision moving forward.',
+        title: 'Scegli corso e livello',
+        text: 'Con gli insegnanti individui la disciplina, il gruppo d’età e il livello più adatti a te o a tuo figlio.',
     },
     {
         number: '03.',
-        title: 'Form & Function',
-        text: 'From visual identities to digital experiences, we craft thoughtful solutions that balance creativity and purpose.',
+        title: 'Iscrizione',
+        text: 'Passi in segreteria, scegli la formula (mensile o annuale), consegni il certificato medico e sei dei nostri.',
     },
     {
         number: '04.',
-        title: 'Polish & Launch',
-        text: 'We refine, launch, and support the final product, ensuring every detail performs as intended across every touchpoint.',
+        title: 'Il saggio di fine anno',
+        text: 'Dopo mesi di lavoro in sala, tutti insieme sul palco: il momento in cui si raccolgono i frutti del percorso.',
     },
 ];
-
-export type ProcessStep = {
-    img: string;
-    alt: string;
-    title: string;
-    text: string;
-};
-
-export type ScrollStep = {
-    title: string;
-};
-
-export type Step4 =
-    | { empty: true }
-    | {
-          empty?: false;
-          number: string;
-          title: string;
-          text: string;
-      };

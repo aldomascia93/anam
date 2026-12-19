@@ -46,8 +46,8 @@ export function PortfolioScreen1({
                 <Link
                     href={data.url as Route}
                     className="absolute inset-0 z-2"
-                    aria-label={`View project: ${data.title}`}
-                    data-cursor="View"
+                    aria-label={`Vai allo spettacolo: ${data.title}`}
+                    data-cursor="Guarda"
                 />
             ) : null}
 
@@ -70,17 +70,17 @@ export function PortfolioScreen1({
                 <div className="flex flex-wrap justify-between items-center gap-2">
                     <div className="flex items-center gap-2 uppercase">
                         <div className="text-10 md:text-12 leading-100 tracking-2 font-medium text-white/60">
-                            Client
+                            Luogo
                         </div>
 
                         <div className="text-10 md:text-12 leading-100 tracking-2 font-medium">
-                            {data.client}
+                            {data.location}
                         </div>
                     </div>
 
                     <div className="flex items-center gap-2 uppercase">
                         <div className="text-12 leading-100 tracking-2 font-medium text-white/60">
-                            Year
+                            Anno
                         </div>
 
                         <div className="text-12 leading-100 tracking-2 font-medium">{data.year}</div>
@@ -134,7 +134,7 @@ export function PortfolioScreen1({
                         <h2 className="text-24 font-medium">{data.title}</h2>
 
                         <div className="text-10 md:text-12 leading-100 tracking-2 font-medium uppercase text-content-1 mt-3">
-                            View
+                            Guarda
                         </div>
                     </div>
                 </div>

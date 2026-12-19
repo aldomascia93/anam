@@ -1,4 +1,5 @@
 import { Image } from '@/components/ui/Image';
+import { singleQuote } from '@/data/singleQuote';
 import { team } from '@/data/team';
 import type { DataAttributes } from '@/lib/types';
 
@@ -10,9 +11,9 @@ export type SingleQuoteProps = {
     };
 };
 
-/** Team quote with profile, used on home-1 and about pages. */
+/** Citazione di un insegnante con profilo (home e corsi). */
 export function SingleQuote({ className, attrs = {} }: SingleQuoteProps) {
-    const member = team[0];
+    const member = team[singleQuote.memberIndex];
 
     return (
         <div className={className}>
@@ -21,8 +22,7 @@ export function SingleQuote({ className, attrs = {} }: SingleQuoteProps) {
                 {...attrs.text}
             >
                 <span className="inline-block w-[3.5ch]" />
-                “The strongest work comes from clear thinking. Our role is shaping complex ideas into
-                experiences that connect, inspire, and endure.”
+                {singleQuote.text}
             </div>
 
             <div className="flex items-center gap-3 sm:gap-5 mt-6 lg:mt-10" {...attrs.profile}>

@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/Button';
 import { siteCopy } from '@/data/site';
 import { routes } from '@/lib/routes';
 
-/** Global 404, rendered for unmatched routes and `notFound()` calls. */
+/** 404 globale, per le rotte inesistenti e le chiamate a `notFound()`. */
 export default function NotFound() {
     const copy = siteCopy.notFound;
 

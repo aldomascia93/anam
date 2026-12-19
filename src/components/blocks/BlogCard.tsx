@@ -4,11 +4,10 @@ import type { Route } from 'next';
 import { Image } from '@/components/ui/Image';
 import { dataAttributes } from '@/lib/attrs';
 import { cn } from '@/lib/cn';
-import type { RoutePath } from '@/lib/routes';
 import type { DataAttributes } from '@/lib/types';
 
 export type BlogCardProps = DataAttributes & {
-    url: RoutePath;
+    url: string;
     date?: string;
     timeToRead?: string;
     img: string;

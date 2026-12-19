@@ -39,7 +39,7 @@ const CONFIG = {
     ease: 'power4.inOut',
 };
 
-/** Port of `modules/Accordion.js` + `AccordionList1` as a single React component. */
+/** Accordion accessibile con animazione di apertura. */
 export function Accordion({
     items,
     className,

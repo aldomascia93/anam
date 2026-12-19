@@ -23,7 +23,7 @@ type Item = {
     tween: gsap.core.Timeline | null;
 };
 
-/** Port of `TestimonialFull.astro` + `modules/Testimonials.js`. */
+/** Slider di testimonianze a schermo intero. */
 export function TestimonialFull({ items = testimonialsFull, className, ...props }: TestimonialFullProps) {
     const rootRef = useRef<HTMLDivElement>(null);
     const { contextSafe } = useGSAP({ scope: rootRef });

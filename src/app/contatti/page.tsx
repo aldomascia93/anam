@@ -1,13 +1,11 @@
-import type { CSSProperties } from 'react';
 import type { Metadata } from 'next';
 
 import { PageHero } from '@/components/blocks';
 import { PageLayout } from '@/components/layouts/PageLayout';
-import { FaqInner, VideoSection } from '@/components/sections';
-import { Image } from '@/components/ui';
+import { FaqInner } from '@/components/sections';
+import { Button, Subtitle } from '@/components/ui';
 import { contactPage } from '@/data/contactPage';
 import { general } from '@/data/general';
-import { team } from '@/data/team';
 import { routes } from '@/lib/routes';
 import { siteUrl } from '@/lib/site';
 
@@ -22,88 +20,145 @@ export const metadata: Metadata = {
     },
 };
 
-/** Port of `plinth-html/src/pages/contact.astro`. */
+/** Pagina "Contatti" (nessun modulo): recapiti, orari di segreteria e mappa. */
 export default function ContactPage() {
-    const member = team[0];
+    const { info, map, trial } = contactPage;
+    const telHref = `tel:${general.number.replace(/\s+/g, '')}`;
 
     return (
         <PageLayout>
             <PageHero
                 data={contactPage.hero}
                 content={
-                    <>
-                        <div
-                            data-anim="split-text delay-1"
-                            className="max-w-[40ch] text-16 md:text-20 lg:text-24 leading-130 -tracking-2 font-medium"
-                        >
-                            <span className="inline-block w-[3ch] md:w-[4ch]" /> {contactPage.quote}
-                        </div>
-
-                        <div className="flex items-center gap-3 sm:gap-4 mt-6 lg:mt-10">
-                            <div
-                                data-anim="img-center delay-2"
-                                style={{ '--rounded': '200px' } as CSSProperties}
-                            >
-                                <Image
-                                    src={member.img.avatar}
-                                    alt={member.alt}
-                                    width={80}
-                                    height={80}
-                                    sizes="48px"
-                                    className="size-12 rounded-full object-cover"
-                                />
-                            </div>
-
-                            <div data-anim="split-text delay-4">
-                                <div className="text-16 sm:text-18 leading-100 font-medium">
-                                    {member.name}
-                                </div>
-
-                                <div className="text-12 leading-100 font-medium uppercase text-content-1 mt-2">
-                                    {member.position}
-                                </div>
-                            </div>
-                        </div>
-                    </>
+                    <div
+                        data-anim="split-text delay-1"
+                        className="max-w-[40ch] text-16 md:text-20 lg:text-24 leading-130 -tracking-2 font-medium"
+                    >
+                        <span className="inline-block w-[3ch] md:w-[4ch]" /> {contactPage.quote}
+                    </div>
                 }
             />
 
             <section className="pt-10 pb-section-lg">
-                <div className="container">
-                    <div className="grid-main">
-                        <div className="col-span-full lg:col-span-6">
-                            <p className="max-w-[32ch]">{contactPage.intro}</p>
+                <div data-anim-container className="container">
+                    <div className="grid-main gap-y-12">
+                        <div
+                            data-anim="slide-up delay-1"
+                            className="col-span-full lg:col-span-5"
+                            data-contact-info
+                        >
+                            <p className="max-w-[40ch]">{contactPage.intro}</p>
 
-                            <div className="flex flex-col gap-3 mt-10">
-                                <div className="max-w-[20ch] text-14 leading-130 font-medium">
-                                    {general.address}
+                            <dl className="flex flex-col gap-5 mt-10 lg:mt-12 text-16 md:text-18 leading-130 font-medium">
+                                <div data-contact-item className="border-t border-line-1 pt-5">
+                                    <dt className="text-12 leading-100 tracking-2 uppercase font-medium text-content-1">
+                                        {info.addressLabel}
+                                    </dt>
+                                    <dd className="mt-2">
+                                        <address className="not-italic max-w-[24ch]">
+                                            {general.address}
+                                        </address>
+                                    </dd>
                                 </div>
 
-                                <div className="text-14 leading-100 font-medium">
-                                    {general.number}
+                                <div data-contact-item className="border-t border-line-1 pt-5">
+                                    <dt className="text-12 leading-100 tracking-2 uppercase font-medium text-content-1">
+                                        {info.phoneLabel}
+                                    </dt>
+                                    <dd className="mt-2">
+                                        <a href={telHref} className="inline-block py-2 -my-2">
+                                            {general.number}
+                                        </a>
+                                    </dd>
                                 </div>
 
-                                <div className="text-14 leading-100 font-medium">
-                                    {general.email}
+                                <div data-contact-item className="border-t border-line-1 pt-5">
+                                    <dt className="text-12 leading-100 tracking-2 uppercase font-medium text-content-1">
+                                        {info.emailLabel}
+                                    </dt>
+                                    <dd className="mt-2">
+                                        <a
+                                            href={`mailto:${general.email}`}
+                                            className="inline-block py-2 -my-2"
+                                        >
+                                            {general.email}
+                                        </a>
+                                    </dd>
                                 </div>
+
+                                <div data-contact-item className="border-t border-line-1 pt-5">
+                                    <dt className="text-12 leading-100 tracking-2 uppercase font-medium text-content-1">
+                                        {info.hoursLabel}
+                                    </dt>
+                                    <dd className="mt-2">
+                                        <ul className="flex flex-col gap-1">
+                                            {general.secretariatHours.map((row) => (
+                                                <li
+                                                    key={row.days}
+                                                    className="flex justify-between gap-6 max-w-[360px]"
+                                                >
+                                                    <span>{row.days}</span>
+                                                    <span className="text-body-1">{row.hours}</span>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </dd>
+                                </div>
+                            </dl>
+
+                            <div className="mt-10 lg:mt-12">
+                                <Button
+                                    href={general.whatsappUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="-md -solid -button-type-1"
+                                >
+                                    {info.whatsappCta}
+                                </Button>
+                            </div>
+                        </div>
+
+                        <div
+                            data-anim="slide-up delay-2"
+                            className="col-span-full lg:col-[7/-1]"
+                            data-contact-map
+                        >
+                            <Subtitle className="mb-5 lg:mb-6">{map.title}</Subtitle>
+
+                            <div className="overflow-clip relative w-full aspect-4/3 lg:aspect-1/1 rounded-16 md:rounded-24 bg-card-1">
+                                <iframe
+                                    title={map.iframeTitle}
+                                    src={general.mapEmbedUrl}
+                                    loading="lazy"
+                                    referrerPolicy="no-referrer"
+                                    className="absolute inset-0 size-full border-0"
+                                />
+                            </div>
+
+                            <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 mt-5">
+                                <a
+                                    href={general.mapsUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-block py-2 text-16 font-medium underline underline-offset-4"
+                                >
+                                    {map.link}
+                                </a>
+
+                                <p className="max-w-[44ch] text-12 md:text-14 leading-130 text-content-1">{map.note}</p>
                             </div>
                         </div>
                     </div>
                 </div>
             </section>
 
-            <VideoSection
-                img="misc/4.webp"
-                alt="Still from the studio showreel"
-                title={
-                    <>
-                        A quick look at
-                        <br className="hidden md:block" /> what we do best
-                    </>
-                }
+            <FaqInner
+                className="pt-section-lg pb-section-lg"
+                title={trial.title}
+                text={trial.text}
+                buttonHref={general.whatsappUrl}
+                buttonLabel={info.whatsappCta}
             />
-
-            <FaqInner className="pt-section-lg pb-section-lg" />
         </PageLayout>
     );
 }

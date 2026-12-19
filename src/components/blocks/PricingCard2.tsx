@@ -1,5 +1,6 @@
 import { Button } from '@/components/ui/Button';
 import type { PricingSwitchPlan } from '@/data/pricing';
+import { siteCopy } from '@/data/site';
 import { cn } from '@/lib/cn';
 import { routes } from '@/lib/routes';
 import type { DataAttributes } from '@/lib/types';
@@ -12,7 +13,11 @@ export type PricingCard2Props = DataAttributes & {
     padding?: string;
 };
 
-/** Port of `blocks/pricing/PricingCard2.astro`. */
+/**
+ * Pacchetto con prezzo che cambia con il toggle Mensile/Annuale.
+ * Gli attributi `data-toggle-mensile` / `data-toggle-annuale` corrispondono ai valori
+ * (in minuscolo) di `siteCopy.pricing.options`.
+ */
 export function PricingCard2({
     data,
     index = 1,
@@ -23,8 +28,7 @@ export function PricingCard2({
     return (
         <div className={cn('rounded-24', className)} {...props}>
             <div className={padding}>
-                {/* Reference typo: `items-centr` is inert, kept for 1:1 parity. */}
-                <div className="flex justify-between items-centr">
+                <div className="flex justify-between items-center">
                     <div className="text-24 md:text-28 leading-100 -tracking-2 font-medium">
                         {data.title}
                     </div>
@@ -44,8 +48,8 @@ export function PricingCard2({
                     <span
                         className="relative whitespace-nowrap text-40 lg:text-52 leading-100 -tracking-3 font-medium"
                         data-toggle-target="pricing"
-                        data-toggle-monthly={data.priceMonthly}
-                        data-toggle-per-project={data.priceProject}
+                        data-toggle-mensile={data.priceMonthly}
+                        data-toggle-annuale={data.priceYearly}
                         data-toggle-animate
                     >
                         {data.price}
@@ -54,8 +58,8 @@ export function PricingCard2({
                     <span
                         className="relative whitespace-nowrap font-medium text-content-1"
                         data-toggle-target="pricing"
-                        data-toggle-monthly={data.descriptionMonthly}
-                        data-toggle-per-project={data.descriptionProject}
+                        data-toggle-mensile={data.descriptionMonthly}
+                        data-toggle-annuale={data.descriptionYearly}
                         data-toggle-animate
                     >
                         {data.priceDescription}
@@ -63,7 +67,7 @@ export function PricingCard2({
                 </div>
 
                 <div className="text-12 tracking-2 uppercase font-medium text-content-1 mt-8 lg:mt-10">
-                    What&apos;s included:
+                    {siteCopy.pricing.includedLabel}
                 </div>
 
                 <div className="space-y-1 md:space-y-2 mt-3 md:mt-4">

@@ -116,24 +116,4 @@
             }
         }
     }
-
-    .blog-grid-2 {
-        .blogGrid__item {
-            @apply col-span-full sm:col-span-6 lg:col-span-4 xl:col-span-3;
-
-            .blogGrid__inner {
-                @apply max-lg:aspect-2/3 xl:aspect-2/3 xl:h-full max-w-full;
-            }
-        }
-
-        .blogGrid__item:nth-child(9n + 1),
-        .blogGrid__item:nth-child(9n + 5),
-        .blogGrid__item:nth-child(9n + 9) {
-            @apply col-span-full sm:col-span-6 lg:col-span-4 xl:col-span-6;
-
-            .blogGrid__inner {
-                @apply max-lg:aspect-2/3 xl:aspect-4/3 xl:h-full max-w-full;
-            }
-        }
-    }
 }

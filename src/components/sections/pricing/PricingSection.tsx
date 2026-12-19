@@ -15,7 +15,7 @@ export type PricingSectionProps = DataAttributes & {
     className?: string;
 };
 
-/** Port of `PricingSection.astro` + `Forms.js` (price switch) + `priceChange.js` + `ToggleContent.js`. */
+/** Quote in home: toggle Mensile/Annuale che alterna due schede prezzo. */
 export function PricingSection({ className, ...props }: PricingSectionProps) {
     const rootRef = useRef<HTMLElement>(null);
 
@@ -41,6 +41,8 @@ export function PricingSection({ className, ...props }: PricingSectionProps) {
                         <ToggleGroup
                             data-module="toggle-group"
                             data-toggle-group="pricing"
+                            role="group"
+                            aria-label={siteCopy.pricing.optionsLabel}
                             name={siteCopy.pricing.toggleName}
                             options={[...siteCopy.pricing.options]}
                         />
@@ -52,7 +54,7 @@ export function PricingSection({ className, ...props }: PricingSectionProps) {
                         data={homePricing[0]}
                         className="col-span-full row-start-1 transition-all duration-400"
                         data-toggle-group-target="pricing"
-                        data-toggle-group-option="Per Project"
+                        data-toggle-group-option={siteCopy.pricing.options[0]}
                         data-toggle-group-class="opacity-0 pointer-events-none"
                     />
 
@@ -60,7 +62,7 @@ export function PricingSection({ className, ...props }: PricingSectionProps) {
                         data={homePricing[1]}
                         className="col-span-full row-start-1 transition-all duration-400 opacity-0 pointer-events-none"
                         data-toggle-group-target="pricing"
-                        data-toggle-group-option="Monthly"
+                        data-toggle-group-option={siteCopy.pricing.options[1]}
                         data-toggle-group-class="opacity-0 pointer-events-none"
                     />
                 </div>

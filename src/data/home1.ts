@@ -2,74 +2,69 @@ import { routes } from '@/lib/routes';
 
 import { general } from './general';
 
-/** Copy for `/home-1/` (ported from `plinth-html/src/pages/home-1.astro`). */
+/** Testi della home. Contenuti segnaposto: sostituirli con quelli reali. */
 export const home1 = {
     hero: {
         bgVideo: 'videos/bg.mp4',
         video: 'videos/1.mp4',
-        location: 'Amsterdam, EST 2019©',
-        years: '19-26©',
-        text: 'We craft brands, products and experiences that hit harder, work smarter and connect deeper. With heart, with craft, and with a team that’s all in or not at all.',
-        cta: 'Book a call',
-        playLabel: 'Play showreel',
+        location: 'Città · dal 2012',
+        years: 'Dal 2012',
+        text: 'Accademia di danza moderna per bambini, ragazzi e adulti. Hip hop, contemporaneo, modern jazz e tanto altro: si impara con rigore, ci si diverte in sala e si sale insieme sul palco.',
+        cta: 'Prenota una lezione di prova',
+        ctaHref: routes.contact,
+        playLabel: 'Guarda il video dell’accademia',
         avatar: {
             src: 'team/avatars/1.webp',
-            alt: 'Portrait of a team member',
+            alt: 'Ritratto di un’insegnante dell’accademia',
         },
         title: {
-            sr: 'Studio Plinth',
-            first: 'Studio',
-            second: 'Plinth',
-            mark: '®',
+            sr: `${general.name} — Accademia di danza moderna`,
+            first: general.name,
+            second: 'Danza',
+            mark: '',
         },
     },
     projects: {
-        count: '(12)',
-        title: 'View All Projects',
+        count: 'Saggi e spettacoli',
+        title: 'Tutti gli spettacoli',
         href: routes.shows,
-        linkLabel: 'View all projects',
+        linkLabel: 'Vai a tutti gli spettacoli',
     },
     about: {
-        years: '19-26©',
-        title: `${general.nameFancy} helps ambitious brands grow through thoughtful design, strategic thinking, and memorable digital experiences.`,
-        text: 'We partner with ambitious companies to create distinctive brands, digital products, and experiences that resonate with modern audiences.',
+        years: 'Dal 2012',
+        title: `${general.nameFancy} è un’accademia di danza moderna dove si impara a ballare, a stare in scena e a stare bene insieme.`,
+        text: 'Offriamo corsi per ogni età e livello, con insegnanti qualificati e sale attrezzate. Dalla prima lezione di prova al saggio di fine anno, ti accompagniamo passo dopo passo.',
         button: {
-            label: 'Learn more about us',
+            label: 'Scopri chi siamo',
             href: routes.aboutUs,
         },
     },
     image: {
         src: 'misc/5.webp',
-        alt: 'Plinth studio workspace',
-    },
-    clients: {
-        subtitle: 'Our clients',
-        name: 'PLINTH®',
-        text: 'Every project we take on is designed for long-term success.',
-        years: '(2019-26©)',
+        alt: 'Allievi in sala durante una lezione di danza (immagine segnaposto)',
     },
     video: {
         img: 'misc/6.webp',
-        alt: 'Plinth showreel preview',
-        title: ['A quick look at', 'what we do best'],
+        alt: 'Anteprima del video dell’accademia (immagine segnaposto)',
+        title: ['Uno sguardo alla sala', 'prima di entrare'],
     },
     values: {
-        subtitle: 'Our Values',
-        title: 'Few words from our team',
+        subtitle: 'La nostra filosofia',
+        title: 'Due parole dai nostri insegnanti',
     },
     insights: {
-        subtitle: 'Latest Insights',
-        title: 'Our News',
+        subtitle: 'Ultime notizie',
+        title: 'News',
         button: {
-            label: 'All Articles',
+            label: 'Tutte le news',
             href: routes.news,
         },
     },
     simpleScroll: {
         video: 'videos/4.mp4',
-        title: ['Let’s Create Something', 'That Matters.'],
+        title: ['Vieni a ballare', 'con noi.'],
         button: {
-            label: 'Connect',
+            label: 'Prenota una prova',
             href: routes.contact,
         },
     },

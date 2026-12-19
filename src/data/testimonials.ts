@@ -1,6 +1,4 @@
-/** Port of `plinth-html/src/data/testimonialsData.js` (full list used by home-1). */
-
-import { projectsScroll2 } from './projects';
+/** Testimonianze di allievi e genitori. Nomi e testi inventati (segnaposto). */
 
 export type Testimonial = {
     text: string;
@@ -8,54 +6,37 @@ export type Testimonial = {
     alt: string;
     name: string;
     position: string;
-    project: (typeof projectsScroll2)[number];
 };
 
 const testimonials: Testimonial[] = [
     {
-        text: 'Partnering with Plinth® was an exercise in clarity. Distinct concepts, flawless execution, and a completely seamless process. The final outcome speaks entirely for itself.',
+        text: 'Mia figlia ha iniziato con la propedeutica a quattro anni e oggi non vede l’ora di tornare in sala. Insegnanti pazienti e un ambiente davvero accogliente.',
         img: { avatar: 'testimonials/avatars/1.webp', portrait: 'testimonials/portraits/1.webp' },
-        alt: 'Portrait of Alexander Voss',
-        name: 'Alexander Voss',
-        position: 'Aureline Studio, Founder',
-        project: projectsScroll2[0],
+        alt: 'Ritratto di Paola (immagine segnaposto)',
+        name: 'Paola R.',
+        position: 'Mamma di un’allieva di propedeutica',
     },
     {
-        text: 'Plinth® transformed a complex vision into something remarkably simple. Every detail felt intentional, communication was effortless, and the result exceeded every expectation.',
+        text: 'Ho cominciato l’hip hop a quarant’anni pensando di essere fuori tempo massimo. Invece mi sono ritrovata in un gruppo splendido e il saggio è stato un’emozione enorme.',
         img: { avatar: 'testimonials/avatars/2.webp', portrait: 'testimonials/portraits/2.webp' },
-        alt: 'Portrait of Matteo Keller',
-        name: 'Matteo Keller',
-        position: 'Forma Labs, CEO',
-        project: projectsScroll2[1],
+        alt: 'Ritratto di Francesca (immagine segnaposto)',
+        name: 'Francesca M.',
+        position: 'Allieva adulta, hip hop',
     },
     {
-        text: 'Working with Plinth® felt more like collaborating with a strategic partner than hiring an agency. Thoughtful direction, refined design, and exceptional attention to every stage of the process.',
+        text: 'Con il contemporaneo ho imparato ad ascoltare il mio corpo. Le lezioni sono esigenti ma sempre rispettose, e sul palco ci si sente una vera compagnia.',
         img: { avatar: 'testimonials/avatars/3.webp', portrait: 'testimonials/portraits/3.webp' },
-        alt: 'Portrait of Clara Moreau',
-        name: 'Clara Moreau',
-        position: 'NOVA Systems, Creative Director',
-        project: projectsScroll2[2],
+        alt: 'Ritratto di Luca (immagine segnaposto)',
+        name: 'Luca B.',
+        position: 'Allievo, contemporaneo',
     },
     {
-        text: 'From the initial conversation to the final delivery, Plinth® demonstrated an uncompromising commitment to quality. The experience was smooth, the craftsmanship outstanding, and the impact immediate.',
+        text: 'Mio figlio faceva fatica a trovare uno sport che gli piacesse. Con il breaking ha trovato amici, disciplina e tanta fiducia in sé. Grazie a tutti i suoi insegnanti.',
         img: { avatar: 'testimonials/avatars/4.webp', portrait: 'testimonials/portraits/4.webp' },
-        alt: 'Portrait of Sofia Laurent',
-        name: 'Sofia Laurent',
-        position: 'Atelier North, Brand Director',
-        project: projectsScroll2[3],
+        alt: 'Ritratto di Andrea (immagine segnaposto)',
+        name: 'Andrea S.',
+        position: 'Papà di un allievo di breaking',
     },
 ];
 
 export const testimonialsFull = testimonials;
-
-export type TestimonialCardData = Testimonial & {
-    clientImg: string;
-    clientImgLight: string;
-    clientAlt: string;
-    clientWidth: number;
-    clientHeight: number;
-};
-
-export type TestimonialCard1Data = TestimonialCardData & {
-    isReversed?: boolean;
-};

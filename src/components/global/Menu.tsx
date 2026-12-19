@@ -11,12 +11,7 @@ import { gsap, registerGsap } from '@/lib/gsap';
 
 import { NavList } from './NavList';
 
-/**
- * Port of `global/Menu.js` + `Menu.astro`.
- *
- * The panel keeps its own Lenis instance for the list scroller; both lists and
- * the content height are animated exactly as in the reference implementation.
- */
+/** Pannello di navigazione a schermo intero (menu piatto) con Lenis dedicato per lo scroll della lista. */
 export function Menu() {
     const rootRef = useRef<HTMLElement>(null);
     const bgRef = useRef<HTMLDivElement>(null);
@@ -60,7 +55,7 @@ export function Menu() {
         lists.clear();
         activeListRef.current = rootList;
 
-        root.querySelectorAll('[data-menu-list], [data-submenu-list]').forEach((list) => {
+        root.querySelectorAll('[data-menu-list]').forEach((list) => {
             lists.set(list, { tween: null });
         });
 
@@ -80,20 +75,6 @@ export function Menu() {
 
             gsap.set(content, { height: (list as HTMLElement).clientHeight });
             menuLenis.resize();
-        };
-
-        const freezeList = (list: Element, top?: number) => {
-            const rect = content.getBoundingClientRect();
-            const listTop = top ?? rect.top;
-            const height = Math.abs(listTop) + wrap.clientHeight;
-
-            gsap.set(list, {
-                position: 'fixed',
-                top: listTop,
-                left: rect.left,
-                width: rect.width,
-                height,
-            });
         };
 
         const unfreezeList = (list: Element) => {
@@ -123,73 +104,6 @@ export function Menu() {
             updateScrollHeight();
         };
 
-        const switchList = (hideList: Element | null, showList: Element | null, direction: 'forward' | 'backward') => {
-            if (!hideList || !showList || hideList === showList) return;
-
-            const hideData = lists.get(hideList);
-            const showData = lists.get(showList);
-
-            if (!hideData || !showData) return;
-
-            activeListRef.current = showList;
-
-            hideData.tween?.kill();
-            showData.tween?.kill();
-
-            const hideItems = getListItems(hideList);
-            const showItems = getListItems(showList);
-            const yOffset = direction === 'forward' ? -100 : 100;
-
-            hideList.classList.add('pointer-events-none');
-            hideList.classList.remove('pointer-events-auto');
-            showList.classList.remove('pointer-events-none');
-            showList.classList.add('pointer-events-auto');
-            hideList.classList.add('is-active');
-            showList.classList.add('is-active');
-
-            unfreezeList(hideList);
-            unfreezeList(showList);
-            freezeList(hideList);
-            freezeList(showList, 0);
-
-            hideData.tween = gsap.to(hideItems, {
-                y: `${yOffset}%`,
-                duration: 0.45,
-                stagger: 0.02,
-                ease: 'expo.in',
-                onComplete: () => {
-                    hideData.tween = null;
-                    hideList.classList.remove('is-active');
-                    unfreezeList(hideList);
-                },
-            });
-
-            showData.tween = gsap.fromTo(
-                showItems,
-                { y: `${-yOffset}%` },
-                {
-                    y: '0%',
-                    duration: 0.8,
-                    stagger: 0.04,
-                    delay: 0.4,
-                    ease: 'expo.out',
-                    onComplete: () => {
-                        showData.tween = null;
-                        unfreezeList(showList);
-                        wrap.scrollTop = 0;
-                        updateScrollHeight(showList);
-                    },
-                },
-            );
-
-            gsap.to(content, {
-                height: (showList as HTMLElement).clientHeight,
-                duration: 0.4,
-                ease: 'power2.inOut',
-                overwrite: true,
-            });
-        };
-
         const openMenu = () => {
             const header = document.querySelector('[data-header]');
             const activeList = activeListRef.current;
@@ -208,10 +122,6 @@ export function Menu() {
             header?.classList.add('is-menuOpened');
             root.classList.remove('pointer-events-none');
             root.classList.add('pointer-events-auto');
-
-            if (activeList !== rootList) {
-                resetLists();
-            }
 
             setListsInteractive(true);
 
@@ -335,31 +245,6 @@ export function Menu() {
             }
         };
 
-        const onContentClick = (event: MouseEvent) => {
-            const target = event.target as Element | null;
-            const trigger = target?.closest('[data-submenu-trigger]');
-            const backButton = target?.closest('[data-submenu-back]');
-
-            if (trigger) {
-                switchList(
-                    activeListRef.current,
-                    trigger.nextElementSibling,
-                    'forward',
-                );
-
-                return;
-            }
-
-            if (backButton) {
-                const currentList = backButton.closest('[data-submenu-list]');
-                const parentList = currentList?.parentElement?.closest(
-                    '[data-menu-list], [data-submenu-list]',
-                );
-
-                switchList(currentList ?? null, parentList ?? null, 'backward');
-            }
-        };
-
         const onKeyDown = (event: KeyboardEvent) => {
             if (event.key === 'Escape' && openRef.current) {
                 closeMenu();
@@ -369,7 +254,6 @@ export function Menu() {
         const toggleButton = toggleRef.current;
 
         toggleButton?.addEventListener('click', onToggleClick);
-        content.addEventListener('click', onContentClick);
         document.addEventListener('keydown', onKeyDown);
 
         const originalHeight = content.style.height;
@@ -377,7 +261,6 @@ export function Menu() {
 
         return () => {
             toggleButton?.removeEventListener('click', onToggleClick);
-            content.removeEventListener('click', onContentClick);
             document.removeEventListener('keydown', onKeyDown);
 
             lists.forEach(({ tween }) => tween?.kill());
@@ -444,9 +327,19 @@ export function Menu() {
                     <div className="opacity-0" data-menu-element>
                         <div className="text-14 font-medium text-content-1">{siteCopy.menu.details}</div>
 
-                        <div className="flex flex-col text-16 leading-100 font-medium mt-3 lg:mt-8">
+                        <div
+                            role="group"
+                            aria-label={siteCopy.a11y.socialLinks}
+                            className="flex flex-col text-16 leading-100 font-medium mt-3 lg:mt-8"
+                        >
                             {socialLinks.map((link) => (
-                                <a key={link.href} className="py-2 sm:py-2.5" href={link.href}>
+                                <a
+                                    key={link.href}
+                                    className="block w-fit min-h-11 py-3"
+                                    href={link.href}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
                                     {link.label}
                                 </a>
                             ))}

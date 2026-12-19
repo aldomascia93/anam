@@ -5,7 +5,7 @@ import { general } from '@/data/general';
 import { siteCopy } from '@/data/site';
 import { routes } from '@/lib/routes';
 
-/** Port of `sections/CTA.astro`. */
+/** CTA con invito alla lezione di prova e piccoli numeri. */
 export function CTA() {
     return (
         <div className="grid-main" data-anim-container>

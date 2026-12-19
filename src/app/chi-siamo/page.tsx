@@ -1,18 +1,10 @@
 import type { Metadata } from 'next';
 
-import {
-    ClientCard,
-    ImageCardTeam,
-    MarqueeLayout,
-    PageHero,
-    Parallax,
-    StatCounter,
-} from '@/components/blocks';
+import { ImageCardTeam, PageHero, Parallax, StatCounter } from '@/components/blocks';
 import { PageLayout } from '@/components/layouts/PageLayout';
 import { SectionShift } from '@/components/sections';
 import { Button, Image, Plus, Subtitle } from '@/components/ui';
 import { about } from '@/data/about';
-import { clients } from '@/data/clients';
 import { general } from '@/data/general';
 import { team } from '@/data/team';
 import { routes } from '@/lib/routes';
@@ -29,9 +21,7 @@ export const metadata: Metadata = {
     },
 };
 
-const awardRows = about.awards.items.slice(0, 7);
-
-/** Port of `plinth-html/src/pages/about-us.astro`. */
+/** Pagina "Chi siamo": storia, numeri, insegnanti e tappe dell'accademia. */
 export default function AboutUsPage() {
     return (
         <PageLayout headerProps={{ hasThemeSwitcher: true }} showCta>
@@ -112,37 +102,6 @@ export default function AboutUsPage() {
                 </div>
             </section>
 
-            <div>
-                <MarqueeLayout data-speed="60" wrapperClass="flex items-center gap-x-1">
-                    {clients.map((client, index) => (
-                        <div key={`${client.img}-${index}`} className="w-[220px] md:w-[400px]">
-                            <ClientCard
-                                index={index + 1}
-                                {...client}
-                                className="aspect-5/3 bg-card-2"
-                            />
-                        </div>
-                    ))}
-                </MarqueeLayout>
-
-                <MarqueeLayout
-                    data-speed="60"
-                    data-direction="right"
-                    className="pt-1"
-                    wrapperClass="flex items-center gap-x-1"
-                >
-                    {clients.map((client, index) => (
-                        <div key={`${client.img}-${index}`} className="w-[220px] md:w-[400px]">
-                            <ClientCard
-                                index={index + 1}
-                                {...client}
-                                className="aspect-5/3 bg-card-2"
-                            />
-                        </div>
-                    ))}
-                </MarqueeLayout>
-            </div>
-
             <section className="pt-section-xl pb-section-md">
                 <div className="container">
                     <div className="grid-main">
@@ -157,8 +116,11 @@ export default function AboutUsPage() {
 
                             <p className="max-w-[22ch] mt-4 lg:mt-5">{about.team.text}</p>
 
-                            <Button className="-sm -outline -button-type-1 mt-6 md:mt-10">
-                                {about.team.button}
+                            <Button
+                                href={about.team.button.href}
+                                className="-sm -outline -button-type-1 mt-6 md:mt-10"
+                            >
+                                {about.team.button.label}
                             </Button>
                         </div>
                     </div>
@@ -181,23 +143,23 @@ export default function AboutUsPage() {
                     <div className="grid-main">
                         <div className="col-span-full lg:col-span-3">
                             <Subtitle className="lg:pt-4 max-lg:mb-6">
-                                {about.awards.subtitle}
+                                {about.milestones.subtitle}
                             </Subtitle>
                         </div>
 
                         <div className="col-span-full lg:col-span-9">
                             <div data-anim="slide-up delay-1" className="relative inline-flex flex-col">
                                 <h2 className="text-60 sm:text-72 md:text-80 lg:text-100 xl:text-120">
-                                    {about.awards.title}
+                                    {about.milestones.title}
                                 </h2>
 
                                 <div className="text-14 sm:text-24 leading-100 -tracking-1 font-medium text-content-1 sm:mt-2">
-                                    {about.awards.years}
+                                    {about.milestones.years}
                                 </div>
 
                                 <div className="absolute top-4 left-full">
                                     <div className="text-16 sm:text-20 md:text-32 leading-85 -tracking-2 font-semibold text-content-1">
-                                        {about.awards.count}
+                                        {about.milestones.count}
                                     </div>
                                 </div>
                             </div>
@@ -205,33 +167,33 @@ export default function AboutUsPage() {
                     </div>
 
                     <div className="pt-section-inner-sm">
-                        {awardRows.map((award, index) => (
+                        {about.milestones.items.map((milestone, index) => (
                             <div
-                                key={`${award.year}-${award.project}`}
+                                key={`${milestone.year}-${milestone.title}`}
                                 data-anim={`slide-up delay-${index + 2}`}
                                 className="grid-main border-b first:border-t border-line-1 py-5 md:py-7"
                             >
                                 <div className="col-span-6 md:col-span-3 max-md:order-3">
                                     <div className="leading-100 text-content-1 max-md:mt-1">
-                                        {award.year}
+                                        {milestone.year}
                                     </div>
                                 </div>
 
                                 <div className="col-span-6 max-md:order-1 max-md:row-span-2">
                                     <div className="flex max-md:flex-col flex-wrap gap-1 sm:gap-2">
                                         <div className="leading-100 font-medium">
-                                            {award.organization}
+                                            {milestone.title}
                                         </div>
 
                                         <div className="leading-100 text-content-1">
-                                            {award.award}
+                                            {milestone.text}
                                         </div>
                                     </div>
                                 </div>
 
                                 <div className="col-span-6 md:col-[span_2/-1] max-md:order-2">
                                     <div className="flex md:justify-end leading-100 font-medium">
-                                        {award.project}
+                                        {milestone.detail}
                                     </div>
                                 </div>
                             </div>

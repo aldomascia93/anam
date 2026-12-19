@@ -18,7 +18,7 @@ export type ImageCardTeamProps = DataAttributes & {
     className?: string;
 };
 
-/** Team portrait card. Port of `components/blocks/team/ImageCardTeam.astro`. */
+/** Card con ritratto di un insegnante. */
 export function ImageCardTeam({
     img,
     alt,

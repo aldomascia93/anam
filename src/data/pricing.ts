@@ -1,4 +1,7 @@
-/** Pricing plans used by `PricingSection` (ported from `sections/PricingSection.astro`). */
+/**
+ * Quote e abbonamenti. Gli importi sono segnaposto: sostituirli con i prezzi reali.
+ * I campi con prezzo mensile/annuale cambiano con il toggle "Mensile / Annuale".
+ */
 
 export type PricingPlan = {
     title: string;
@@ -15,119 +18,112 @@ export type PricingPlan = {
     buttonTitle: string;
 };
 
-/** Port of `pricing1` — the switchable cards on `/home-4/`. */
+/** Pacchetti della pagina `/quote` (prezzo che cambia con il toggle). */
 export type PricingSwitchPlan = {
     title: string;
     text: string;
     price: string;
-    priceMonthly?: string;
-    priceProject?: string;
+    priceMonthly: string;
+    priceYearly: string;
     priceDescription: string;
-    descriptionMonthly?: string;
-    descriptionProject?: string;
+    descriptionMonthly: string;
+    descriptionYearly: string;
     included: string[];
     buttonTitle: string;
 };
 
 export const pricingSwitch1: PricingSwitchPlan[] = [
     {
-        title: 'Standard.PKG',
-        text: 'A flexible creative partnership for brands that need consistent design support.',
-        price: '$3,500',
-        priceMonthly: '$3,500',
-        priceProject: '$2,400',
-        priceDescription: '/month',
-        descriptionMonthly: '/month',
-        descriptionProject: '/project',
+        title: '1 corso',
+        text: 'Per iniziare o per dedicarsi a una sola disciplina, con una lezione a settimana.',
+        price: '55 €',
+        priceMonthly: '55 €',
+        priceYearly: '550 €',
+        priceDescription: '/mese',
+        descriptionMonthly: '/mese',
+        descriptionYearly: '/anno',
         included: [
-            'One active project at a time',
-            '72-hour average turnaround',
-            'UI/UX design & creative direction',
-            'Unlimited design iterations',
-            'Team collaboration',
+            'Una lezione a settimana',
+            'Disciplina a scelta',
+            'Partecipazione al saggio',
+            'Lezione di prova gratuita',
         ],
-        buttonTitle: 'Get started with Standard',
+        buttonTitle: 'Prenota una prova',
     },
     {
-        title: 'Growth.PKG',
-        text: 'A dedicated creative partner for brands building and scaling digital experiences.',
-        price: '$6,500',
-        priceMonthly: '$6,500',
-        priceProject: '$3,200',
-        priceDescription: '/month',
-        descriptionMonthly: '/month',
-        descriptionProject: '/project',
+        title: '2 corsi',
+        text: 'Per chi vuole crescere più in fretta, abbinando due discipline diverse.',
+        price: '95 €',
+        priceMonthly: '95 €',
+        priceYearly: '950 €',
+        priceDescription: '/mese',
+        descriptionMonthly: '/mese',
+        descriptionYearly: '/anno',
         included: [
-            'Two active projects at a time',
-            'Priority project delivery',
-            'Website design & development',
-            'Framer & Webflow builds',
-            'Custom motion & interactions',
-            'Team collaboration',
+            'Due lezioni a settimana',
+            'Due discipline a scelta',
+            'Partecipazione al saggio',
+            'Possibilità di cambiare corso nel primo mese',
         ],
-        buttonTitle: 'Get started with Growth',
+        buttonTitle: 'Prenota una prova',
     },
     {
-        title: 'Brand Sprint',
-        text: 'A complete identity system built to help your brand launch with confidence.',
-        price: '$12,000',
-        priceDescription: '/project',
+        title: 'Open',
+        text: 'Accesso a tutti i corsi compatibili con la tua età e il tuo livello.',
+        price: '130 €',
+        priceMonthly: '130 €',
+        priceYearly: '1.300 €',
+        priceDescription: '/mese',
+        descriptionMonthly: '/mese',
+        descriptionYearly: '/anno',
         included: [
-            'Strategy & positioning',
-            'Logo identity',
-            'Color & typography system',
-            'Graphic language',
-            'Motion direction',
-            'Landing page design',
-            'Complete brand guidelines',
+            'Lezioni illimitate',
+            'Tutte le discipline del tuo livello',
+            'Partecipazione al saggio e alle rassegne',
+            'Priorità per i workshop con ospiti',
         ],
-        buttonTitle: 'Get started with Brand',
+        buttonTitle: 'Prenota una prova',
     },
 ];
 
+/** Schede della home: una per periodicità, con opzione "secondo corso". */
 export const homePricing: PricingPlan[] = [
     {
-        title: 'Studio.PKG',
-        text: 'A complete digital package for brands looking to build a distinctive online presence.',
-        textSmall: 'A complete solution for launching your next website',
-        price: '$3,550',
-        toggleAddedPrice: '$1,260',
-        toggleChecked: '$4,810',
+        title: 'Corso singolo · Mensile',
+        text: 'Una lezione a settimana nella disciplina che preferisci, con rinnovo mese per mese.',
+        textSmall: 'Lezione di prova gratuita, senza impegno',
+        price: '55 €',
+        toggleAddedPrice: '40 €',
+        toggleChecked: '95 €',
         toggleName: 'pricing',
-        priceDescription: '/project',
-        addonTitle: 'SEO Growth Package',
-        addonText: 'Improve your online presence with technical SEO, content optimization, and performance improvements.',
+        priceDescription: '/mese',
+        addonTitle: 'Secondo corso',
+        addonText: 'Aggiungi una seconda disciplina alla tua settimana con una quota agevolata.',
         included: [
-            'Custom website design',
-            'Framer & Webflow development',
-            'Advanced animations & interactions',
-            'Responsive optimization',
-            'SEO-ready structure',
-            'Performance optimization',
-            'Post-launch support',
+            'Una lezione a settimana',
+            'Disciplina a scelta',
+            'Partecipazione al saggio di fine anno',
+            'Prova gratuita prima di iscriverti',
         ],
-        buttonTitle: 'Get started with Studio',
+        buttonTitle: 'Prenota una prova',
     },
     {
-        title: 'Partner.PKG',
-        text: 'A dedicated creative partnership for brands that need continuous design, development, and digital growth.',
-        textSmall: 'Ongoing support for brands ready to grow and evolve',
-        price: '$5,200',
-        toggleAddedPrice: '$1,260',
-        toggleChecked: '$6,460',
+        title: 'Corso singolo · Annuale',
+        text: 'Una lezione a settimana per tutto l’anno accademico, pagando in un’unica soluzione.',
+        textSmall: 'Equivale a 10 mensilità: due mesi in regalo',
+        price: '550 €',
+        toggleAddedPrice: '400 €',
+        toggleChecked: '950 €',
         toggleName: 'pricing2',
-        priceDescription: '/month',
-        addonTitle: 'SEO Growth Package',
-        addonText: 'Improve your online presence with technical SEO, content optimization, and performance improvements.',
+        priceDescription: '/anno',
+        addonTitle: 'Secondo corso',
+        addonText: 'Aggiungi una seconda disciplina per tutto l’anno a una quota agevolata.',
         included: [
-            'Ongoing design & development',
-            'Unlimited creative requests',
-            'Website updates & improvements',
-            'New pages and features',
-            'Custom animations & interactions',
-            'Performance optimization',
-            'Priority support',
+            'Una lezione a settimana',
+            'Disciplina a scelta',
+            'Partecipazione al saggio di fine anno',
+            'Quota bloccata per tutta la stagione',
         ],
-        buttonTitle: 'Get started with Partner',
+        buttonTitle: 'Prenota una prova',
     },
 ];

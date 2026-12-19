@@ -1,9 +1,5 @@
-import Link from 'next/link';
-import type { Route } from 'next';
-
 import { Accordion } from '@/components/blocks/Accordion';
 import { Image } from '@/components/ui/Image';
-import { projectsBase } from '@/data/projects';
 import type { ServicePage } from '@/data/services';
 import { cn } from '@/lib/cn';
 
@@ -11,20 +7,13 @@ import { SectionShift } from '../common/SectionShift';
 
 export type ServiceBigSingleProps = {
     data: ServicePage;
-    /** Reference numbering: the page passes `i + 1` and the block adds one more. */
+    /** Numerazione: la pagina passa `i + 1` e il blocco ne aggiunge un altro. */
     index?: number;
     className?: string;
 };
 
-/**
- * Numbered service section with a sticky image and a related-project list.
- * Port of `blocks/services/ServiceBigSingle.astro`.
- */
+/** Sezione numerata di una disciplina, con immagine fissa a lato e accordion di dettagli. */
 export function ServiceBigSingle({ data, index = 0, className }: ServiceBigSingleProps) {
-    const relatedProjects = data.relatedProjects
-        .map((projectIndex) => projectsBase[projectIndex])
-        .filter((project): project is (typeof projectsBase)[number] => Boolean(project));
-
     return (
         <SectionShift className={cn(className)}>
             <div className="container pt-12 md:py-20 lg:py-25">
@@ -92,39 +81,6 @@ export function ServiceBigSingle({ data, index = 0, className }: ServiceBigSingl
                                 ),
                             }))}
                         />
-
-                        <div className="mt-8 lg:mt-15">
-                            <div
-                                data-anim="slide-up delay-8"
-                                className="text-12 tracking-2 font-medium uppercase text-content-1 mb-8"
-                            >
-                                Related Projects
-                            </div>
-
-                            <div className="grid gap-1">
-                                {relatedProjects.map((project) => (
-                                    <Link
-                                        key={project.title}
-                                        data-anim="fade delay-9"
-                                        href={project.url as Route}
-                                        className="overflow-clip relative z-0 h-[80px] md:h-[80px] rounded-16 md:rounded-24"
-                                    >
-                                        <Image
-                                            src={project.img.wide}
-                                            alt={project.alt}
-                                            sizes="(min-width: 768px) 45vw, 100vw"
-                                            className="size-full object-cover"
-                                        />
-
-                                        <div className="absolute inset-0 flex justify-center items-center text-center">
-                                            <div className="text-20 md:text-24 leading-100 -tracking-2 font-medium text-white">
-                                                {project.title}
-                                            </div>
-                                        </div>
-                                    </Link>
-                                ))}
-                            </div>
-                        </div>
                     </div>
 
                     <div className="col-span-full md:col-[span_6/-1] lg:col-[span_5/-1] max-md:order-1">

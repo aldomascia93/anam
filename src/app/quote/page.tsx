@@ -1,11 +1,10 @@
 import type { Metadata } from 'next';
 
-import { ClientCard, MarqueeLayout, PageHero, PricingCard2 } from '@/components/blocks';
+import { PageHero } from '@/components/blocks';
 import { PageLayout } from '@/components/layouts/PageLayout';
-import { CTA2, FaqInner } from '@/components/sections';
-import { clients } from '@/data/clients';
+import { CTA2, FaqInner, PricingPlans } from '@/components/sections';
+import { Subtitle } from '@/components/ui';
 import { general } from '@/data/general';
-import { pricingSwitch1 } from '@/data/pricing';
 import { pricingPageCopy } from '@/data/pricingPage';
 import { routes } from '@/lib/routes';
 import { siteUrl } from '@/lib/site';
@@ -21,64 +20,73 @@ export const metadata: Metadata = {
     },
 };
 
-/**
- * Port of `plinth-html/src/pages/pricing.astro`. The page reuses `pricing1`
- * (ported as `pricingSwitch1`) and the shared `PricingCard2`.
- */
+/** Pagina "Quote": pacchetti mensili/annuali, quote accessorie e certificato medico. */
 export default function PricingPage() {
+    const { fees } = pricingPageCopy;
+
     return (
         <PageLayout headerProps={{ hasThemeSwitcher: true }}>
             <PageHero variant="center" className="pb-section-sm" data={pricingPageCopy.hero}>
                 <div data-anim-container className="container">
-                    <div className="grid-main max-lg:gap-1 lg:gap-20 xl:gap-24 2xl:gap-1 drop-shadow-card-1 pt-section-lg">
-                        {pricingSwitch1.map((plan, index) => (
-                            <div
-                                key={plan.title}
-                                className="col-span-full sm:col-span-6 lg:col-span-4"
-                            >
-                                <PricingCard2
-                                    data={plan}
-                                    index={index + 1}
-                                    className="bg-card-1"
-                                    padding="py-8 px-7 sm:p-8 lg:p-10"
-                                    data-anim="slide-up delay-4"
-                                />
-                            </div>
-                        ))}
-                    </div>
+                    <PricingPlans className="pt-section-lg" />
                 </div>
             </PageHero>
 
-            <div className="pt-section-md pb-section-sm">
-                <MarqueeLayout data-speed="60" wrapperClass="flex items-center gap-x-1">
-                    {clients.map((client, index) => (
-                        <div key={`${client.img}-${index}`} className="w-[220px] md:w-[400px]">
-                            <ClientCard
-                                index={index + 1}
-                                {...client}
-                                className="aspect-5/3 bg-card-2"
-                            />
+            <section className="pt-section-md pb-section-sm">
+                <div data-anim-container className="container">
+                    <div className="grid-main">
+                        <div className="col-span-full lg:col-span-3">
+                            <Subtitle data-anim="slide-up delay-1">{fees.subtitle}</Subtitle>
                         </div>
-                    ))}
-                </MarqueeLayout>
 
-                <MarqueeLayout
-                    data-speed="60"
-                    data-direction="right"
-                    className="pt-1"
-                    wrapperClass="flex items-center gap-x-1"
-                >
-                    {clients.map((client, index) => (
-                        <div key={`${client.img}-${index}`} className="w-[220px] md:w-[400px]">
-                            <ClientCard
-                                index={index + 1}
-                                {...client}
-                                className="aspect-5/3 bg-card-2"
-                            />
+                        <div className="col-span-full lg:col-span-9">
+                            <h2
+                                data-anim="slide-up delay-1"
+                                className="max-w-[18ch] text-40 md:text-60 lg:text-80 max-lg:mt-6"
+                            >
+                                {fees.title}
+                            </h2>
+
+                            <ul className="mt-10 lg:mt-15">
+                                {fees.items.map((item, index) => (
+                                    <li
+                                        key={item.title}
+                                        data-anim={`slide-up delay-${index + 2}`}
+                                        className="flex flex-wrap justify-between gap-x-8 gap-y-2 border-b first:border-t border-line-1 py-6 md:py-10"
+                                    >
+                                        <div className="max-w-[44ch]">
+                                            <h3 className="text-18 md:text-24 leading-120 font-medium">
+                                                {item.title}
+                                            </h3>
+
+                                            <p className="mt-2">{item.text}</p>
+                                        </div>
+
+                                        <p className="text-24 md:text-32 leading-100 -tracking-2 font-medium tabular-nums">
+                                            {item.price}
+                                        </p>
+                                    </li>
+                                ))}
+                            </ul>
+
+                            <div
+                                data-anim="slide-up delay-5"
+                                className="max-w-[56ch] mt-10 lg:mt-15"
+                            >
+                                <h3 className="text-18 md:text-24 leading-120 font-medium">
+                                    {fees.note.title}
+                                </h3>
+
+                                <p className="mt-3">{fees.note.text}</p>
+
+                                <p className="text-12 md:text-14 text-content-1 mt-6">
+                                    {fees.disclaimer}
+                                </p>
+                            </div>
                         </div>
-                    ))}
-                </MarqueeLayout>
-            </div>
+                    </div>
+                </div>
+            </section>
 
             <FaqInner className="pt-section-lg pb-section-lg" />
 

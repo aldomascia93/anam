@@ -53,6 +53,18 @@
         cursor: pointer;
     }
 
+    /* Focus da tastiera visibile ovunque (WCAG 2.4.7) */
+    :focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 3px;
+    }
+
+    /* Focus da tastiera visibile ovunque (WCAG 2.4.7), solo per :focus-visible */
+    :focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 3px;
+    }
+
     [data-barba="wrapper"] {
         position: relative;
     }

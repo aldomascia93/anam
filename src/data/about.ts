@@ -1,105 +1,107 @@
-/** Port of `plinth-html/src/pages/about-us.astro` (page copy and inline lists). */
+/** Testi della pagina "Chi siamo". Contenuti segnaposto: sostituirli con quelli reali. */
+
+import { routes } from '@/lib/routes';
 
 export type AboutStat = {
     title: string;
     text: string;
 };
 
-export type AboutAward = {
-    year: number;
-    organization: string;
-    award: string;
-    project: string;
+export type AboutMilestone = {
+    year: string;
+    title: string;
+    text: string;
+    detail: string;
 };
 
 export const about = {
     hero: {
-        title: 'The Studio Behind the Momentum.',
-        text: "We are not vendors. We're an extension of your team, across brand and web.",
+        title: 'Una scuola dove la danza è casa.',
+        text: 'Siamo un’accademia di danza moderna: un luogo serio e accogliente dove si cresce ballando, a ogni età e a ogni livello.',
         images: {
-            first: { src: 'misc/6.webp', alt: 'alt' },
-            second: { src: 'misc/3.webp', alt: 'alt' },
+            first: {
+                src: 'misc/6.webp',
+                alt: 'Allievi che provano una coreografia in sala (immagine segnaposto)',
+            },
+            second: {
+                src: 'misc/3.webp',
+                alt: 'Saggio di fine anno sul palco (immagine segnaposto)',
+            },
         },
     },
     stats: [
         {
-            title: '28+',
-            text: 'Digital projects for founder-led brands, creative teams, and ambitious companies',
+            title: '12',
+            text: 'Anni di attività, dalla prima piccola sala all’accademia di oggi',
         },
         {
-            title: '7',
-            text: 'Years of experience across independent studios, startups, and global brands',
+            title: '350+',
+            text: 'Allievi tra bambini, ragazzi e adulti, divisi per età e livello',
         },
         {
-            title: '14',
-            text: 'Brands shaped through strategy, identity, digital design, and development',
+            title: '18',
+            text: 'Corsi a settimana: hip hop, contemporaneo, modern jazz, breaking e altro',
+        },
+        {
+            title: '30+',
+            text: 'Spettacoli e saggi portati in scena in teatri e rassegne del territorio',
         },
     ] satisfies AboutStat[],
     studio: {
-        title: 'It started with a simple idea: make things better than they need to be. A few projects, a lot of experiments, and a growing obsession with the details eventually turned into an independent creative studio.',
-        text: 'Today, we work with ambitious brands across design, branding, and digital — keeping the team small, the ideas sharp, and the work worth remembering.',
+        title: 'Tutto è nato da una sala, uno specchio e tanta voglia di ballare insieme. Oggi siamo una scuola dove ognuno trova il proprio ritmo.',
+        text: 'Crediamo in una didattica rigorosa ma leggera: tecnica, musicalità e creatività crescono insieme. Le classi sono piccole, gli insegnanti sono professionisti e il palco, a fine anno, è per tutti.',
     },
     team: {
-        subtitle: 'The people behind',
-        title: 'Meet the Team',
-        text: 'Check out our job openings or just say hi.',
-        button: 'Get in Touch',
+        subtitle: 'Le persone dietro i corsi',
+        title: 'I nostri insegnanti',
+        text: 'Professionisti della scena che amano insegnare.',
+        button: {
+            label: 'Scopri tutti gli insegnanti',
+            href: routes.team,
+        },
     },
-    awards: {
-        subtitle: 'Recognition',
-        title: 'Awards.',
-        years: '19-26',
-        count: '(7)',
-        /** The reference renders only the first seven rows. */
+    milestones: {
+        subtitle: 'La nostra storia',
+        title: 'Tappe.',
+        years: '2012 – 2026',
+        count: '(6)',
         items: [
             {
-                year: 2026,
-                organization: 'Awwwards',
-                award: 'Site of the Day',
-                project: 'Gallige Show',
+                year: '2012',
+                title: 'L’apertura',
+                text: 'Nasce l’accademia con due sale e i primi corsi di hip hop e modern jazz',
+                detail: 'Prima sede',
             },
             {
-                year: 2026,
-                organization: 'CSS Design Awards',
-                award: 'Special Kudos',
-                project: 'Zinut Lekler',
+                year: '2015',
+                title: 'Il primo saggio in teatro',
+                text: 'Oltre 120 allievi sul palco per il saggio di fine anno',
+                detail: 'Teatro cittadino',
             },
             {
-                year: 2026,
-                organization: 'Awwwards',
-                award: 'Honorable Mention',
-                project: 'Simplific',
+                year: '2018',
+                title: 'Nasce la propedeutica',
+                text: 'Un percorso dedicato ai bambini dai 4 ai 6 anni',
+                detail: 'Nuovo corso',
             },
             {
-                year: 2025,
-                organization: 'Awwwards',
-                award: 'Site of the Day',
-                project: 'Jaddame Plith',
+                year: '2020',
+                title: 'Lezioni online',
+                text: 'Durante la pandemia le lezioni continuano in streaming, senza fermare nessuno',
+                detail: 'Streaming',
             },
             {
-                year: 2025,
-                organization: 'CSS Design Awards',
-                award: 'Website of the Day',
-                project: 'Barrowed Reality',
+                year: '2023',
+                title: 'La nuova sede',
+                text: 'Tre sale con pavimento danza, spogliatoi e area d’attesa per i genitori',
+                detail: 'Sede attuale',
             },
             {
-                year: 2025,
-                organization: 'Awwwards',
-                award: 'Honorable Mention',
-                project: 'Senegal Onyx',
+                year: '2026',
+                title: 'Compagnia giovanile',
+                text: 'Nasce il gruppo performativo per gli allievi dei livelli avanzati',
+                detail: 'Nuovo progetto',
             },
-            {
-                year: 2024,
-                organization: 'CSS Design Awards',
-                award: 'Special Kudos',
-                project: 'Aquatic Sandstorm',
-            },
-            {
-                year: 2024,
-                organization: 'Awwwards',
-                award: 'Honorable Mention',
-                project: 'Enediyne Quebec',
-            },
-        ] satisfies AboutAward[],
+        ] satisfies AboutMilestone[],
     },
 } as const;

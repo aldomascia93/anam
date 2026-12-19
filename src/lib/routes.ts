@@ -24,16 +24,24 @@ export const routes = {
     contact: '/contatti',
 
     news: '/news',
-    newsArticle: '/news/articolo',
 
     shows: '/spettacoli',
-    show: '/spettacoli/spettacolo',
 
     notFound: '/404',
 } as const;
 
 export type RouteName = keyof typeof routes;
 export type RoutePath = (typeof routes)[RouteName];
+
+/** Detail page of a show: `/spettacoli/<slug>`. */
+export function showPath(slug: string): `/spettacoli/${string}` {
+    return `/spettacoli/${slug}`;
+}
+
+/** Detail page of a news article: `/news/<slug>`. */
+export function newsPath(slug: string): `/news/${string}` {
+    return `/news/${slug}`;
+}
 
 /** Adds the deployment sub-path to a URL that Next does not rewrite (e.g. `/assets/...`). */
 export function withBasePath(path: string): string {

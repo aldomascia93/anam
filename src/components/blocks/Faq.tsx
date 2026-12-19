@@ -10,7 +10,7 @@ export type FaqProps = DataAttributes & {
     className?: string;
 };
 
-/** FAQ accordion. Port of `blocks/Faq.astro` on top of the shared `Accordion`. */
+/** Elenco FAQ costruito sull'`Accordion` condiviso. */
 export function Faq({ faq, className, ...props }: FaqProps) {
     return (
         <Accordion

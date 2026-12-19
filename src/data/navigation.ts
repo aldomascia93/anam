@@ -4,7 +4,6 @@ import type { RoutePath } from '@/lib/routes';
 export type NavItem = {
     title: string;
     href?: RoutePath;
-    children?: NavItem[];
 };
 
 export const navigation: NavItem[] = [

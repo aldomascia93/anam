@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 
 import { Marquee, PageHero, Parallax, SingleQuote } from '@/components/blocks';
 import { PageLayout } from '@/components/layouts/PageLayout';
-import { CTA2, ServiceBigSingle, StepsSection } from '@/components/sections';
+import { CTA2, ServiceBigSingle, StepsSection, WeeklySchedule } from '@/components/sections';
 import { Image, Subtitle } from '@/components/ui';
 import { general } from '@/data/general';
 import { servicesPage } from '@/data/services';
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     },
 };
 
-/** Port of `plinth-html/src/pages/services.astro`. */
+/** Pagina "Corsi": discipline, orario settimanale e percorso dell'allievo. */
 export default function ServicesPage() {
     return (
         <PageLayout>
@@ -36,7 +36,7 @@ export default function ServicesPage() {
                 <Parallax factor={0.4} className="overflow-clip relative aspect-2/3 md:aspect-16/9">
                     <Image
                         src="misc/1.webp"
-                        alt="Man framing the camera with his hands against a blue sky"
+                        alt="Allievi che ballano in sala (immagine segnaposto)"
                         sizes="100vw"
                         className="size-full object-cover"
                     />
@@ -53,6 +53,12 @@ export default function ServicesPage() {
                     />
                 ))}
             </div>
+
+            <WeeklySchedule
+                title={servicesPageCopy.schedule.title}
+                subtitle={servicesPageCopy.schedule.subtitle}
+                text={servicesPageCopy.schedule.text}
+            />
 
             <section className="overflow-hidden relative pt-section-md pb-section-md bg-section-1">
                 <div className="container">

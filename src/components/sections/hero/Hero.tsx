@@ -1,6 +1,8 @@
 'use client';
 
 import { useGSAP } from '@gsap/react';
+import Link from 'next/link';
+import type { Route } from 'next';
 import { useRef } from 'react';
 
 import { Glare } from '@/components/blocks/Glare';
@@ -20,7 +22,7 @@ const CONFIG = {
     delay: 0.5,
 };
 
-/** Port of `sections/hero/Hero.astro` + `modules/hero/Hero.js`. */
+/** Hero della home: titolo animato, video e CTA "Prenota una lezione di prova". */
 export function Hero() {
     const rootRef = useRef<HTMLElement>(null);
     const { intro } = usePreloader();
@@ -253,7 +255,10 @@ export function Hero() {
                                             {home1.hero.years}
                                         </div>
 
-                                        <button type="button" className="button -xs -solid -button-type-1">
+                                        <Link
+                                            href={home1.hero.ctaHref as Route}
+                                            className="button -xs -solid -button-type-1"
+                                        >
                                             <Image
                                                 src={home1.hero.avatar.src}
                                                 alt={home1.hero.avatar.alt}
@@ -264,7 +269,7 @@ export function Hero() {
                                             />
                                             {home1.hero.cta}
                                             <span className="size-1.5 rounded-full bg-current" />
-                                        </button>
+                                        </Link>
                                     </div>
 
                                     <div className="origin-bottom-left mt-40 md:mt-auto" data-title-wrap>
@@ -284,9 +289,11 @@ export function Hero() {
                                                     data-title-2
                                                 >
                                                     {home1.hero.title.second}
-                                                    <div className="absolute top-[0.1em] lg:top-[-0.25em] left-full text-[0.5em] leading-100 font-semibold">
-                                                        {home1.hero.title.mark}
-                                                    </div>
+                                                    {home1.hero.title.mark ? (
+                                                        <div className="absolute top-[0.1em] lg:top-[-0.25em] left-full text-[0.5em] leading-100 font-semibold">
+                                                            {home1.hero.title.mark}
+                                                        </div>
+                                                    ) : null}
                                                 </div>
                                             </div>
                                         </div>

@@ -20,11 +20,11 @@ import { Menu } from './Menu';
 export type HeaderProps = DataAttributes & {
     hasThemeSwitcher?: boolean;
     className?: string;
-    /** Scroll offset after which the header collapses (Astro `data-toggle-offset`). */
+    /** Offset di scroll oltre il quale l'header si comprime. */
     toggleOffset?: number;
-    /** Overrides the logo label (Astro `slot="logo"`). */
+    /** Sostituisce l'etichetta del logo. */
     logo?: ReactNode;
-    /** Equivalent of the Astro `slot="content"` — rendered between logo and actions. */
+    /** Contenuto opzionale tra logo e azioni. */
     children?: ReactNode;
 };
 
@@ -34,7 +34,7 @@ const CONFIG = {
     mode: 'blend' as 'blend' | 'theme',
 };
 
-/** Port of `modules/Header.js` + `Header.astro`. */
+/** Header fisso: logo, azioni, toggle del menu e tema che si adatta alle sezioni. */
 export function Header({
     hasThemeSwitcher,
     className,

@@ -18,7 +18,7 @@ export type VideoSectionProps = DataAttributes & {
     title: ReactNode;
 };
 
-/** Video teaser with a parallax still and a lightbox. Port of `VideoSection.astro`. */
+/** Anteprima video con immagine in parallasse e lightbox. */
 export function VideoSection({ className, img, alt = '', title, ...props }: VideoSectionProps) {
     const rootRef = useRef<HTMLDivElement>(null);
 
@@ -53,7 +53,7 @@ export function VideoSection({ className, img, alt = '', title, ...props }: Vide
                     <Image src={img} alt={alt} sizes="100vw" className="size-full object-cover" />
                 </div>
 
-                <div className="absolute inset-0 z-1 bg-black/20" />
+                <div className="absolute inset-0 z-1 bg-linear-to-t from-black/60 to-black/45" />
 
                 <div className="absolute top-1/2 left-1/2 z-5 -translate-x-1/2 -translate-y-1/2">
                     <Play size="lg" aria-label={siteCopy.a11y.playVideo} data-video-open />
