@@ -196,6 +196,7 @@ export function Hero() {
                     playsInline
                     loop
                     src={home1.hero.bgVideo}
+                    poster={home1.hero.bgPoster}
                     className="size-full object-cover"
                 />
                 {/* Velo scuro: tiene leggibili testo e titolo sopra il video. */}

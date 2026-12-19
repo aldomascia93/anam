@@ -26,7 +26,7 @@ const ROOT_MARGIN = '200px 0px';
  * they do not play on their own (only the first frame is loaded). Use `eager`
  * for videos that are visible as soon as the page opens.
  */
-export function Video({ src, autoPlay, preload, eager = false, ...props }: VideoProps) {
+export function Video({ src, poster, autoPlay, preload, eager = false, ...props }: VideoProps) {
     const ref = useRef<HTMLVideoElement>(null);
 
     useEffect(() => {
@@ -47,7 +47,30 @@ export function Video({ src, autoPlay, preload, eager = false, ...props }: Video
         }
 
         if (eager) {
-            return;
+            // iOS only autoplays videos it knows are muted. When React creates
+            // the element on the client (e.g. coming back to the home from the
+            // menu) the `muted` attribute is missing, so set it and start
+            // playback explicitly; if autoplay is still refused (low-power
+            // mode), retry on the first interaction.
+            video.muted = true;
+            video.defaultMuted = true;
+            video.setAttribute('muted', '');
+
+            const retry = () => {
+                video.play().catch(() => {});
+            };
+
+            if (video.paused) {
+                video.play().catch(() => {
+                    window.addEventListener('touchstart', retry, { once: true, passive: true });
+                    window.addEventListener('scroll', retry, { once: true, passive: true });
+                });
+            }
+
+            return () => {
+                window.removeEventListener('touchstart', retry);
+                window.removeEventListener('scroll', retry);
+            };
         }
 
         const observer = new IntersectionObserver(
@@ -78,6 +101,7 @@ export function Video({ src, autoPlay, preload, eager = false, ...props }: Video
             ref={ref}
             autoPlay={eager ? autoPlay : undefined}
             preload={lazy ? 'none' : preload}
+            poster={poster ? assetUrl(poster) : undefined}
             {...props}
         >
             <source src={assetUrl(src)} type="video/mp4" />

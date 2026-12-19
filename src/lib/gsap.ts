@@ -19,6 +19,9 @@ export function registerGsap(): void {
 
     gsap.registerPlugin(ScrollTrigger, SplitText);
     gsap.ticker.lagSmoothing(0);
+    // Mobile browsers resize the viewport while scrolling (address bar): don't
+    // recompute every trigger mid-scroll, it causes visible stutter.
+    ScrollTrigger.config({ ignoreMobileResize: true });
 
     registered = true;
 }

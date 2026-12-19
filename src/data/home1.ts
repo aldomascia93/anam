@@ -7,6 +7,7 @@ export const home1 = {
     hero: {
         /** Video di sfondo dell'hero (esempio: Mixkit, licenza gratuita: da sostituire). */
         bgVideo: 'videos/hero.mp4',
+        bgPoster: 'videos/hero-poster.jpg',
         location: 'Molise · Italia',
         text: 'Compagnia di danza contemporanea based in Molise: produzioni, eventi, comunità e formazione.',
         cta: 'Scopri gli spettacoli',
