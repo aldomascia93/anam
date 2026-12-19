@@ -1,6 +1,4 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import type { Route } from 'next';
 
 import { BlogCard, Glare, SingleQuote, TestimonialFull } from '@/components/blocks';
 import { PageLayout } from '@/components/layouts/PageLayout';
@@ -8,7 +6,6 @@ import {
     CTA,
     Hero,
     ImageSection,
-    ImageStackSection,
     PricingSection,
     SectionShift,
     ServicesLinks,
@@ -16,8 +13,9 @@ import {
     StepsSection,
     VideoSection,
 } from '@/components/sections';
-import { Button, Plus, SectionTitle, Subtitle } from '@/components/ui';
+import { Button, SectionTitle, Subtitle } from '@/components/ui';
 import { blogPosts2 } from '@/data/news';
+import { shows } from '@/data/shows';
 import { general } from '@/data/general';
 import { home1 } from '@/data/home1';
 import { routes } from '@/lib/routes';
@@ -43,29 +41,38 @@ export default function HomePage() {
         >
             <Hero />
 
-            <ImageStackSection />
+            <section className="pt-section-lg pb-section-md bg-section-1">
+                <div className="container">
+                    <SectionTitle
+                        data-anim="slide-up delay-1"
+                        subtitle={home1.shows.subtitle}
+                        title={home1.shows.title}
+                    >
+                        <Button
+                            href={home1.shows.button.href}
+                            className="-sm -solid -button-type-1 lg:self-end"
+                        >
+                            {home1.shows.button.label}
+                        </Button>
+                    </SectionTitle>
 
-            <div className="relative z-0 flex justify-between items-center border-y border-line-1 gap-6 bg-section-1 py-8 px-8">
-                <Link
-                    href={home1.projects.href as Route}
-                    className="absolute inset-0 z-1"
-                    aria-label={home1.projects.linkLabel}
-                />
-
-                <div className="text-20 font-medium">{home1.projects.count}</div>
-
-                <div className="absolute inset-0">
-                    <div className="grid-main-full items-center size-full">
-                        <div className="col-[5/-1] px-5">
-                            <div className="text-20 md:text-40 font-semibold -tracking-3">
-                                {home1.projects.title}
+                    <div className="grid-main max-md:gap-x-4 gap-y-10 pt-section-inner-md">
+                        {shows.slice(0, 3).map((show) => (
+                            <div key={show.slug} className="col-span-full md:col-span-6 lg:col-span-4">
+                                <BlogCard
+                                    url={show.url}
+                                    date={show.date}
+                                    timeToRead={show.location}
+                                    img={show.img.portrait}
+                                    alt={show.alt}
+                                    title={show.title}
+                                    imgClass="aspect-4/5"
+                                />
                             </div>
-                        </div>
+                        ))}
                     </div>
                 </div>
-
-                <Plus size="xs" line="sm" color="text-title-1" />
-            </div>
+            </section>
 
             <SectionShift className="relative pt-section-lg pb-section-md bg-section-1">
                 <div data-anim-container className="container">

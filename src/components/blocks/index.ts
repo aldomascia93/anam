@@ -11,7 +11,6 @@ export { MarqueeLayout, type MarqueeLayoutProps } from './marquee/MarqueeLayout'
 export { PageHero, type PageHeroData, type PageHeroProps } from './pageHero/PageHero';
 export { Parallax, type ParallaxProps } from './Parallax';
 export { ProjectsNav, type ProjectsNavProps } from './portfolio/ProjectsNav';
-export { PortfolioScreen1, type PortfolioScreen1Props } from './PortfolioScreen1';
 export { PricingCard, type PricingCardProps } from './PricingCard';
 export { PricingCard2, type PricingCard2Props } from './PricingCard2';
 export { SingleQuote, type SingleQuoteProps } from './SingleQuote';

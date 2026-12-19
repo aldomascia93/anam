@@ -7,7 +7,7 @@ import { Glare } from '@/components/blocks/Glare';
 import { Parallax } from '@/components/blocks/Parallax';
 import { usePreloader } from '@/components/providers/PreloaderProvider';
 import { Image } from '@/components/ui/Image';
-import type { Project } from '@/data/projects';
+import type { Show } from '@/data/shows';
 import { gsap, type SplitText, registerGsap } from '@/lib/gsap';
 import { splitTextIntoChars } from '@/lib/splitText';
 
@@ -18,7 +18,7 @@ const CONFIG = {
 };
 
 export type PortfolioHero1Props = {
-    project: Project;
+    project: Show;
     fields: { label: string; value: string | number }[];
 };
 

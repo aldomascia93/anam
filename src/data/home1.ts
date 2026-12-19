@@ -24,11 +24,13 @@ export const home1 = {
             mark: '',
         },
     },
-    projects: {
-        count: 'Saggi e spettacoli',
-        title: 'Tutti gli spettacoli',
-        href: routes.shows,
-        linkLabel: 'Vai a tutti gli spettacoli',
+    shows: {
+        subtitle: 'In scena',
+        title: 'Spettacoli',
+        button: {
+            label: 'Tutti gli spettacoli',
+            href: routes.shows,
+        },
     },
     about: {
         years: 'Dal 2012',
