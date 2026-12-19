@@ -21,6 +21,7 @@ const pages = [
     routes.contact,
     routes.news,
     routes.shows,
+    routes.privacy,
 ] as string[];
 
 const detailPages = [...shows.map((show) => show.url), ...news.map((post) => post.url)];

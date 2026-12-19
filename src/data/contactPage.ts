@@ -20,6 +20,8 @@ export const contactPage = {
         title: 'Dove ci trovi',
         iframeTitle: 'Mappa indicativa della zona in cui opera ANAM',
         link: 'Apri in Google Maps',
+        placeholderText: 'La mappa carica contenuti da OpenStreetMap: premendo il pulsante il tuo browser si collegherà ai loro server.',
+        showButton: 'Mostra la mappa',
         note: 'Mappa indicativa: la sede e i luoghi delle attività saranno aggiornati.',
     },
     trial: {

@@ -8,6 +8,7 @@ import { general } from '@/data/general';
 import { servicesPage } from '@/data/services';
 import { servicesPageCopy } from '@/data/servicesPage';
 import { routes } from '@/lib/routes';
+import { ogDefaults } from '@/lib/seo';
 import { siteUrl } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
     description: servicesPageCopy.hero.text,
     alternates: { canonical: siteUrl(`${routes.services}/`) },
     openGraph: {
+        ...ogDefaults,
         title: `Formazione — ${general.fullName}`,
         description: servicesPageCopy.hero.text,
         url: siteUrl(routes.services),

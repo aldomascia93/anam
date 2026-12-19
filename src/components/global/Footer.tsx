@@ -163,7 +163,12 @@ export function Footer({ className, bg = 'bg-section-1', ...props }: FooterProps
                     <div>
                         {general.legal.denomination} · {general.legal.taxCode} · {general.legal.vatNumber}
                     </div>
-                    <div>{copy.rights}</div>
+                    <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+                        <Link href={routes.privacy} className="inline-block py-1 underline-offset-4 hover:underline focus-visible:underline">
+                            {copy.privacyLabel}
+                        </Link>
+                        <span>{copy.rights}</span>
+                    </div>
                 </div>
 
                 {/* Logo grande in chiusura */}

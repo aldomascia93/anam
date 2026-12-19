@@ -17,6 +17,7 @@ import { shows } from '@/data/shows';
 import { general } from '@/data/general';
 import { home1 } from '@/data/home1';
 import { routes } from '@/lib/routes';
+import { ogDefaults } from '@/lib/seo';
 import { siteUrl } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -24,6 +25,7 @@ export const metadata: Metadata = {
     description: home1.hero.text,
     alternates: { canonical: siteUrl(`${routes.home}`) },
     openGraph: {
+        ...ogDefaults,
         title: general.fullName,
         description: home1.hero.text,
         url: siteUrl(routes.home),

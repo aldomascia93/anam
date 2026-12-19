@@ -27,6 +27,8 @@ export const routes = {
 
     shows: '/spettacoli',
 
+    privacy: '/privacy',
+
     notFound: '/404',
 } as const;
 

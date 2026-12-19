@@ -7,6 +7,8 @@ import { PortfolioHero1, ImageSection } from '@/components/sections';
 import { Button, Image, Subtitle, Video } from '@/components/ui';
 import { general } from '@/data/general';
 import { getNextShow, getShow, showLabels, shows } from '@/data/shows';
+import { JsonLd } from '@/components/seo';
+import { eventJsonLd, ogDefaults } from '@/lib/seo';
 import { siteUrl } from '@/lib/site';
 
 export const dynamicParams = false;
@@ -28,6 +30,7 @@ export async function generateMetadata({ params }: ShowPageProps): Promise<Metad
         description: show.text,
         alternates: { canonical: siteUrl(`${show.url}/`) },
         openGraph: {
+            ...ogDefaults,
             title: `${show.title} — ${general.name}`,
             description: show.text,
             url: siteUrl(show.url),
@@ -52,12 +55,21 @@ export default async function ShowPage({ params }: ShowPageProps) {
         { label: showLabels.year, value: show.date ? undefined : show.year },
     ].filter((field) => Boolean(field.value)) as { label: string; value: string | number }[];
 
+    const eventData = eventJsonLd({
+        name: show.title,
+        description: show.text,
+        startDate: show.startDate,
+        location: show.location,
+        url: show.url,
+    });
+
     return (
         <PageLayout
             mainClassName="bg-section-1"
             headerProps={{ hasThemeSwitcher: true }}
             footer={null}
         >
+            {eventData ? <JsonLd data={eventData} /> : null}
             <PortfolioHero1 project={show} fields={fields} />
 
             <div className="grid gap-y-18 sm:gap-y-20 lg:gap-y-40 pt-section-lg">

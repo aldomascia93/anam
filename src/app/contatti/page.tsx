@@ -1,12 +1,14 @@
 import type { Metadata } from 'next';
 
 import { PageHero } from '@/components/blocks';
+import { MapEmbed } from '@/components/blocks/MapEmbed';
 import { PageLayout } from '@/components/layouts/PageLayout';
 import { FaqInner } from '@/components/sections';
 import { Button, Subtitle } from '@/components/ui';
 import { contactPage } from '@/data/contactPage';
 import { general } from '@/data/general';
 import { routes } from '@/lib/routes';
+import { ogDefaults } from '@/lib/seo';
 import { siteUrl } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -14,6 +16,7 @@ export const metadata: Metadata = {
     description: contactPage.intro,
     alternates: { canonical: siteUrl(`${routes.contact}/`) },
     openGraph: {
+        ...ogDefaults,
         title: `Contatti — ${general.fullName}`,
         description: contactPage.intro,
         url: siteUrl(routes.contact),
@@ -135,15 +138,13 @@ export default function ContactPage() {
                         >
                             <Subtitle className="mb-5 lg:mb-6">{map.title}</Subtitle>
 
-                            <div className="overflow-clip relative w-full aspect-4/3 lg:aspect-1/1 rounded-16 md:rounded-24 bg-card-1">
-                                <iframe
-                                    title={map.iframeTitle}
-                                    src={general.mapEmbedUrl}
-                                    loading="lazy"
-                                    referrerPolicy="no-referrer"
-                                    className="absolute inset-0 size-full border-0"
-                                />
-                            </div>
+                            <MapEmbed
+                                src={general.mapEmbedUrl}
+                                iframeTitle={map.iframeTitle}
+                                placeholderText={map.placeholderText}
+                                buttonLabel={map.showButton}
+                                className="w-full aspect-4/3 lg:aspect-1/1 rounded-16 md:rounded-24 bg-card-1"
+                            />
 
                             <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 mt-5">
                                 <a

@@ -8,6 +8,8 @@ import { ImageSection } from '@/components/sections';
 import { Button } from '@/components/ui';
 import { general } from '@/data/general';
 import { getNews, getNewsNeighbours, news, newsLabels } from '@/data/news';
+import { JsonLd } from '@/components/seo';
+import { eventJsonLd, ogDefaults } from '@/lib/seo';
 import { siteUrl } from '@/lib/site';
 
 export const dynamicParams = false;
@@ -29,6 +31,7 @@ export async function generateMetadata({ params }: NewsPageProps): Promise<Metad
         description: post.text,
         alternates: { canonical: siteUrl(`${post.url}/`) },
         openGraph: {
+            ...ogDefaults,
             title: `${post.title} — ${general.name}`,
             description: post.text,
             url: siteUrl(post.url),
@@ -44,11 +47,20 @@ export default async function NewsArticlePage({ params }: NewsPageProps) {
 
     const { prev, next } = getNewsNeighbours(slug);
 
+    const eventData = eventJsonLd({
+        name: post.title,
+        description: post.text,
+        startDate: post.startDate,
+        location: post.location,
+        url: post.url,
+    });
+
     return (
         <PageLayout
             mainClassName="bg-section-1"
             headerProps={{ hasThemeSwitcher: true }}
         >
+            {eventData ? <JsonLd data={eventData} /> : null}
             <section data-anim-container className="pt-25 lg:pt-60 pb-8 lg:pb-25">
                 <div className="container">
                     <div className="grid-main">

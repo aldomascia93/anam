@@ -15,6 +15,8 @@ type NewsSource = {
     text: string;
     date: string;
     time?: string;
+    /** Data/ora di inizio ISO 8601 con fuso (solo se certa): usata per i dati strutturati `Event`. */
+    startDate?: string;
     location?: string;
     img: string;
     alt: string;
@@ -53,6 +55,7 @@ const sources: NewsSource[] = [
         text: 'Spettacolo di teatro-danza scritto e diretto da Giandomenico Sale, con Alisia Ialicicco, al festival Adriatika Winter 2026.',
         date: 'Giovedì 17 dicembre 2026',
         time: 'ore 18:30',
+        startDate: '2026-12-17T18:30:00+01:00',
         location: 'Frentania Teatri, Termoli',
         img: 'blogPosts/2.webp',
         alt: 'Interprete in scena durante uno spettacolo di teatro-danza',

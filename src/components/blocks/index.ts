@@ -11,11 +11,8 @@ export { MarqueeLayout, type MarqueeLayoutProps } from './marquee/MarqueeLayout'
 export { PageHero, type PageHeroData, type PageHeroProps } from './pageHero/PageHero';
 export { Parallax, type ParallaxProps } from './Parallax';
 export { ProjectsNav, type ProjectsNavProps } from './portfolio/ProjectsNav';
-export { PricingCard, type PricingCardProps } from './PricingCard';
 export { PricingCard2, type PricingCard2Props } from './PricingCard2';
 export { SingleQuote, type SingleQuoteProps } from './SingleQuote';
 export { StatCounter, type StatCounterProps } from './StatCounter';
 export { Step, type StepProps } from './Step';
 export { SurfaceCard, type SurfaceCardProps } from './SurfaceCard';
-export { TestimonialFull, type TestimonialFullProps } from './TestimonialFull';
-export { VideoModal, type VideoModalProps } from './VideoModal';

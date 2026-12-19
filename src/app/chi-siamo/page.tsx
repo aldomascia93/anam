@@ -8,6 +8,7 @@ import { about } from '@/data/about';
 import { general } from '@/data/general';
 import { team } from '@/data/team';
 import { routes } from '@/lib/routes';
+import { ogDefaults } from '@/lib/seo';
 import { siteUrl } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
     description: about.hero.text,
     alternates: { canonical: siteUrl(`${routes.aboutUs}/`) },
     openGraph: {
+        ...ogDefaults,
         title: `Chi siamo — ${general.fullName}`,
         description: about.hero.text,
         url: siteUrl(routes.aboutUs),

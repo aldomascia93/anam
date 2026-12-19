@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import localFont from 'next/font/local';
 import type { ReactNode } from 'react';
 
 import { Reveal } from '@/components/global/Reveal';
@@ -7,19 +8,22 @@ import { PreloaderProvider } from '@/components/providers/PreloaderProvider';
 import { SmoothScrollProvider } from '@/components/providers/SmoothScrollProvider';
 import { ThemeProvider } from '@/components/providers/ThemeProvider';
 import { TransitionProvider } from '@/components/providers/TransitionProvider';
+import { JsonLd } from '@/components/seo';
 import { general } from '@/data/general';
 import { withBasePath } from '@/lib/routes';
+import { ogDefaults, ogImage } from '@/lib/seo';
 import { siteUrl } from '@/lib/site';
 
 import './globals.css';
 
-/**
- * General Sans is loaded from the Fontshare CDN, exactly as in the Astro
- * reference. The Fontshare licence allows the hosted build only, so the static
- * font files must never be shipped with the template.
- */
-const fontshareCss =
-    'https://api.fontshare.com/v2/css?f%5B%5D=general-sans@1&display=swap';
+/** General Sans (Fontshare, ITF Free Font License) ospitato sul sito: variabile 200-700, gestito da next/font. */
+const generalSans = localFont({
+    src: './fonts/GeneralSans-Variable.woff2',
+    weight: '200 700',
+    style: 'normal',
+    display: 'swap',
+    variable: '--font-general-sans',
+});
 
 const siteDescription =
     'ANAM Dance Company: compagnia di danza contemporanea based in Molise. Create, Education, Dance Community: spettacoli, eventi, formazione.';
@@ -37,9 +41,7 @@ export const metadata: Metadata = {
         icon: withBasePath('/favicon.svg'),
     },
     openGraph: {
-        type: 'website',
-        locale: 'it_IT',
-        siteName: general.fullName,
+        ...ogDefaults,
         title: general.fullName,
         description: siteDescription,
         url: '/',
@@ -48,6 +50,32 @@ export const metadata: Metadata = {
         card: 'summary_large_image',
         title: general.fullName,
         description: siteDescription,
+        images: [ogImage.url],
+    },
+};
+
+/** Dati strutturati della compagnia (solo dati noti). */
+const companyJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'DanceGroup',
+    '@id': `${siteUrl('/')}#organization`,
+    name: general.fullName,
+    alternateName: general.name,
+    description: general.tagline,
+    url: siteUrl('/'),
+    logo: siteUrl('/assets/img/logo/anam.svg'),
+    image: ogImage.url,
+    sameAs: [general.instagram.url],
+    areaServed: { '@type': 'AdministrativeArea', name: 'Molise' },
+    location: {
+        '@type': 'Place',
+        address: { '@type': 'PostalAddress', addressRegion: 'Molise', addressCountry: 'IT' },
+    },
+    member: {
+        '@type': 'Person',
+        name: general.artisticDirector.name,
+        jobTitle: 'Direzione artistica',
+        sameAs: [general.artisticDirector.url],
     },
 };
 
@@ -61,13 +89,9 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
     return (
-        <html lang="it" className="dark">
-            <head>
-                <link rel="preconnect" href="https://api.fontshare.com" />
-                <link rel="preconnect" href="https://cdn.fontshare.com" crossOrigin="anonymous" />
-                <link rel="stylesheet" href={fontshareCss} />
-            </head>
+        <html lang="it" className={`dark ${generalSans.variable}`}>
             <body className="bg-dark-2">
+                <JsonLd data={companyJsonLd} />
                 <SmoothScrollProvider>
                     <ThemeProvider>
                         <PreloaderProvider>

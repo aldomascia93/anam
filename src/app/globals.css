@@ -18,7 +18,7 @@
 @import "../styles/core/forms.css";
 
 /*
- * General Sans comes from the Fontshare CDN (see `app/layout.tsx`), same as the
- * Astro reference. The family is declared in `styles/theme/typography.css`;
- * the static font files are never shipped because of the Fontshare licence.
+ * General Sans is self-hosted with `next/font/local` (`app/fonts/GeneralSans-Variable.woff2`,
+ * CSS variable `--font-general-sans`, set in `app/layout.tsx`). The family is
+ * declared in `styles/theme/typography.css`.
  */

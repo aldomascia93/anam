@@ -1,5 +1,5 @@
 @theme {
-    --font-sans: "General Sans", system-ui, sans-serif;
+    --font-sans: var(--font-general-sans), "General Sans", system-ui, sans-serif;
 }
 
 @utility text-* { font-size: calc(--value(integer) * 1rem / 16); }

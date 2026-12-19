@@ -5,6 +5,7 @@ import { PageLayout } from '@/components/layouts/PageLayout';
 import { general } from '@/data/general';
 import { news, newsImgClasses, newsPage } from '@/data/news';
 import { routes } from '@/lib/routes';
+import { ogDefaults } from '@/lib/seo';
 import { siteUrl } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
     description: newsPage.subtitle,
     alternates: { canonical: siteUrl(`${routes.news}/`) },
     openGraph: {
+        ...ogDefaults,
         title: `Eventi — ${general.name}`,
         description: newsPage.subtitle,
         url: siteUrl(routes.news),

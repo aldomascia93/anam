@@ -15,6 +15,8 @@ type ShowSource = {
     /** Data in formato leggibile (assente per le produzioni di repertorio). */
     date?: string;
     time?: string;
+    /** Data/ora di inizio ISO 8601 con fuso (solo se certa): usata per i dati strutturati `Event`. */
+    startDate?: string;
     year?: number;
     location?: string;
     /** Link biglietti (opzionale). */
@@ -107,6 +109,7 @@ const sources: ShowSource[] = [
         text: 'Una serata di performance di danza contemporanea di ANAM Dance Company al Samnium Innovation Hub.',
         date: '26 febbraio 2026',
         time: 'ore 19:00',
+        startDate: '2026-02-26T19:00:00+01:00',
         year: 2026,
         location: 'Samnium Innovation Hub',
         tags: ['Danza contemporanea', 'Performance', 'ANAM Dance Company'],

@@ -50,6 +50,7 @@ export const siteCopy = {
             { text: '.' },
         ] as CopySegment[],
         copyright: 'Molise · Italia',
+        privacyLabel: 'Privacy',
         rights: `© 2026 ${general.fullName}. Tutti i diritti riservati.`,
         wordmark: general.name,
         ctaTitle: 'Facciamo danza insieme.',

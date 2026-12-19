@@ -7,6 +7,7 @@ import { Image } from '@/components/ui';
 import { general } from '@/data/general';
 import { shows, showsPage } from '@/data/shows';
 import { routes } from '@/lib/routes';
+import { ogDefaults } from '@/lib/seo';
 import { siteUrl } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
     description: showsPage.text,
     alternates: { canonical: siteUrl(`${routes.shows}/`) },
     openGraph: {
+        ...ogDefaults,
         title: `Spettacoli — ${general.name}`,
         description: showsPage.text,
         url: siteUrl(routes.shows),
